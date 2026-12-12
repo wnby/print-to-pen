@@ -1,0 +1,48 @@
+{
+  "scam": {
+    "total": 1162,
+    "eligible": 1134,
+    "failures": 343,
+    "quota": 227,
+    "pilot_level": 8,
+    "blank": {
+      "calls": 1162,
+      "bit_disagreements": 0
+    },
+    "pilot": {
+      "calls": 1454,
+      "bit_disagreements": 0,
+      "hits": 171.73043478260882,
+      "recall": 0.5006718215236409
+    },
+    "search": {
+      "calls": 2818,
+      "bit_disagreements": 0,
+      "hits": 191.07999999999998,
+      "recall": 0.5570845481049562
+    }
+  },
+  "rta": {
+    "total": 1000,
+    "eligible": 973,
+    "failures": 378,
+    "quota": 195,
+    "pilot_level": 2,
+    "blank": {
+      "calls": 1000,
+      "bit_disagreements": 0
+    },
+    "pilot": {
+      "calls": 1293,
+      "bit_disagreements": 0,
+      "hits": 164.74137931034474,
+      "recall": 0.4358237547892718
+    },
+    "search": {
+      "calls": 3245,
+      "bit_disagreements": 0,
+      "hits": 166.92857142857147,
+      "recall": 0.44160997732426316
+    }
+  }
+}

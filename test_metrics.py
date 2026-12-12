@@ -40,6 +40,40 @@ class TestMetrics(unittest.TestCase):
         grade = tree(x[:, [7, 15, 23, 31]].astype(int))
         np.testing.assert_equal(bins(x, 2), np.where(grade > 0, (5-grade)*8, 33))
 
+    def test_pilot_cost_and_single_opacity(self):
+        from pilot import probe
+        rng = np.random.default_rng(4129)
+        grid = rng.random((127, 32)) < np.arange(1,33)[None,:]/32
+        ids = rng.choice(127, 16, replace=False)
+        history = []
+        def query(a, j):
+            history.extend((i, j) for i in a)
+            return grid[a, j-1]
+        j, observed, cost = probe(127, ids, query)
+        self.assertEqual(len(history), 127+5*16)
+        self.assertEqual(cost, len(set(history)))
+        self.assertTrue(all((i, j) in history for i in range(127)))
+        np.testing.assert_array_equal(observed, grid[:,j-1])
+        for bit in [True, False]:
+            j, out, cost = probe(40, np.arange(40), lambda i,j: np.full(len(i),bit))
+            self.assertEqual(j, 32)
+            self.assertEqual(cost, 240)
+            self.assertTrue((out == bit).all())
+        with self.assertRaises(ValueError):
+            probe(127, [4,4], query)
+
+    def test_bound_including_reversals(self):
+        from pilot import check_levels
+        rng = np.random.default_rng(214)
+        y = np.arange(53) % 2 == 0
+        paths = rng.random((53, 32)) < .33
+        for x in (paths, np.maximum.accumulate(paths, axis=1)):
+            for p in (5, 20, 55, 100):
+                checks = list(check_levels(y, x, p))
+                self.assertEqual(len(checks), 32)
+                self.assertTrue(all(abs(r["signed_gap"]) <= r["bound"]+1e-9 for r in checks))
+        self.assertTrue(all(r["exceptions"] == 0 for r in checks))
+
     def test_decision_tree(self):
         bits = np.array(list(itertools.product([0, 1], repeat=4)))
         out = tree(bits)
