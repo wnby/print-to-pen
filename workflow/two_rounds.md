@@ -11,3 +11,10 @@ Use the original eligible sets, handwritten failures, 32-level decision tables a
 * **Other comparisons.** Retain the source single setting and single-setting pilots of 16, 64 and 128 cases. The last is the closest existing pilot to the sampled split in six-checkpoint mean cost. No individual cost match is assumed. The sampled split and the exact filter solve different problems.
 
 Use exact rational arithmetic for boundary ties, the discrete upper hull and objective certification. Recalculate with a separate implementation using the per-case bits. Save all candidate counts, results and checks for both collections and all nine checkpoints regardless of the direction of the comparison. This is a finite-pool diagnostic. It does not compare generalization distributions or fit a rule for deployment.
+
+
+## An explanatory calculation after the first enumeration
+
+The near agreement of the target-informed comparison and the sampled search suggests checking how much of the original ordering is actually needed. Let c be the K-th smallest full-first bin on the target pool. Test the fixed pair (c,c−1) with the sentinel cases (1,0) and (32,0) at c = 1 and 33. This is a diagnostic. Computing c from all target bins is free only in the analysis. It does not use target handwritten outcomes but it does use otherwise unobserved target responses. Report its nominal query cost separately, excluding that information.
+
+Collapsing the original bins to below, equal to or above c preserves every inclusion probability. Monotone paths belong to precisely these three classes as measured by the adjacent pair. A reversed path may receive a different class. Check the half L1 change in probabilities relative to full-first and compare with the count of rows with different codes and the number of reversal paths. Check both edge cases and every possible bit path at small grid size. No bound implies equality of expected recall across arbitrary datasets. The fixed-pair oracle addresses a different target from exact recovery of a pre-existing inclusion vector.
