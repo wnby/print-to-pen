@@ -1,0 +1,8 @@
+{
+  "source": "Windows System event log, Microsoft-Windows-Kernel-General, event 1",
+  "scope": "Transcribed time fields for the UTC step within the first Blank trial on the new panel. No host or account fields are included.",
+  "old_utc": "2026-12-12T17:22:58.5057468Z",
+  "new_utc": "2026-12-12T17:23:06.1895746Z",
+  "advance_ms": 7683,
+  "usage": "UTC order check only. All reported durations come from the original monotonic counter."
+}

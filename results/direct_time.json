@@ -1,0 +1,63 @@
+{
+  "start": "2026-12-12T17:20:54+00:00",
+  "source_sha256": {
+    "writer_infer.py": "ecc9388cb3d114d4808cca6b165c115f2239d908bb91dbbdf3fdb32fd4861938",
+    "writer_policy.py": "58bc9edadf8fbae2fbf7fa5bd950163bf2ba3a31480fb102c95df78345a78a66",
+    "writer_pixels.py": "4301862eecf26b4bf1acd5cf5a3a6f6cdb6d38e1b2e576e9be878d96b271a00e",
+    "writer_sources.py": "bcfb964eb309c6ff4efa7d33b099ac08aa56f8125a5a2faeb4d0bafff1ac575b",
+    "writer_sources.json": "f8b74f65a2f485e5b459601f23db6f11a53908b622897795d5fb85890b7384ed",
+    "card_pixels.py": "e42a45845a18b253ff0ed6add851bb4a8e11e5d2659fe96c76eff286e12e49be",
+    "paired_data.py": "122f0087dac909f3069072b35f8a46ed9cc492e2dc41b9675867e01ff9719f67",
+    "project.py": "4e3d80451d2a6501878671b67f297516b6fd8eb504fb07e684b2c0e89ffcb24d",
+    "encode.py": "662a8c5209c1cc944b18b21cd86c8e3dc2b215e3bcad257031be3d3bec74a3ce",
+    "fetch.py": "b4408cbc77f7e5d27b76d6b5b75393cf049eb748a258f251f18b72d5519e4460",
+    "inputs.json": "df8d4850a2368bc331def7886d2b1f1762a4d33570f2706fee21703d4f847665",
+    "workflow/writers.md": "0efb0ffb8cdbdc2252ab47d0673a28cf8e8849b37010e2d42260128a83ad2f41",
+    "second_panel.py": "2b9358461dc7158f463c6a04a636b21605d8e766fa2b36de5d544bfce3145bf0",
+    "second_infer.py": "65763155781e02c33d3eabb12e1653dbf3ec94f5c2cc2eeb589781d0eb31fb96",
+    "fit_pixels.py": "34f86a211924337a668b3b2d8ff314f8eabfef086ced8568373b9b6d1f7ba993",
+    "workflow/fit.md": "85e71989fe5f2ba12a82e7b2b85bdbd398c5f2589a3655bf02bac5cf3c61645f",
+    "workflow/second_panel.md": "40a8594c1bb64838d64b6ff7b289b6d70e2362d4bdf0811e0898ceff33d1f547",
+    "workflow/direct_clock.md": "2159054f74a4d2b9eab9a4171d3da5f927b72e1db0ff05b1c8f1336d704084ab",
+    "direct_time.py": "79930ec942f98ebc3046a332b996adedfcf94a08d3891e168bc4141168e2d2f5"
+  },
+  "inputs": {
+    "second_scenes.csv": "789f053b3b73daa2e0fba8f40a12090ab51f945837e59b0282802a1e75cf0f5d",
+    "second_members.csv": "07870c6a0ccd6ada93008c4558a154f5e5101c582f69904a59837eb5a6949af9",
+    "second_choice.csv": "466355114634b8bae35f97cf3e17aa0fcaf556f4981b35384d99beb4ccc36eb4",
+    "second_ranks.csv.gz": "2768bcbffa64d7fa5901eea1792ff0f32766e530f0f62c3ea9221e11e4059ba3",
+    "second_issue.json": "cbb34c0c681290e239d5f346fb8438ec8ffc9b4e7c7b614b917c44665241174c",
+    "second_ink.json": "7b2fc57f3ca34bf1b8c2f9fb477298ccbb32c768b87ea8e2f3b80d4447dd8f4d"
+  },
+  "originals": {
+    "scam.csv.gz": "a6777c6e4c7e7cf5e4f3c85ba96515dd5cf3da7824e5ed5283c8cf73530baebe",
+    "rta.csv.gz": "b9afc2b414774ba9fc3ddd7c67aa279917ceaf4c782d7b86e862f717465511f2"
+  },
+  "text_sha256": {
+    "scam": "747c614e79b0d5258dd76aa441dbfeac3b4eb920dba045cb016e459b3ca7277d",
+    "rta": "6e4bdc2bdcb1227e8f3be2a238a0eede8f17a5bcbe819ea4f3077dbe46aeb589",
+    "second": "df3e60bcd7d5a576cc2b8c380f0ee2c0d848a8bd3e2cc2b6638472f93179bfdf"
+  },
+  "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+  "batch": 32,
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "gpu": "NVIDIA GeForce RTX 5060",
+  "transformers": "4.47.1",
+  "pillow": "11.3.0",
+  "numpy": "1.26.4",
+  "clock": {
+    "implementation": "QueryPerformanceCounter()",
+    "monotonic": true,
+    "adjustable": false,
+    "resolution": 1e-07
+  },
+  "warmup_batches": 3,
+  "end": "2026-12-12T17:28:30+00:00",
+  "outputs": {
+    "direct_trials.csv": "ca6000a764fea9a7c04d24b8be0f6bae2786267ac814f7cbf7834f00ebdcc2e2",
+    "direct_queries.csv.gz": "d53ec14b5521850ac631ad6b1e148bae60c5c4ee00dd69e8e2543fda15ea19eb"
+  },
+  "queries": 116400,
+  "trials": 48
+}

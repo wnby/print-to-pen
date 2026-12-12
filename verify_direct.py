@@ -120,7 +120,16 @@ def check_trial(rows,trial,base,truth):
     assert hits==int(trial['hits'])
     start,end=(datetime.fromisoformat(trial[q+'_utc']) for q in ('start','end'))
     t,hr,ht=(int(trial[q+'_ns']) for q in ('total','rank','review'))
-    assert t==hr+ht and min(hr,ht)>0 and abs((end-start).total_seconds()-t/1e9)<=1.01
+    # The system UTC clock advanced during one test. The monotonic timer is separate.
+    # Account for that event only when checking the second-resolution UTC log.
+    event=json.loads((HERE/'workflow/clock_event.json').read_bytes())
+    old,new=(datetime.fromisoformat(event[q+'_utc'][:26]+'+00:00') for q in ('old','new'))
+    jump=(new-old).total_seconds()
+    assert int(1000*jump)==event['advance_ms']
+    contained=start<=old<new<=end
+    assert contained==((trial['setting'],trial['trial'],rule)==('second','0','blank'))
+    wall=(end-start).total_seconds()-(jump if contained else 0.)
+    assert t==hr+ht and min(hr,ht)>0 and abs(wall-t/1e9)<=1.01
     if truth:
         c,d=intended(base,trial,rule,truth)
         assert set(c)==set(a)
@@ -134,6 +143,7 @@ def check_trial(rows,trial,base,truth):
 def audit(folder,after,verify=False):
     meta=json.loads((folder/'direct_time.json').read_bytes())
     assert meta['trials']==48 and meta['batch']==32
+    assert meta['clock']['monotonic'] and not meta['clock']['adjustable']
     for group in ('inputs','originals','outputs','source_sha256'):
         for name,value in meta[group].items():
             assert sha256(((HERE if group=='source_sha256' else folder)/name).read_bytes()).hexdigest()==value,name
