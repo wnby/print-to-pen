@@ -11,6 +11,7 @@ pyarrow==17.0.0
 torch==2.8.0
 torchvision==0.23.0
 transformers==4.47.1
+Jinja2==3.1.6
 huggingface-hub==0.28.1
 tokenizers==0.21.4
 safetensors==0.5.3

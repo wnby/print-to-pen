@@ -10,6 +10,7 @@ import sys
 from verify_search import records, score, same, DATA
 from verify_split import bin_number, rank_target, requests
 from verify_exact import certificate, vector, schedule
+from verify_clusters import resamples, quantile
 
 
 def strategy(paths,k):
@@ -104,9 +105,19 @@ def verify(root):
             same(r[tag],score(s,y,k)["recall"])
         intervals=subset(ci)
         assert len(intervals)==2 and {g["control"] for g in intervals}=={"blank","flag_blank"}
+        distributions=defaultdict(list)
+        resampled=resamples(root,ds,"word",[row["word"] for row in ledger],[labels[u][1] for u in valid],y,
+                            dict(print=p,blank=b,flag_blank=[(x>=0,y0) for x,y0 in zip(p,b)]))
+        for _,_,_,rates in resampled:
+            for ctrl in ("blank","flag_blank"):
+                distributions[ctrl].append(rates["print"]-rates[ctrl])
         for g in intervals:
             assert int(g["draws"])==4000 and g["cluster"]=="word" and float(g["low"])<=float(g["high"])
             same(g["estimate"],float(r["print"])-float(r[g["control"]]))
+            values=distributions[g["control"]]
+            assert len(values)==4000
+            same(g["low"],quantile(values,.025))
+            same(g["high"],quantile(values,.975))
 
         # Verify live requests against a completion containing only the observed
         # signs, with every unseen entry set to False. No grid answers supplied.
@@ -155,8 +166,18 @@ def verify(root):
         equal(r,full_calls=q,full_per_case=q/n)
         tests=subset(draws)
         assert [int(x["trial"]) for x in tests]==list(range(256))
+        assert sum(int(x["filter_calls"])>q for x in tests)==(20 if ds=="scam" else 0)
+        try:
+            import numpy as np
+        except ImportError:
+            rng=None
+        else:
+            rng=np.random.Generator(np.random.PCG64(907100+d))
         for trial in tests:
             members=list(map(int,trial["members"].split()))
+            assert len(members)==len(set(members))==32 and min(members)>=0 and max(members)<n
+            if rng is not None:
+                assert members==rng.choice(n,32,replace=False).tolist()
             for m in ("sample","filter"):
                 groups,w,j,fb=compare(m,members)
                 c=sum(len(a) for _,a in groups)
@@ -175,6 +196,8 @@ def verify(root):
         for field in ("sample_per_case","filter_per_case","sample_recall","abs_gap","fallback",
                       "at_full","sample_changed","mass","sample_rounds","filter_rounds"):
             same(r[field],statistics.mean(float(x[field]) for x in tests))
+    print("Four word intervals rebuilt. PCG64 pilot identities", "checked" if rng is not None else
+          "in replay only (requires NumPy). Stored memberships checked here.")
     print("Verified ConvNeXt,",len(grid),"scenes,",len(draws),"pilots,",len(queries),
           "live answers including blanks and",disagreements,"differences in sign vs dense grid.")
 

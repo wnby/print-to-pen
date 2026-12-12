@@ -23,3 +23,5 @@ paper/*.dvi
 paper/*.lof
 paper/*.lot
 .pytest_cache/
+results/.vl_*.incomplete
+results/vl_*.partial
