@@ -1,0 +1,525 @@
+{
+  "results": [
+    {
+      "id": "scam.scenes",
+      "source": "results\\headlines.json",
+      "value": "\"scam.scenes\": 1162",
+      "status": "verified",
+      "detail": "'\"scam.scenes\": 1162' found in results\\headlines.json"
+    },
+    {
+      "id": "rta.scenes",
+      "source": "results\\headlines.json",
+      "value": "\"rta.scenes\": 1000",
+      "status": "verified",
+      "detail": "'\"rta.scenes\": 1000' found in results\\headlines.json"
+    },
+    {
+      "id": "scam.blank_pct",
+      "source": "results\\headlines.json",
+      "value": "\"scam.blank_pct\": 50.23",
+      "status": "verified",
+      "detail": "'\"scam.blank_pct\": 50.23' found in results\\headlines.json"
+    },
+    {
+      "id": "rta.blank_pct",
+      "source": "results\\headlines.json",
+      "value": "\"rta.blank_pct\": 43.81",
+      "status": "verified",
+      "detail": "'\"rta.blank_pct\": 43.81' found in results\\headlines.json"
+    },
+    {
+      "id": "scam.flag_pct",
+      "source": "results\\headlines.json",
+      "value": "\"scam.flag_pct\": 51.79",
+      "status": "verified",
+      "detail": "'\"scam.flag_pct\": 51.79' found in results\\headlines.json"
+    },
+    {
+      "id": "rta.flag_pct",
+      "source": "results\\headlines.json",
+      "value": "\"rta.flag_pct\": 41.89",
+      "status": "verified",
+      "detail": "'\"rta.flag_pct\": 41.89' found in results\\headlines.json"
+    },
+    {
+      "id": "scam.flag_blank_pct",
+      "source": "results\\headlines.json",
+      "value": "\"scam.flag_blank_pct\": 58.32",
+      "status": "verified",
+      "detail": "'\"scam.flag_blank_pct\": 58.32' found in results\\headlines.json"
+    },
+    {
+      "id": "rta.flag_blank_pct",
+      "source": "results\\headlines.json",
+      "value": "\"rta.flag_blank_pct\": 50.34",
+      "status": "verified",
+      "detail": "'\"rta.flag_blank_pct\": 50.34' found in results\\headlines.json"
+    },
+    {
+      "id": "scam.print_pct",
+      "source": "results\\headlines.json",
+      "value": "\"scam.print_pct\": 60.29",
+      "status": "verified",
+      "detail": "'\"scam.print_pct\": 60.29' found in results\\headlines.json"
+    },
+    {
+      "id": "rta.print_pct",
+      "source": "results\\headlines.json",
+      "value": "\"rta.print_pct\": 54.05",
+      "status": "verified",
+      "detail": "'\"rta.print_pct\": 54.05' found in results\\headlines.json"
+    },
+    {
+      "id": "scam.print-blank.estimate_pp",
+      "source": "results\\headlines.json",
+      "value": "\"scam.print-blank.estimate_pp\": 10.06",
+      "status": "verified",
+      "detail": "'\"scam.print-blank.estimate_pp\": 10.06' found in results\\headlines.json"
+    },
+    {
+      "id": "rta.print-blank.estimate_pp",
+      "source": "results\\headlines.json",
+      "value": "\"rta.print-blank.estimate_pp\": 10.24",
+      "status": "verified",
+      "detail": "'\"rta.print-blank.estimate_pp\": 10.24' found in results\\headlines.json"
+    },
+    {
+      "id": "scam.print-blank.low_pp",
+      "source": "results\\headlines.json",
+      "value": "\"scam.print-blank.low_pp\": 7.39",
+      "status": "verified",
+      "detail": "'\"scam.print-blank.low_pp\": 7.39' found in results\\headlines.json"
+    },
+    {
+      "id": "rta.print-blank.low_pp",
+      "source": "results\\headlines.json",
+      "value": "\"rta.print-blank.low_pp\": 7.69",
+      "status": "verified",
+      "detail": "'\"rta.print-blank.low_pp\": 7.69' found in results\\headlines.json"
+    },
+    {
+      "id": "scam.print-blank.high_pp",
+      "source": "results\\headlines.json",
+      "value": "\"scam.print-blank.high_pp\": 12.78",
+      "status": "verified",
+      "detail": "'\"scam.print-blank.high_pp\": 12.78' found in results\\headlines.json"
+    },
+    {
+      "id": "rta.print-blank.high_pp",
+      "source": "results\\headlines.json",
+      "value": "\"rta.print-blank.high_pp\": 13.02",
+      "status": "verified",
+      "detail": "'\"rta.print-blank.high_pp\": 13.02' found in results\\headlines.json"
+    },
+    {
+      "id": "scam.print-flag_blank.estimate_pp",
+      "source": "results\\headlines.json",
+      "value": "\"scam.print-flag_blank.estimate_pp\": 1.97",
+      "status": "verified",
+      "detail": "'\"scam.print-flag_blank.estimate_pp\": 1.97' found in results\\headlines.json"
+    },
+    {
+      "id": "rta.print-flag_blank.estimate_pp",
+      "source": "results\\headlines.json",
+      "value": "\"rta.print-flag_blank.estimate_pp\": 3.71",
+      "status": "verified",
+      "detail": "'\"rta.print-flag_blank.estimate_pp\": 3.71' found in results\\headlines.json"
+    },
+    {
+      "id": "scam.midpoint-print.estimate_pp",
+      "source": "results\\headlines.json",
+      "value": "\"scam.midpoint-print.estimate_pp\": -2.26",
+      "status": "verified",
+      "detail": "'\"scam.midpoint-print.estimate_pp\": -2.26' found in results\\headlines.json"
+    },
+    {
+      "id": "rta.midpoint-print.estimate_pp",
+      "source": "results\\headlines.json",
+      "value": "\"rta.midpoint-print.estimate_pp\": -1.72",
+      "status": "verified",
+      "detail": "'\"rta.midpoint-print.estimate_pp\": -1.72' found in results\\headlines.json"
+    },
+    {
+      "id": "scam.aligned-moved.estimate_pp",
+      "source": "results\\headlines.json",
+      "value": "\"scam.aligned-moved.estimate_pp\": 6.18",
+      "status": "verified",
+      "detail": "'\"scam.aligned-moved.estimate_pp\": 6.18' found in results\\headlines.json"
+    },
+    {
+      "id": "rta.aligned-moved.estimate_pp",
+      "source": "results\\headlines.json",
+      "value": "\"rta.aligned-moved.estimate_pp\": 5.71",
+      "status": "verified",
+      "detail": "'\"rta.aligned-moved.estimate_pp\": 5.71' found in results\\headlines.json"
+    },
+    {
+      "id": "scam.aligned-moved.low_pp",
+      "source": "results\\headlines.json",
+      "value": "\"scam.aligned-moved.low_pp\": 4.51",
+      "status": "verified",
+      "detail": "'\"scam.aligned-moved.low_pp\": 4.51' found in results\\headlines.json"
+    },
+    {
+      "id": "rta.aligned-moved.low_pp",
+      "source": "results\\headlines.json",
+      "value": "\"rta.aligned-moved.low_pp\": 4.31",
+      "status": "verified",
+      "detail": "'\"rta.aligned-moved.low_pp\": 4.31' found in results\\headlines.json"
+    },
+    {
+      "id": "scam.aligned-moved.high_pp",
+      "source": "results\\headlines.json",
+      "value": "\"scam.aligned-moved.high_pp\": 8.08",
+      "status": "verified",
+      "detail": "'\"scam.aligned-moved.high_pp\": 8.08' found in results\\headlines.json"
+    },
+    {
+      "id": "rta.aligned-moved.high_pp",
+      "source": "results\\headlines.json",
+      "value": "\"rta.aligned-moved.high_pp\": 7.29",
+      "status": "verified",
+      "detail": "'\"rta.aligned-moved.high_pp\": 7.29' found in results\\headlines.json"
+    },
+    {
+      "id": "scam.difference-of-gains.estimate_pp",
+      "source": "results\\headlines.json",
+      "value": "\"scam.difference-of-gains.estimate_pp\": 5.0",
+      "status": "verified",
+      "detail": "'\"scam.difference-of-gains.estimate_pp\": 5.0' found in results\\headlines.json"
+    },
+    {
+      "id": "rta.difference-of-gains.estimate_pp",
+      "source": "results\\headlines.json",
+      "value": "\"rta.difference-of-gains.estimate_pp\": 4.1",
+      "status": "verified",
+      "detail": "'\"rta.difference-of-gains.estimate_pp\": 4.1' found in results\\headlines.json"
+    },
+    {
+      "id": "scam.card-matched.estimate_pp",
+      "source": "results\\headlines.json",
+      "value": "\"scam.card-matched.estimate_pp\": -9.9",
+      "status": "verified",
+      "detail": "'\"scam.card-matched.estimate_pp\": -9.9' found in results\\headlines.json"
+    },
+    {
+      "id": "rta.card-matched.estimate_pp",
+      "source": "results\\headlines.json",
+      "value": "\"rta.card-matched.estimate_pp\": -7.2",
+      "status": "verified",
+      "detail": "'\"rta.card-matched.estimate_pp\": -7.2' found in results\\headlines.json"
+    },
+    {
+      "id": "scam.vocabulary.verified.anchored_pct",
+      "source": "results\\headlines.json",
+      "value": "\"scam.vocabulary.verified.anchored_pct\": 62.44",
+      "status": "verified",
+      "detail": "'\"scam.vocabulary.verified.anchored_pct\": 62.44' found in results\\headlines.json"
+    },
+    {
+      "id": "rta.vocabulary.verified.anchored_pct",
+      "source": "results\\headlines.json",
+      "value": "\"rta.vocabulary.verified.anchored_pct\": 61.28",
+      "status": "verified",
+      "detail": "'\"rta.vocabulary.verified.anchored_pct\": 61.28' found in results\\headlines.json"
+    },
+    {
+      "id": "scam.vocabulary.verified.change_pct",
+      "source": "results\\headlines.json",
+      "value": "\"scam.vocabulary.verified.change_pct\": 52.18",
+      "status": "verified",
+      "detail": "'\"scam.vocabulary.verified.change_pct\": 52.18' found in results\\headlines.json"
+    },
+    {
+      "id": "rta.vocabulary.verified.change_pct",
+      "source": "results\\headlines.json",
+      "value": "\"rta.vocabulary.verified.change_pct\": 51.87",
+      "status": "verified",
+      "detail": "'\"rta.vocabulary.verified.change_pct\": 51.87' found in results\\headlines.json"
+    },
+    {
+      "id": "scam.vocabulary.all.anchored_pct",
+      "source": "results\\headlines.json",
+      "value": "\"scam.vocabulary.all.anchored_pct\": 39.71",
+      "status": "verified",
+      "detail": "'\"scam.vocabulary.all.anchored_pct\": 39.71' found in results\\headlines.json"
+    },
+    {
+      "id": "rta.vocabulary.all.anchored_pct",
+      "source": "results\\headlines.json",
+      "value": "\"rta.vocabulary.all.anchored_pct\": 41.62",
+      "status": "verified",
+      "detail": "'\"rta.vocabulary.all.anchored_pct\": 41.62' found in results\\headlines.json"
+    },
+    {
+      "id": "scam.vocabulary.all.change_pct",
+      "source": "results\\headlines.json",
+      "value": "\"scam.vocabulary.all.change_pct\": 40.67",
+      "status": "verified",
+      "detail": "'\"scam.vocabulary.all.change_pct\": 40.67' found in results\\headlines.json"
+    },
+    {
+      "id": "rta.vocabulary.all.change_pct",
+      "source": "results\\headlines.json",
+      "value": "\"rta.vocabulary.all.change_pct\": 40.22",
+      "status": "verified",
+      "detail": "'\"rta.vocabulary.all.change_pct\": 40.22' found in results\\headlines.json"
+    },
+    {
+      "id": "scam.extra.search_pct",
+      "source": "results\\headlines.json",
+      "value": "\"scam.extra.search_pct\": 58.43",
+      "status": "verified",
+      "detail": "'\"scam.extra.search_pct\": 58.43' found in results\\headlines.json"
+    },
+    {
+      "id": "rta.extra.search_pct",
+      "source": "results\\headlines.json",
+      "value": "\"rta.extra.search_pct\": 51.99",
+      "status": "verified",
+      "detail": "'\"rta.extra.search_pct\": 51.99' found in results\\headlines.json"
+    },
+    {
+      "id": "scam.extra.search_calls_per_case",
+      "source": "results\\headlines.json",
+      "value": "\"scam.extra.search_calls_per_case\": 2.5",
+      "status": "verified",
+      "detail": "'\"scam.extra.search_calls_per_case\": 2.5' found in results\\headlines.json"
+    },
+    {
+      "id": "rta.extra.search_calls_per_case",
+      "source": "results\\headlines.json",
+      "value": "\"rta.extra.search_calls_per_case\": 3.08",
+      "status": "verified",
+      "detail": "'\"rta.extra.search_calls_per_case\": 3.08' found in results\\headlines.json"
+    },
+    {
+      "id": "scam.extra.source_pct",
+      "source": "results\\headlines.json",
+      "value": "\"scam.extra.source_pct\": 40.18",
+      "status": "verified",
+      "detail": "'\"scam.extra.source_pct\": 40.18' found in results\\headlines.json"
+    },
+    {
+      "id": "rta.extra.source_pct",
+      "source": "results\\headlines.json",
+      "value": "\"rta.extra.source_pct\": 45.09",
+      "status": "verified",
+      "detail": "'\"rta.extra.source_pct\": 45.09' found in results\\headlines.json"
+    },
+    {
+      "id": "scam.extra.oracle_pct",
+      "source": "results\\headlines.json",
+      "value": "\"scam.extra.oracle_pct\": 57.11",
+      "status": "verified",
+      "detail": "'\"scam.extra.oracle_pct\": 57.11' found in results\\headlines.json"
+    },
+    {
+      "id": "rta.extra.oracle_pct",
+      "source": "results\\headlines.json",
+      "value": "\"rta.extra.oracle_pct\": 50.58",
+      "status": "verified",
+      "detail": "'\"rta.extra.oracle_pct\": 50.58' found in results\\headlines.json"
+    },
+    {
+      "id": "scam.main.search_pct",
+      "source": "results\\headlines.json",
+      "value": "\"scam.main.search_pct\": 62.47",
+      "status": "verified",
+      "detail": "'\"scam.main.search_pct\": 62.47' found in results\\headlines.json"
+    },
+    {
+      "id": "rta.main.search_pct",
+      "source": "results\\headlines.json",
+      "value": "\"rta.main.search_pct\": 53.26",
+      "status": "verified",
+      "detail": "'\"rta.main.search_pct\": 53.26' found in results\\headlines.json"
+    },
+    {
+      "id": "scam.main.search_calls_per_case",
+      "source": "results\\headlines.json",
+      "value": "\"scam.main.search_calls_per_case\": 2.3",
+      "status": "verified",
+      "detail": "'\"scam.main.search_calls_per_case\": 2.3' found in results\\headlines.json"
+    },
+    {
+      "id": "rta.main.search_calls_per_case",
+      "source": "results\\headlines.json",
+      "value": "\"rta.main.search_calls_per_case\": 2.99",
+      "status": "verified",
+      "detail": "'\"rta.main.search_calls_per_case\": 2.99' found in results\\headlines.json"
+    },
+    {
+      "id": "scam.main.four_pct",
+      "source": "results\\headlines.json",
+      "value": "\"scam.main.four_pct\": 59.62",
+      "status": "verified",
+      "detail": "'\"scam.main.four_pct\": 59.62' found in results\\headlines.json"
+    },
+    {
+      "id": "rta.main.four_pct",
+      "source": "results\\headlines.json",
+      "value": "\"rta.main.four_pct\": 47.2",
+      "status": "verified",
+      "detail": "'\"rta.main.four_pct\": 47.2' found in results\\headlines.json"
+    },
+    {
+      "id": "scam.main.source_pct",
+      "source": "results\\headlines.json",
+      "value": "\"scam.main.source_pct\": 39.91",
+      "status": "verified",
+      "detail": "'\"scam.main.source_pct\": 39.91' found in results\\headlines.json"
+    },
+    {
+      "id": "rta.main.source_pct",
+      "source": "results\\headlines.json",
+      "value": "\"rta.main.source_pct\": 46.59",
+      "status": "verified",
+      "detail": "'\"rta.main.source_pct\": 46.59' found in results\\headlines.json"
+    },
+    {
+      "id": "scam.main.pilot64_pct",
+      "source": "results\\headlines.json",
+      "value": "\"scam.main.pilot64_pct\": 58.42",
+      "status": "verified",
+      "detail": "'\"scam.main.pilot64_pct\": 58.42' found in results\\headlines.json"
+    },
+    {
+      "id": "rta.main.pilot64_pct",
+      "source": "results\\headlines.json",
+      "value": "\"rta.main.pilot64_pct\": 49.36",
+      "status": "verified",
+      "detail": "'\"rta.main.pilot64_pct\": 49.36' found in results\\headlines.json"
+    },
+    {
+      "id": "scam.main.reversed",
+      "source": "results\\headlines.json",
+      "value": "\"scam.main.reversed\": 92",
+      "status": "verified",
+      "detail": "'\"scam.main.reversed\": 92' found in results\\headlines.json"
+    },
+    {
+      "id": "rta.main.reversed",
+      "source": "results\\headlines.json",
+      "value": "\"rta.main.reversed\": 118",
+      "status": "verified",
+      "detail": "'\"rta.main.reversed\": 118' found in results\\headlines.json"
+    },
+    {
+      "id": "scam.main.n",
+      "source": "results\\headlines.json",
+      "value": "\"scam.main.n\": 6883",
+      "status": "verified",
+      "detail": "'\"scam.main.n\": 6883' found in results\\headlines.json"
+    },
+    {
+      "id": "rta.main.n",
+      "source": "results\\headlines.json",
+      "value": "\"rta.main.n\": 5911",
+      "status": "verified",
+      "detail": "'\"rta.main.n\": 5911' found in results\\headlines.json"
+    },
+    {
+      "id": "scam.main.split32.recall_pct",
+      "source": "results\\headlines.json",
+      "value": "\"scam.main.split32.recall_pct\": 62.35",
+      "status": "verified",
+      "detail": "'\"scam.main.split32.recall_pct\": 62.35' found in results\\headlines.json"
+    },
+    {
+      "id": "rta.main.split32.recall_pct",
+      "source": "results\\headlines.json",
+      "value": "\"rta.main.split32.recall_pct\": 53.07",
+      "status": "verified",
+      "detail": "'\"rta.main.split32.recall_pct\": 53.07' found in results\\headlines.json"
+    },
+    {
+      "id": "scam.main.split32.calls_per_case",
+      "source": "results\\headlines.json",
+      "value": "\"scam.main.split32.calls_per_case\": 1.52",
+      "status": "verified",
+      "detail": "'\"scam.main.split32.calls_per_case\": 1.52' found in results\\headlines.json"
+    },
+    {
+      "id": "rta.main.split32.calls_per_case",
+      "source": "results\\headlines.json",
+      "value": "\"rta.main.split32.calls_per_case\": 1.62",
+      "status": "verified",
+      "detail": "'\"rta.main.split32.calls_per_case\": 1.62' found in results\\headlines.json"
+    },
+    {
+      "id": "scam.main.split32.absolute_gap_pp",
+      "source": "results\\headlines.json",
+      "value": "\"scam.main.split32.absolute_gap_pp\": 0.13",
+      "status": "verified",
+      "detail": "'\"scam.main.split32.absolute_gap_pp\": 0.13' found in results\\headlines.json"
+    },
+    {
+      "id": "rta.main.split32.absolute_gap_pp",
+      "source": "results\\headlines.json",
+      "value": "\"rta.main.split32.absolute_gap_pp\": 0.2",
+      "status": "verified",
+      "detail": "'\"rta.main.split32.absolute_gap_pp\": 0.2' found in results\\headlines.json"
+    },
+    {
+      "id": "scam.extra.split32.recall_pct",
+      "source": "results\\headlines.json",
+      "value": "\"scam.extra.split32.recall_pct\": 58.27",
+      "status": "verified",
+      "detail": "'\"scam.extra.split32.recall_pct\": 58.27' found in results\\headlines.json"
+    },
+    {
+      "id": "rta.extra.split32.recall_pct",
+      "source": "results\\headlines.json",
+      "value": "\"rta.extra.split32.recall_pct\": 51.63",
+      "status": "verified",
+      "detail": "'\"rta.extra.split32.recall_pct\": 51.63' found in results\\headlines.json"
+    },
+    {
+      "id": "scam.extra.split32.calls_per_case",
+      "source": "results\\headlines.json",
+      "value": "\"scam.extra.split32.calls_per_case\": 1.68",
+      "status": "verified",
+      "detail": "'\"scam.extra.split32.calls_per_case\": 1.68' found in results\\headlines.json"
+    },
+    {
+      "id": "rta.extra.split32.calls_per_case",
+      "source": "results\\headlines.json",
+      "value": "\"rta.extra.split32.calls_per_case\": 1.67",
+      "status": "verified",
+      "detail": "'\"rta.extra.split32.calls_per_case\": 1.67' found in results\\headlines.json"
+    },
+    {
+      "id": "live_questions",
+      "source": "results\\headlines.json",
+      "value": "\"live_questions\": 16801",
+      "status": "verified",
+      "detail": "'\"live_questions\": 16801' found in results\\headlines.json"
+    },
+    {
+      "id": "live_mismatches",
+      "source": "results\\headlines.json",
+      "value": "\"live_mismatches\": 0",
+      "status": "verified",
+      "detail": "'\"live_mismatches\": 0' found in results\\headlines.json"
+    },
+    {
+      "id": "scam.b16.GG.hand_accuracy_pct",
+      "source": "results\\headlines.json",
+      "value": "\"scam.b16.GG.hand_accuracy_pct\": 38.3",
+      "status": "verified",
+      "detail": "'\"scam.b16.GG.hand_accuracy_pct\": 38.3' found in results\\headlines.json"
+    },
+    {
+      "id": "scam.b16.QQ.hand_accuracy_pct",
+      "source": "results\\headlines.json",
+      "value": "\"scam.b16.QQ.hand_accuracy_pct\": 51.12",
+      "status": "verified",
+      "detail": "'\"scam.b16.QQ.hand_accuracy_pct\": 51.12' found in results\\headlines.json"
+    }
+  ],
+  "summary": {
+    "verified": 74
+  }
+}
