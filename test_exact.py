@@ -88,6 +88,19 @@ class ExactTests(unittest.TestCase):
         self.assertEqual(d["calls"],36)
         self.assertEqual(certificate(b,2)[0],36)
 
+    def test_verified_prefix_can_pay_one_per_reversal(self):
+        # A wins only at 1. B and C always choose the word. Verification
+        # rejects A, leaving a valid prefix bigger than the single slot.
+        b=np.ones((3,32),dtype=bool)
+        b[0,1:]=False
+        d=self.trial(b,1,first=1)
+        weights,reference,_=select(3,1,lambda ix,j:b[ix,j-1])
+        np.testing.assert_array_equal(weights,[0.,.5,.5])
+        self.assertEqual(reference,13)
+        self.assertEqual(d["fallback"],0)
+        self.assertEqual(d["calls"],14)
+        self.assertEqual(d["pilot_calls"],0)
+
     def test_bad_settings(self):
         for kw in ({"first":3},{"ids":[1,1]},{"ids":[-1]},{"ids":[]},{"first":2,"ids":[1]}):
             with self.assertRaises(ValueError):

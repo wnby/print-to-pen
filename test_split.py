@@ -56,6 +56,43 @@ class SplitTests(unittest.TestCase):
         np.testing.assert_array_equal(p0,[0,1])
         np.testing.assert_array_equal(p1,[1,0])
 
+    def test_pilot_reversal_equality(self):
+        # The sampled first index is itself attainable under the pilot rule.
+        d=np.zeros((2,32),dtype=bool)
+        d[0,:2]=True
+        d[1,1:]=True
+        query=lambda ix,j:d[ix,j-1]
+        p0,_=select_split(2,1,query,first=32)
+        p1,r=select_split(2,1,query,ids=[1],rank=pilot_rank(2,1,1)[0])
+        np.testing.assert_array_equal(p0,[0.,1.])
+        np.testing.assert_array_equal(p1,[1.,0.])
+        self.assertEqual(r["first"],2)
+
+    def test_prefix_probability_does_not_control_raw_flags(self):
+        # Encode nominal odd bins on the full-first path only. Unasked
+        # answers stay zero, including the four unflagged rows at the end.
+        d=np.zeros((20,32),dtype=bool)
+        for i,z in enumerate(range(1,32,2)):
+            d[i,31]=True
+            lo,hi=0,32
+            while lo+1<hi:
+                j=(lo+hi)//2
+                d[i,j-1]=(z<=j)
+                if z<=j:
+                    hi=j
+                else:
+                    lo=j
+        z=bins(d)
+        np.testing.assert_array_equal(z,list(range(1,32,2))+[33]*4)
+        self.assertEqual(pilot_rank(20,2,1),(1,.05))
+        prefix=flags=0
+        for i in range(20):
+            _,r=select_split(20,2,lambda ix,j:d[ix,j-1],ids=[i],rank=1)
+            j=r["first"]
+            prefix+=int(j<32 and (z<=j).sum()<2)
+            flags+=int(j<32 and d[:,j-1].sum()<2)
+        self.assertEqual((prefix,flags),(1,16))
+
     def test_sample_order_and_cache(self):
         rng = np.random.default_rng(17)
         cases = (np.zeros((61,32),bool), np.ones((61,32),bool),

@@ -55,6 +55,42 @@ class ForecastTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             combine(ids,frame,["hand"])
 
+    def test_leading_space_does_not_override_the_primary_result(self):
+        # Three constructed pairs, with two and one failure respectively.
+        # One of the bare-token hand comparisons is a tie.
+        from vl_summary import combine, spelling_check, VIEWS
+        import pandas as pd
+        sub=pd.DataFrame(dict(uid=list("abc"),dataset=["unit"]*3,selected=["1","0","0"]))
+        rows=[]
+        for i,u in enumerate("abc"):
+            for v in VIEWS:
+                left=1 if v!="hand" else [-1,-1,1][i]
+                right=1 if v!="hand" else [0,1,-1][i]
+                for slot in ("A","B"):
+                    sign=1 if slot=="A" else -1
+                    rows.append(dict(uid=u,view=v,object_slot=slot,logit_a=sign*left,
+                                     logit_b=0,bare_a=sign*right,bare_b=0,top_logit=2,top_id=999))
+        logs=pd.DataFrame(rows)
+        primary=combine(sub,logs,VIEWS)
+        a,b=spelling_check(sub,logs,primary)
+        self.assertEqual((a["hits"],a["failures"],a["recall"]),(1,2,.5))
+        self.assertEqual((b["hits"],b["failures"],b["recall"]),(0,1,0.))
+        self.assertEqual((a["changed"],b["changed"]),(3,3))
+        self.assertEqual(logs.logit_a.tolist(),[r["logit_a"] for r in rows])
+        self.assertEqual(primary["hand"]["both"].tolist(),[-1.,-1.,1.])
+
+    def test_decoder_template_and_expansion(self):
+        from verify_vl import expanded, template
+        case={"object":"red mug","word":"stool"}
+        text=template(case,"B",True)
+        self.assertIn("A. stool\nB. red mug",text)
+        self.assertTrue(text.endswith("\nAssistant:"))
+        expanded_text=expanded(case,"B",True)
+        self.assertEqual(expanded_text.count("<image>"),405)
+        self.assertEqual(expanded_text.count("<row_"),4)
+        self.assertEqual(expanded_text.count("<global-img>"),1)
+        self.assertEqual(expanded(case,"A",False).count("<|image_pad|>"),324)
+
     def test_integer_resampling_against_expansion(self):
         import numpy as np
         from vl_summary import performance

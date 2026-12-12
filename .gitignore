@@ -25,3 +25,5 @@ paper/*.lot
 .pytest_cache/
 results/.vl_*.incomplete
 results/vl_*.partial
+results/.smol_*.incomplete
+results/smol_*.partial

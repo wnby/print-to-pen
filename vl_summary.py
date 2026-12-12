@@ -76,9 +76,9 @@ def source(root,name):
     return pd.read_csv(root/name,keep_default_na=False,float_precision="round_trip")
 
 
-def screen(root):
+def screen(root, prefix="vl"):
     """Measure the hits in the first phase without reading any complement or print query."""
-    issued = source(root,"vl_screen.csv.gz")
+    issued = source(root,prefix+"_screen.csv.gz")
     cases = pd.DataFrame(checked(root))
     output = []
     assert len(issued)==1732 and set(issued.phase)=={"screen"}
@@ -94,24 +94,50 @@ def screen(root):
     return output
 
 
-def summarize(root):
-    upfront = screen(root)
+def spelling_check(sub,logs,primary):
+    """Change only the two token columns read from each stored forward pass."""
+    ds = sub["dataset"].iloc[0]
+    selected = sub.selected.eq("1").to_numpy()
+    alt = logs.copy()
+    alt["logit_a"], alt["logit_b"] = logs.bare_a, logs.bare_b
+    bare = combine(sub,alt,VIEWS)
+    def event(x):
+        return (x["blank"]["both"]>0) & (x["hand"]["both"]<0)
+    first,second = event(primary),event(bare)
+    changed = (first!=second).sum()
+    out = []
+    for variant,hits,options in (("space",first,(330,389)),("bare",second,(49,50))):
+        found = (hits & selected).sum()
+        if not hits.sum():
+            raise ValueError("Recall undefined for empty failure set")
+        out.append(dict(dataset=ds,tokens=variant,n=len(sub),k=int(selected.sum()),hits=found,
+                        failures=hits.sum(),recall=found/hits.sum(),changed=changed,
+                        prompts=len(logs),ab_top=logs.top_id.isin(options).sum()))
+    return out
+
+
+def summarize(root, prefix="vl"):
+    upfront = screen(root,prefix)
     cases = pd.DataFrame(checked(root))
-    raw = pd.concat([source(root,"vl_screen.csv.gz"),source(root,"vl_remainder.csv.gz")])
+    raw = pd.concat([source(root,prefix+"_screen.csv.gz"),source(root,prefix+"_remainder.csv.gz")],ignore_index=True)
     assert len(raw)==12972 and set(raw.dataset)==set(COLLECTIONS)
     counts = source(root,"cluster_counts.csv.gz")
     quality,stats,ci,replicates,by_case = [],[],[],[],[]
+    spelling = []
+    choices = [32,33] if prefix=="vl" else [330,389]
     for ds,total in COLLECTIONS.items():
         sub = cases[cases.dataset.eq(ds)].sort_values("uid")
         logs = raw.loc[raw.dataset.eq(ds)]
         margins = combine(sub,logs,VIEWS)
+        if prefix=="smol":
+            spelling.extend(spelling_check(sub,logs,margins))
         for view in VIEWS:
             parts = logs.loc[logs.view.eq(view)]
             x,z,u = (margins[view][v] for v in ("A","B","both"))
             quality.append(dict(dataset=ds,view=view,n=total,correct=(u>0).sum(),negative=(u<0).sum(),
                       zero=(u==0).sum(),a_zero=(x==0).sum(),b_zero=(z==0).sum(),
                       opposite=(x*z<0).sum(),different=(np.sign(x)!=np.sign(z)).sum(),
-                      prompts=len(parts),ab_top=parts.top_id.isin([32,33]).sum(),
+                      prompts=len(parts),ab_top=parts.top_id.isin(choices).sum(),
                       a_correct=(x>0).sum(),b_correct=(z>0).sum()))
         for i,row in enumerate(sub.itertuples()):
             record = dict(dataset=ds,uid=row.uid,selected=int(row.selected))
@@ -163,9 +189,11 @@ def summarize(root):
                         row[name] = format(diff[name][j],".12g") if name in diff and np.isfinite(diff[name][j]) else ""
                     replicates.append(row)
     for name,items in (("quality",quality),("scores",stats),("intervals",ci)):
-        write_table(items,root/("vl_"+name+".csv"))
-    write_rows(replicates,root/"vl_draws.csv.gz")
-    write_rows(by_case,root/"vl_margins.csv.gz")
+        write_table(items,root/(prefix+"_"+name+".csv"))
+    if prefix=="smol":
+        write_table(spelling,root/"smol_tokens.csv")
+    write_rows(replicates,root/(prefix+"_draws.csv.gz"))
+    write_rows(by_case,root/(prefix+"_margins.csv.gz"))
     print(pd.DataFrame([s for s in stats if s["slot"]=="both"]).to_string(index=False))
     print(pd.DataFrame(ci).to_string(index=False))
 
@@ -174,10 +202,12 @@ if __name__=="__main__":
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--results",type=Path,default=Path("results"))
     ap.add_argument("--screen-only",action="store_true")
+    ap.add_argument("--smol",action="store_true",help="Rebuild the separate SmolVLM replication")
     args=ap.parse_args()
-    screen_rows=screen(args.results)
-    write_table(screen_rows,args.results/"vl_screen_yield.csv")
+    prefix="smol" if args.smol else "vl"
+    screen_rows=screen(args.results,prefix)
+    write_table(screen_rows,args.results/(prefix+"_screen_yield.csv"))
     if args.screen_only:
         print(pd.DataFrame(screen_rows).to_string(index=False))
     else:
-        summarize(args.results)
+        summarize(args.results,prefix)

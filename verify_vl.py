@@ -68,8 +68,12 @@ def ranks(root):
     return table
 
 
-def template(item, slot):
+def template(item, slot, smol=False):
     a,b = (item["object"],item["word"]) if slot=="A" else (item["word"],item["object"])
+    if smol:
+        # SmolVLM expands a copy. Its trace hashes the unexpanded chat string.
+        return ("<|im_start|>User:<image>Which object is shown in the photo?\n"
+                f"A. {a}\nB. {b}\nAnswer with just A or B.<end_of_utterance>\nAssistant:")
     return ("<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n"
             # The processor expands the image placeholder in the list in place.
             "<|im_start|>user\n<|vision_start|>"+"<|image_pad|>"*324+"<|vision_end|>"
@@ -77,7 +81,17 @@ def template(item, slot):
             "Answer with just A or B.<|im_end|>\n<|im_start|>assistant\n")
 
 
-def raw_scores(root, screen_only=False):
+def expanded(item,slot,smol):
+    text=template(item,slot,smol)
+    if not smol:
+        return text
+    edge="<fake_token_around_image>"
+    block="<image>"*81
+    tiles="".join("".join(f"{edge}<row_{i}_col_{j}>{block}" for j in [1,2])+"\n" for i in [1,2])
+    return text.replace("<image>",tiles+"\n"+edge+"<global-img>"+block+edge)
+
+
+def raw_scores(root, screen_only=False, smol=False):
     table = ranks(root)
     images = read(root/"image_digests.csv.gz")
     hashes = {(r["uid"],r["role"]): r["file_sha256"] for r in images}
@@ -86,22 +100,35 @@ def raw_scores(root, screen_only=False):
         assert all(r[k] == table[r["uid"]][k] for k in ("word","dataset","object"))
     seen, margins, top = {}, defaultdict(dict), {}
     times = {}
-    manifest = json.loads((ROOT/"vl_inputs.json").read_bytes())["qwen2vl"]
+    prefix="smol_" if smol else "vl_"
+    key="smolvlm" if smol else "qwen2vl"
+    choices=[330,389] if smol else [32,33]
+    manifest = json.loads((ROOT/(prefix+"inputs.json")).read_bytes())[key]
     for phase in (["screen"] if screen_only else ["screen","remainder"]):
-        path = root/("vl_"+phase+".csv.gz")
-        config = json.loads((root/("vl_"+phase+".json")).read_bytes())
+        path = root/(prefix+phase+".csv.gz")
+        config = json.loads((root/(prefix+phase+".json")).read_bytes())
         assert config["phase"]==phase and config["forecast_sha256"]==FILE_HASH
         assert config["repo"]==manifest["repo"] and config["revision"]==manifest["revision"]
-        assert config["choice_ids"] == [32,33] and config["precision"]=="bfloat16"
+        assert config["choice_ids"] == choices and config["precision"]=="bfloat16"
         assert config["attention"]=="sdpa" and not config["use_cache"] and config["eval"]
         assert config["output_sha256"]==digest(path)
-        assert set(config["sources"])=={"vl_forecast.py","vl_infer.py","vl_fetch.py","vl_inputs.json",
-                                        "paired_data.py","inputs.json","workflow/handoff.md"}
+        required={"vl_forecast.py","vl_infer.py","vl_fetch.py","vl_inputs.json",
+                  "paired_data.py","inputs.json","workflow/handoff.md"}
+        if smol:
+            required.update({"smol_infer.py","smol_fetch.py","smol_inputs.json","workflow/smol.md"})
+            assert config["bare_ids"]==[49,50] and config["image_tokens"]==405
+            assert config["tiles"]==5 and config["tile_size"]==384 and config["longest_edge"]==768
+            assert config["parameters"]==2246272880
+            assert config["vision_attention"]=="Idefics3VisionAttention"
+            assert config["text_attention"]=="LlamaSdpaAttention"
+        else:
+            assert config["grid_thw"]==[1,36,36]
+        assert set(config["sources"])==required
         assert all(digest(ROOT/name)==d for name,d in config["sources"].items())
         times[phase] = [datetime.fromisoformat(config[k]) for k in ("start_utc","end_utc")]
         assert times[phase][0] <= times[phase][1]
         if phase=="remainder":
-            assert config["screen_sha256"]==digest(root/"vl_screen.csv.gz")
+            assert config["screen_sha256"]==digest(root/(prefix+"screen.csv.gz"))
             assert times["screen"][1] <= times["remainder"][0]
         prompts = read(path)
         assert len(prompts)==config["queries"]=={"screen":1732,"remainder":11240}[phase]
@@ -112,14 +139,19 @@ def raw_scores(root, screen_only=False):
             assert r["phase"] == phase and r["dataset"] == table[uid]["dataset"]
             assert (phase=="screen") == (table[uid]["selected"]=="1" and role!="print")
             assert r["image_sha256"]==hashes[uid,role]
-            assert r["text_sha256"]==sha256(template(table[uid],slot).encode()).hexdigest()
-            assert len(bytes.fromhex(r["ids_sha256"]))==32 and int(r["tokens"])>324
+            assert r["text_sha256"]==sha256(template(table[uid],slot,smol).encode()).hexdigest()
+            assert len(bytes.fromhex(r["ids_sha256"]))==32 and int(r["tokens"])>(405 if smol else 324)
             assert observed_ids.setdefault(r["text_sha256"],r["ids_sha256"])==r["ids_sha256"]
             a,b,x = (float(r[col]) for col in ("logit_a","logit_b","top_logit"))
             assert all(math.isfinite(v) for v in (a,b,x)) and x>=max(a,b)
             t = int(r["top_id"])
-            if t in (32,33):
-                assert x == (a if t==32 else b)
+            if t in choices:
+                assert x == (a if t==choices[0] else b)
+            if smol:
+                for token,col in [(49,"bare_a"),(50,"bare_b")]:
+                    assert math.isfinite(float(r[col])) and float(r[col])<=x
+                    if t==token:
+                        assert float(r[col])==x
             key = uid,role,slot
             assert key not in seen
             seen[key] = phase
@@ -144,8 +176,8 @@ def raw_scores(root, screen_only=False):
     return table,margins,top
 
 
-def index_rows(root,name,fields):
-    path=root/("vl_"+name+(".csv.gz" if name in ("draws","margins") else ".csv"))
+def index_rows(root,name,fields,smol=False):
+    path=root/(("smol_" if smol else "vl_")+name+(".csv.gz" if name in ("draws","margins") else ".csv"))
     rows=read(path)
     mapping={tuple(r[k] for k in fields): r for r in rows}
     assert len(mapping)==len(rows)
@@ -157,8 +189,8 @@ def equal(row,**target):
         assert math.isclose(float(row[key]),value,rel_tol=1e-10,abs_tol=1e-10), (key,row[key],value)
 
 
-def verify_upfront(root,table,margins):
-    records=index_rows(root,"screen_yield",["dataset","slot"])
+def verify_upfront(root,table,margins,smol=False):
+    records=index_rows(root,"screen_yield",["dataset","slot"],smol)
     assert len(records)==6
     for ds,(n,k) in QUOTA.items():
         uids=[u for u,row in table.items() if row["dataset"]==ds and int(row["position_p"])<=k]
@@ -170,15 +202,16 @@ def verify_upfront(root,table,margins):
     print("Six phase-one summaries verified using the selected pairs only.")
 
 
-def verify_all(root,table,margins,top):
+def verify_all(root,table,margins,top,smol=False):
     from verify_clusters import resamples,quantile
     from itertools import groupby
     from fractions import Fraction
-    quality=index_rows(root,"quality",["dataset","view"])
-    raw=index_rows(root,"margins",["uid"])
-    stats=index_rows(root,"scores",["dataset","scope","slot","rule"])
-    ci=index_rows(root,"intervals",["dataset","scope","cluster","test","control"])
-    all_draws=index_rows(root,"draws",["dataset","scope","cluster","draw"])
+    choices=(330,389) if smol else (32,33)
+    quality=index_rows(root,"quality",["dataset","view"],smol)
+    raw=index_rows(root,"margins",["uid"],smol)
+    stats=index_rows(root,"scores",["dataset","scope","slot","rule"],smol)
+    ci=index_rows(root,"intervals",["dataset","scope","cluster","test","control"],smol)
+    all_draws=index_rows(root,"draws",["dataset","scope","cluster","draw"],smol)
     assert (len(quality),len(raw),len(stats),len(ci),len(all_draws))==(6,2162,60,20,32000)
     for ds,(n,k) in QUOTA.items():
         uids=sorted(u for u,row in table.items() if row["dataset"]==ds)
@@ -195,7 +228,7 @@ def verify_all(root,table,margins,top):
             equal(quality[ds,v],n=n,correct=sum(q>0 for q in U),negative=sum(q<0 for q in U),
                   zero=U.count(0),a_zero=A.count(0),b_zero=B.count(0),
                   opposite=sum(a*b<0 for a,b in zip(A,B)),different=different,
-                  prompts=2*n,ab_top=sum(top[u,v,s] in (32,33) for s in ("A","B") for u in uids),
+                  prompts=2*n,ab_top=sum(top[u,v,s] in choices for s in ("A","B") for u in uids),
                   a_correct=sum(q>0 for q in A),b_correct=sum(q>0 for q in B))
         for slot in ("A","B","both"):
             b={u:margins[u,"blank"][slot] for u in uids}
@@ -260,12 +293,35 @@ def verify_all(root,table,margins,top):
     print("Independent arithmetic checked 6,486 margins, 60 performance rows, 32,000 draws and 20 intervals.")
 
 
-def verify_tokens(root, weights, screen_only=False):
+def verify_spelling(root,table,margins):
+    records=index_rows(root,"tokens",["dataset","tokens"],True)
+    assert len(records)==4
+    rows=read(root/"smol_screen.csv.gz")+read(root/"smol_remainder.csv.gz")
+    bare=defaultdict(float)
+    for r in rows:
+        mult=1 if r["object_slot"]=="A" else -1
+        bare[r["uid"],r["view"]]+=mult*(float(r["bare_a"])-float(r["bare_b"]))
+    for ds,(n,k) in QUOTA.items():
+        ids={u for u,r in table.items() if r["dataset"]==ds}
+        selected={u for u in ids if int(table[u]["position_p"])<=k}
+        original={u for u in ids if margins[u,"blank"]["both"]>0>margins[u,"hand"]["both"]}
+        other={u for u in ids if bare[u,"blank"]>0>bare[u,"hand"]}
+        for variant,events,tokens in [("space",original,(330,389)),("bare",other,(49,50))]:
+            count=sum(int(r["top_id"]) in tokens for r in rows if r["dataset"]==ds)
+            hits=len(events & selected)
+            equal(records[ds,variant],n=n,k=k,hits=hits,failures=len(events),
+                  changed=len(original ^ other),prompts=n*6,ab_top=count,recall=hits/len(events))
+    print("Space and no-space alternative tokens verified on identical logits.")
+
+
+def verify_tokens(root, weights, screen_only=False, smol=False):
     """Optional CPU tokenizer check against the pinned fast-tokenizer definition."""
     from tokenizers import Tokenizer, AddedToken
     from hashlib import sha1
-    specs=json.loads((ROOT/"vl_inputs.json").read_bytes())["qwen2vl"]["files"]
-    folder=weights/"qwen2vl"
+    prefix="smol_" if smol else "vl_"
+    key="smolvlm" if smol else "qwen2vl"
+    specs=json.loads((ROOT/(prefix+"inputs.json")).read_bytes())[key]["files"]
+    folder=weights/key
     for name in ("tokenizer.json","tokenizer_config.json"):
         spec=specs[name]
         b=(folder/name).read_bytes()
@@ -282,22 +338,28 @@ def verify_tokens(root, weights, screen_only=False):
             assert d["special"]
             tokenizer.add_special_tokens([AddedToken(**d)])
         assert tokenizer.token_to_id(d["content"])==int(tok)
-    for x,i in zip(("A","B"),(32,33)):
+    options=[(" A",330),(" B",389),("A",49),("B",50)] if smol else [("A",32),("B",33)]
+    for x,i in options:
         assert tokenizer.encode(x,add_special_tokens=False).ids==[i]
+        if smol:
+            assert tokenizer.encode("Assistant:"+x,add_special_tokens=False).ids==(
+                tokenizer.encode("Assistant:",add_special_tokens=False).ids+[i])
     source=ranks(root)
-    prompts=read(root/"vl_screen.csv.gz")
+    prompts=read(root/(prefix+"screen.csv.gz"))
     if not screen_only:
-        prompts+=read(root/"vl_remainder.csv.gz")
+        prompts+=read(root/(prefix+"remainder.csv.gz"))
     expected={}
     for row in prompts:
         key=row["text_sha256"]
         if key not in expected:
-            msg=template(source[row["uid"]],row["object_slot"])
+            msg=expanded(source[row["uid"]],row["object_slot"],smol)
             ids=tokenizer.encode(msg,add_special_tokens=False).ids
+            if smol:
+                assert ids.count(49153)==405 and ids[-1]==42
             digest_id=sha256(json.dumps(ids,separators=(",",":")).encode()).hexdigest()
             expected[key]=(digest_id,len(ids))
         assert expected[key]==(row["ids_sha256"],int(row["tokens"]))
-    print("Verified token IDs in",len(prompts),"prompts and both bare answer tokens.")
+    print("Verified token IDs in",len(prompts),"prompts and",len(options),"answer tokens.")
 
 
 if __name__=="__main__":
@@ -306,11 +368,14 @@ if __name__=="__main__":
     parser.add_argument("--screen-only",action="store_true")
     parser.add_argument("--tokens",type=Path,help="Also check token sequences with the pinned tokenizer")
     parser.add_argument("--raw-only",action="store_true")
+    parser.add_argument("--smol",action="store_true",help="Inspect SmolVLM on the same rankings")
     args=parser.parse_args()
-    table, margins, top=raw_scores(args.results,args.screen_only)
+    table, margins, top=raw_scores(args.results,args.screen_only,args.smol)
     if not args.raw_only:
-        verify_upfront(args.results,table,margins)
+        verify_upfront(args.results,table,margins,args.smol)
         if not args.screen_only:
-            verify_all(args.results,table,margins,top)
+            verify_all(args.results,table,margins,top,args.smol)
+            if args.smol:
+                verify_spelling(args.results,table,margins)
     if args.tokens:
-        verify_tokens(args.results,args.tokens,args.screen_only)
+        verify_tokens(args.results,args.tokens,args.screen_only,args.smol)
