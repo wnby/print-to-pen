@@ -1,0 +1,7 @@
+model,versions,changes,max_abs_margin_change
+b32,480,0,0.0
+b16,480,0,0.0
+l14,480,0,0.0
+laion,480,0,0.0
+siglip,480,0,0.0
+siglip2,480,0,0.0
