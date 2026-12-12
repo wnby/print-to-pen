@@ -7,6 +7,7 @@ import numpy as np
 from analyze import PROXIES, load_ledgers, write_table
 from metrics import all_scores, evaluate
 from paired_data import DATASETS
+from project import write_rows
 
 METHODS = ("blank", "print", "midpoint", "shift", "generic", "x50", "flag", "tree",
            "vote", "two", "flag50", "flag_blank")
@@ -50,6 +51,8 @@ def weighted_performance(y, s, cluster, draws, batch=200):
 
 def resample(path, draws=4000):
     data = load_ledgers(path)
+    history=[]
+    effects=[]
     records = []
     for j, (ds, checkpoints) in enumerate(data.items()):
         other, = [name for name in DATASETS if name != ds]
@@ -59,6 +62,8 @@ def resample(path, draws=4000):
             classes, ids = np.unique(base[group], return_inverse=True)
             count = len(classes)
             weights = rng.multinomial(count, np.ones(count)/count, size=draws).astype(np.int32)
+            history.extend(dict(dataset=ds,cluster=group,draw=i,seed=SEED+100*j+a,
+                               counts=" ".join(map(str,w.tolist()))) for i,w in enumerate(weights))
             weights = np.vstack([np.ones((1, count), dtype=np.int32), weights])
             blocks = {}
             for model, frame in checkpoints.items():
@@ -75,6 +80,10 @@ def resample(path, draws=4000):
                     results[key] = stats
                 blocks[model] = results
             avg = {key: np.mean([r[key] for r in blocks.values()], axis=0) for key in METHODS}
+            for i in range(draws):
+                values={key+"_"+metric:format(stats[i+1,h],".12g")
+                        for key,stats in avg.items() for h,metric in enumerate(("recall","auroc"))}
+                effects.append(dict(dataset=ds,cluster=group,draw=i,**values))
             for model, vals in dict(**blocks, macro=avg).items():
                 quantities = dict(vals)
                 for first, second in CONTRASTS:
@@ -87,6 +96,8 @@ def resample(path, draws=4000):
                             estimate=stat[0, i], low=low[i], high=high[i]))
             print("Complete", ds, group, draws, flush=True)
     write_table(records, path / "intervals.csv")
+    write_rows(history,path/"cluster_counts.csv.gz")
+    write_rows(effects,path/"cluster_metrics.csv.gz")
 
 
 if __name__ == "__main__":

@@ -105,6 +105,7 @@ def check(root):
     assert (len(depth), len(ranks), len(stat), len(singles), len(pilot), len(bound)) == (
         36*groups, 66*groups, groups, 32*groups, 3*groups, 192*groups)
     all_b32 = {}
+    paths_by_pool = {}
     count = 0
     for model in MODELS:
         data = defaultdict(dict)
@@ -121,6 +122,7 @@ def check(root):
             items = [(v,f) for v,f in data[ds].values() if v[0] > 0]
             y = [f for _,f in items]
             paths = [tuple(x<0 for x in v[1:]) for v,_ in items]
+            paths_by_pool[ds, model] = paths
             digits = [bit_path(p) for p in paths]
             z = [33 if d=="1" else 1+int(d,2) for d in digits]
             first = [p.index(True)+1 if any(p) else 33 for p in paths]
@@ -170,11 +172,37 @@ def check(root):
                         same(ranks[ds,model,pct,name][field],value)
                     count += 1
     points = defaultdict(list)
+    trials = {}
+    for t in records(root,"pilot_trace.csv.gz"):
+        ds,m,a = t["dataset"],t["model"],int(t["pilot"])
+        paths=paths_by_pool[ds,m]
+        ids=list(map(int,t["members"].split()))
+        assert len(set(ids))==len(ids)==a and min(ids)>=0 and max(ids)<len(paths)
+        left,right=0,32
+        levels=[]
+        wins=[]
+        for i in range(6):
+            level=(left+right)//2 if i else 32
+            total=sum(paths[pos][level-1] for pos in ids)
+            levels.append(level)
+            wins.append(total)
+            if i:
+                if 5*total<a:
+                    left=level
+                else:
+                    right=level
+        assert levels==list(map(int,t["levels"].split())) and wins==list(map(int,t["wins"].split()))
+        j=-min((abs(5*w-a),-j) for j,w in zip(levels,wins))[1]
+        key=ds,m,a,int(t["trial"])
+        assert key not in trials and j==int(t["chosen"])
+        trials[key]=j
     for r in records(root,"pilot_draws.csv"):
         ds, m, a, j = r["dataset"], r["model"], int(r["pilot"]), int(r["j"])
+        assert trials.pop((ds,m,a,int(r["trial"])))==j
         same(r["recall"], singles[ds,m,j]["recall"])
         same(r["calls"], int(stat[ds,m]["n"]) + 5*a)
         points[ds,m,a].append(float(r["recall"]))
+    assert not trials
     for key, r in pilot.items():
         assert len(points[key]) == 256
         same(sum(points[key])/256, r["recall"])

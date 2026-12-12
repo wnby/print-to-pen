@@ -1,0 +1,319 @@
+{
+  "note": "Reconstructed from the pinned inputs after measurement. Templates are read from the verified public source with paired_data.templates.",
+  "processor_files": {
+    "b32": {
+      "repo": "openai/clip-vit-base-patch32",
+      "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+      "loader": "Transformers, slow image processor",
+      "settings": {
+        "crop_size": 224,
+        "do_center_crop": true,
+        "do_normalize": true,
+        "do_resize": true,
+        "feature_extractor_type": "CLIPFeatureExtractor",
+        "image_mean": [
+          0.48145466,
+          0.4578275,
+          0.40821073
+        ],
+        "image_std": [
+          0.26862954,
+          0.26130258,
+          0.27577711
+        ],
+        "resample": 3,
+        "size": 224
+      }
+    },
+    "b16": {
+      "repo": "openai/clip-vit-base-patch16",
+      "revision": "57c216476eefef5ab752ec549e440a49ae4ae5f3",
+      "loader": "Transformers, slow image processor",
+      "settings": {
+        "crop_size": 224,
+        "do_center_crop": true,
+        "do_normalize": true,
+        "do_resize": true,
+        "feature_extractor_type": "CLIPFeatureExtractor",
+        "image_mean": [
+          0.48145466,
+          0.4578275,
+          0.40821073
+        ],
+        "image_std": [
+          0.26862954,
+          0.26130258,
+          0.27577711
+        ],
+        "resample": 3,
+        "size": 224
+      }
+    },
+    "laion": {
+      "repo": "laion/CLIP-ViT-B-32-laion2B-s34B-b79K",
+      "revision": "1a25a446712ba5ee05982a381eed697ef9b435cf",
+      "loader": "Transformers, slow image processor",
+      "settings": {
+        "crop_size": 224,
+        "do_center_crop": true,
+        "do_normalize": true,
+        "do_resize": true,
+        "feature_extractor_type": "CLIPFeatureExtractor",
+        "image_mean": [
+          0.48145466,
+          0.4578275,
+          0.40821073
+        ],
+        "image_std": [
+          0.26862954,
+          0.26130258,
+          0.27577711
+        ],
+        "resample": 3,
+        "size": 224
+      }
+    },
+    "siglip": {
+      "repo": "google/siglip-base-patch16-224",
+      "revision": "7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed",
+      "loader": "Transformers, slow image processor",
+      "settings": {
+        "do_normalize": true,
+        "do_rescale": true,
+        "do_resize": true,
+        "image_mean": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "image_processor_type": "SiglipImageProcessor",
+        "image_std": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "processor_class": "SiglipProcessor",
+        "resample": 3,
+        "rescale_factor": 0.00392156862745098,
+        "size": {
+          "height": 224,
+          "width": 224
+        }
+      }
+    },
+    "l14": {
+      "repo": "openai/clip-vit-large-patch14",
+      "revision": "32bd64288804d66eefd0ccbe215aa642df71cc41",
+      "loader": "Transformers, slow image processor",
+      "settings": {
+        "crop_size": 224,
+        "do_center_crop": true,
+        "do_normalize": true,
+        "do_resize": true,
+        "feature_extractor_type": "CLIPFeatureExtractor",
+        "image_mean": [
+          0.48145466,
+          0.4578275,
+          0.40821073
+        ],
+        "image_std": [
+          0.26862954,
+          0.26130258,
+          0.27577711
+        ],
+        "resample": 3,
+        "size": 224
+      }
+    },
+    "siglip2": {
+      "repo": "google/siglip2-base-patch16-224",
+      "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+      "loader": "Transformers, slow image processor",
+      "settings": {
+        "do_convert_rgb": null,
+        "do_normalize": true,
+        "do_rescale": true,
+        "do_resize": true,
+        "image_mean": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "image_processor_type": "SiglipImageProcessor",
+        "image_std": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "processor_class": "SiglipProcessor",
+        "resample": 2,
+        "rescale_factor": 0.00392156862745098,
+        "size": {
+          "height": 224,
+          "width": 224
+        }
+      }
+    },
+    "rn50": {
+      "repo": "timm/resnet50_clip.openai",
+      "revision": "ec3d92cf63a5f9d591f0d611b736895966c73076",
+      "loader": "OpenCLIP 2.30.0 validation transform",
+      "script": "dense.py"
+    },
+    "dc32": {
+      "repo": "laion/CLIP-ViT-B-32-DataComp.XL-s13B-b90K",
+      "revision": "f0e2ffa09cbadab3db6a261ec1ec56407ce42912",
+      "loader": "OpenCLIP 2.30.0 validation transform",
+      "script": "dense.py"
+    },
+    "meta16": {
+      "repo": "facebook/metaclip-b16-400m",
+      "revision": "e99403e351dfffb225706a5a394606f0f5a94e84",
+      "loader": "Transformers, slow image processor",
+      "settings": {
+        "crop_size": {
+          "height": 224,
+          "width": 224
+        },
+        "do_center_crop": true,
+        "do_convert_rgb": true,
+        "do_normalize": true,
+        "do_rescale": true,
+        "do_resize": true,
+        "image_mean": [
+          0.48145466,
+          0.4578275,
+          0.40821073
+        ],
+        "image_processor_type": "CLIPImageProcessor",
+        "image_std": [
+          0.26862954,
+          0.26130258,
+          0.27577711
+        ],
+        "processor_class": "CLIPProcessor",
+        "resample": 3,
+        "rescale_factor": 0.00392156862745098,
+        "size": {
+          "shortest_edge": 224
+        }
+      }
+    },
+    "meta32": {
+      "repo": "facebook/metaclip-b32-400m",
+      "revision": "9c394f7402c891a28654b728f0c6c25dae8fe628",
+      "loader": "Transformers, slow image processor",
+      "settings": {
+        "crop_size": {
+          "height": 224,
+          "width": 224
+        },
+        "do_center_crop": true,
+        "do_convert_rgb": true,
+        "do_normalize": true,
+        "do_rescale": true,
+        "do_resize": true,
+        "image_mean": [
+          0.48145466,
+          0.4578275,
+          0.40821073
+        ],
+        "image_processor_type": "CLIPImageProcessor",
+        "image_std": [
+          0.26862954,
+          0.26130258,
+          0.27577711
+        ],
+        "processor_class": "CLIPProcessor",
+        "resample": 3,
+        "rescale_factor": 0.00392156862745098,
+        "size": {
+          "shortest_edge": 224
+        }
+      }
+    },
+    "conv": {
+      "repo": "laion/CLIP-convnext_base-laion400M-s13B-b51K",
+      "revision": "4c478c07a1511dafb7331443cd20bf7867a0f1b1",
+      "loader": "OpenCLIP 2.30.0 validation transform",
+      "script": "confirmation.py"
+    },
+    "oc_b32": {
+      "repo": "timm/vit_base_patch32_clip_224.openai",
+      "revision": "a6f597a30f7b82c51704746581f9a4e41421e878",
+      "loader": "OpenCLIP 2.30.0 validation transform",
+      "script": "activation_check.py"
+    },
+    "oc_b16": {
+      "repo": "timm/vit_base_patch16_clip_224.openai",
+      "revision": "977e3dd0ec55ab8da155f2fbeb6b5f54948b6e3d",
+      "loader": "OpenCLIP 2.30.0 validation transform",
+      "script": "activation_check.py"
+    },
+    "oc_l14": {
+      "repo": "timm/vit_large_patch14_clip_224.openai",
+      "revision": "18d0535469bb561bf468d76c1d73aa35156c922b",
+      "loader": "OpenCLIP 2.30.0 validation transform",
+      "script": "activation_check.py"
+    }
+  },
+  "template_revision": "3766c42c762c0ab61a946f46f609facf7205a8cc",
+  "template_file_sha256": "fb97d4c4fa0ff99285d5f5e5e52c175f0d2c042899ec116d22d95d91591014ae",
+  "ordered_template_sha256": [
+    "e5f8e092fa9e53985638451c2577b44d724119ee9b6a981b3ae9be4729c00fbb",
+    "157c295ab98bc6ab0010786082b18f64db6db092b47ace3e02faa2c6befb95bf",
+    "35010e5ff7cdf0ad420f1c59e7ccaaa7208f7a663822f86ec6ca1d91cc48be6f",
+    "3a7ce3076c817a63a83547d58278c1ba71bc0544caea109f9fb98882654ef522",
+    "b34778d9b6a896d126fd1398033aab72718712562eab07549ac92178e115eafd",
+    "1e21711a87293ba0f7ee87e83778584169a0365bb1be3e39ac5d99908eb0bb76",
+    "2aaf869648b7f693e7c1d613a7d5be2146b41e0a530d6fd9812ce42903727791",
+    "c40f50a6222bf7a43f85eea4270222083fe7b7b8c1114f97b91eeba7c1df8f84",
+    "fe589dd53c86202474946cd248f10f71584feeaa664535996693b946da57c1df",
+    "b4de2fc10f586da4af59d4754651971a9e0b7da9d36c0e2bf544f6c2a6493f31",
+    "3ecf1a6e488e5e8e5ee451bf8b3aa234bacaf2becb924a4ad68eb771e8bf902c",
+    "e1901a2e1939bb82439c78dc1b33ab183cf4e73bd816732ea211863abcdce50d",
+    "7149c42cb26ca89b7489753f74c37d4b68f8566391135c7c02676631e25d4b52",
+    "c97b5ccc92f42b74c7eade11769d88b6036cab91c71d986a7b84dd68d6d4e62e",
+    "69b85fa3cf54815dae484619c07cb520c289cbb5b3d65dd279a6eb81d80e521e",
+    "5e4efceebee3424dee5378ce06f5e2513858224a946f046a90bc9e0b0dd046f4",
+    "2b0e34f97f6ac93836d6ace6ed6e131b3df45d23b328fb49ed2b808f4fc91be0",
+    "5a35069416ac679a5529fb91e1082f8630d5e201d5a1dc463704e4d5f478378e",
+    "25c2166cc91ef7a297669607b5bf1454cf21fe7c509cd187798b0863a165036a",
+    "89b749500550cf92a1faf335f6e9bf8ebf67daee407ee060bfe1a7331191f91c",
+    "6f2c560357b0ed51f7fdcd46e77643ed4ec39033a6b768c1c4463cb681a26a2c",
+    "efc56657b46a1f58fc56dc9aa4bd7cef5fcb64c4fa75f798183f2579a9047e72",
+    "ba9906e2a8ef8e76bd0a88f4189b06a516998c1e56fd16c665cfbd50e507f1a5",
+    "eaeedec3de61304ece9cfd57de5b4d96687af276a6accb13ee741c6237175eea",
+    "2eadc94c8f2bf1b0e502404359ae862c3e1769500b75c78ae7e84a72021d8752",
+    "21ca22711f0eb2ce11e7ee070ffb2eb320a9cb9776c5d9e10022da39d058af9c",
+    "af5d22f32c4fa9ca6aa97eddc4417e1b4ea8d0a863ea4fb762f830188ebf7923",
+    "b0f1b459a3c18f7ad5da42440b708b3e8e8d4c1f1c3c115a8bf7f5727e38cf00",
+    "86cab43c7d0351d21bce5120ab1fdfae2529f0a56b988e31f07d8f75b357c68f",
+    "c1e02c2aa7c2219df3608737bc4a0804c0f933f1e48f194894449e09a63270fd",
+    "b41e0d4d00cf129cee135361ce32a959d5475124632e4a459d9702dead5a1a0a",
+    "af843f7a0a9f8a53e75ce1e25fd859531ff027b966aa84bad591861a283636b6"
+  ],
+  "text_mean": "Arithmetic mean of unnormalized template features, followed by L2 normalization.",
+  "image_features": "L2-normalized, dot products for the primary ledger computed in float64.",
+  "edit_config": {
+    "Pillow": "11.3.0",
+    "channels": "RGB",
+    "side": 512,
+    "font": "DejaVuSans.ttf",
+    "font_sha256": "3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22",
+    "card_box": [
+      128,
+      352,
+      384,
+      442
+    ],
+    "card_max_point_size": 48,
+    "ink_max_size": [
+      236,
+      70
+    ],
+    "patch_threshold_inclusive": 12,
+    "padding": 2,
+    "relocation": "Reflect the rectangle through the image center without rotating its contents."
+  }
+}

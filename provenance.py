@@ -1,7 +1,7 @@
 """Capture versions and canonical fingerprints, with no personal paths."""
 import argparse
 import hashlib
-from importlib.metadata import version
+from importlib.metadata import distributions, version
 import json
 from pathlib import Path
 import platform
@@ -49,7 +49,10 @@ def main():
         driver = None
     meta = {
         "note": a.note, "python": platform.python_version(), "system": platform.system(),
-        "platform_version": platform.version(), "packages": {k: version(k) for k in packages},
+        "platform_version": platform.version(),
+        "packages": {k: (np.__version__ if k=="numpy" else version(k)) for k in packages},
+        "numpy_distribution_records": sorted(d.version for d in distributions()
+                                             if d.metadata.get("Name","").lower()=="numpy"),
         "cuda_build": torch.version.cuda, "driver": driver, "cudnn": torch.backends.cudnn.version(),
         "gpu": torch.cuda.get_device_name(0) if gpu else None,
         "device_capability": torch.cuda.get_device_capability(0) if gpu else None,

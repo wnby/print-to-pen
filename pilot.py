@@ -12,6 +12,8 @@ from metrics import budget
 
 REPEATS = 256
 SIZES = (16, 64, 128)
+from project import write_rows
+
 SEED = 462080
 
 
@@ -68,7 +70,7 @@ def check_levels(y, bits, pct):
 
 def run(root):
     primary = load_ledgers(root)
-    bounds, pilot, draws = [], [], []
+    bounds, pilot, draws, transcripts = [], [], [], []
     for i, key in enumerate(ALL):
         for d, (ds, df) in enumerate(read_grid(root, key, primary).items()):
             meta = dict(dataset=ds, model=key, panel="main" if key in PANELS["main"] else "extra")
@@ -87,7 +89,18 @@ def run(root):
                 local = []
                 for it in range(REPEATS):
                     ids = rng.choice(n, m, replace=False)
-                    j, flags, calls = probe(n, ids, lambda a, b: bits[a, b-1])
+                    sampled = []
+                    def ask(indices, level):
+                        answered = bits[indices, level-1]
+                        if np.array_equal(indices,ids):
+                            sampled.append((level,int(answered.sum())))
+                        return answered
+                    j, flags, calls = probe(n, ids, ask)
+                    assert len(sampled)==6
+                    transcripts.append(dict(**meta,pilot=m,trial=it,
+                        seed=SEED+1000*i+200*d+m,members=" ".join(map(str,ids)),
+                        levels=" ".join(str(v) for v,_ in sampled),wins=" ".join(str(z) for _,z in sampled),
+                        chosen=j))
                     assert np.array_equal(flags, bits[:, j - 1])
                     row = ref[j]
                     local.append(dict(**meta, pilot=m, trial=it, j=j, calls=calls,
@@ -100,6 +113,7 @@ def run(root):
                                   sd=pool.recall.std(ddof=1), gap=pool.signed_gap.mean(),
                                   mean_abs_gap=pool.signed_gap.abs().mean(),
                                   mean_bound=pool.bound.mean(), mean_j=pool.j.mean()))
+    write_rows(transcripts,root/"pilot_trace.csv.gz")
     for name, rows in [("bound", bounds), ("pilot", pilot), ("pilot_draws", draws)]:
         write_table(rows, root / (name + ".csv"))
     print(pd.DataFrame(pilot).groupby(["panel","dataset","pilot"])[

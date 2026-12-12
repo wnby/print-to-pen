@@ -10,6 +10,7 @@ import pandas as pd
 from analyze import write_table
 from grid_analysis import ALL, LEVELS, MODELS
 from metrics import budget
+from opacity import bins, from_scores
 
 
 class Rule(NamedTuple):
@@ -24,6 +25,10 @@ class Rule(NamedTuple):
 
 def evaluate(bits, y, k, first, second):
     """Evaluate a fixed pair. If k fits, no second-level decision is needed."""
+    assert 1<=k<=len(y)
+    if k==len(y):
+        # The fixed-probe family always pays for its first probe.
+        return Rule(first,second,len(y),F(int(y.sum())))
     remaining = np.arange(len(y))
     slots, found, calls = k, 0, 0
     for idx in (first, second):
@@ -81,6 +86,37 @@ def best_mixture(candidates, limit):
     return left, right, w, q, hits, price
 
 
+def adjacent(bits,y,k,rules):
+    """Conditional diagnostic. Getting the cutoff from all target bins is uncharged."""
+    z=bins(bits)
+    c=int(np.partition(z,k-1)[k-1])
+    a,b=(c,c-1) if c<=32 else (32,0)
+    x=rules[a,b]
+    # Lexicographic priority descending in the two bits. Zero is a sentinel.
+    state=bits[:,a-1].astype(int)*2
+    if b:
+        state+=bits[:,b-1]
+        ideal=np.choose(np.sign(z-c)+1,[3,2,0])
+    elif c==33:
+        ideal=2*(z<33)
+    else:
+        ideal=2*(z==1)
+    mismatch=state!=ideal
+    reversed_path=(bits[:,:-1]&~bits[:,1:]).any(axis=1)
+    assert np.all(~mismatch|reversed_path)
+    v=from_scores(z,k)
+    w=from_scores(-state,k)
+    np.testing.assert_array_equal(v,from_scores(-ideal,k))
+    mass=float(abs(v-w).sum()/2.)
+    assert mass<=mismatch.sum()+1e-8
+    assert abs(w@y-float(x.hits))<1e-8
+    assert abs((w-v)@y)<=mass+1e-8
+    return dict(cutoff=c,adj_first=a,adj_second=b,adj_hits=str(x.hits),
+                adj_per_case=x.calls/len(y),adj_recall=float(x.hits/int(y.sum())),
+                reversals=reversed_path.sum(),code_changes=mismatch.sum(),
+                adj_mass=mass,adj_gap_pp=100*((w-v)@y)/int(y.sum()))
+
+
 def run(root):
     draws = pd.read_csv(root/"split_draws.csv",keep_default_na=False)
     draws = draws[(draws.variant=="calibrated") & (draws.a==32)]
@@ -108,6 +144,7 @@ def run(root):
                     curves.append(dict(**meta,first=j,second=h,calls=r.calls,
                                        hit_fraction=str(r.hits),recall=float(r.hits/f)))
             groups[ds]=rules
+            pools[ds].update(adjacent(bits,y,k,rules))
         for ds,src in (("scam","rta"),("rta","scam")):
             x = draws[(draws.dataset==ds)&(draws.model==model)]
             assert len(x)==256 and set(x.trial)==set(range(256))
@@ -125,7 +162,7 @@ def run(root):
                 deterministic_first=exact.first,deterministic_second=exact.second,deterministic_calls=exact.calls,
                 deterministic_recall=float(exact.hits/f),budget_calls=str(cap),
                 left_first=left.first,left_second=left.second,right_first=right.first,right_second=right.second,
-                right_weight=str(w),price_per_hit_line=str(price),hindsight_hits=str(hits),
+                right_weight=str(w),hits_per_call_slope=str(price),hindsight_hits=str(hits),
                 hindsight_calls=str(spent),hindsight_per_case=float(spent/n),hindsight_recall=float(hits/f),
                 sample_recall=sample,sample_per_case=float(cap/n),gap_pp=100*(sample-float(hits/f))))
     write_table(curves, root/"two_round_rules.csv")

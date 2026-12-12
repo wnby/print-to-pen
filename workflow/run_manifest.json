@@ -6,7 +6,7 @@
   "packages": {
     "torch": "2.8.0+cu128",
     "torchvision": "0.23.0+cu128",
-    "numpy": "1.24.3",
+    "numpy": "1.26.4",
     "Pillow": "11.3.0",
     "transformers": "4.47.1",
     "pyarrow": "17.0.0",
@@ -24,6 +24,8 @@
     "protobuf": "5.29.5",
     "threadpoolctl": "3.6.0"
   },
+  "numpy_distribution_records": ["1.24.3", "1.26.4"],
+  "numpy_runtime_check": "Corrected during final verification. The earlier inventory used importlib.metadata.version, returning 1.24.3. Two records exist in the measurement environment. numpy.__version__ is 1.26.4, matching the contemporaneous timing records. This retrospective inventory cannot establish the version for each earlier process. The isolated analysis environment uses 1.24.3.",
   "cuda_build": "12.8",
   "driver": "610.88",
   "cudnn": 91002,

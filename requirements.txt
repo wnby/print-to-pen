@@ -1,6 +1,7 @@
 # Tested with CPython 3.9.13. For GPU inference install torch/torchvision
 # from the wheel channel appropriate to your device before the other packages.
-numpy==1.24.3
+# Runtime version observed directly. The separate CPU replay also checks 1.24.3.
+numpy==1.26.4
 pandas==2.3.3
 scipy==1.13.1
 scikit-learn==1.6.1
