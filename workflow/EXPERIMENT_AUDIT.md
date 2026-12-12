@@ -23,3 +23,22 @@ The primary protocol is commit 2c136cf. The default native reviewer route resolv
 A separate fresh ARIS experiment-audit review covered the expanded vocabulary, card, relocation and activation experiments. It verified all 51 primary and activation files against their pinned hashes, rebuilt the primary projection and the full-vocabulary predictions from cached features, and checked distinct compressed bytes and decoded RGB digests for 6,486 images. The reviewer reconstructed all 2,162 crop geometries and 12,972 card glyph records, repeated the 4,000-draw interval analyses and reconciled 739 numerical table entries. An independent CPU spot check covered 20 primary, fixed-card and crop margins plus 24 activation margins.
 
 The only reported wording issue was that a reconstruction difference below 0.1 percentage points applies to the six-model mean. Individual deviations reach 0.64 points. The manuscript now specifies the mean explicitly. No change to any score was made. This is a same-family internal review and remains provisional.
+
+
+## Binary paths and pilot selection
+
+A fresh reviewer reconstructed the B/32 policies in request order, supplying only logged responses to each policy. All 10,972 entries from the search and single-opacity pilot run and all 5,829 from the sampled first-split run agreed with the corresponding grid signs. These totals include both blank passes. The reviewer regenerated 13,824 single-pilot choices and 23,040 sampled-split membership sets from their recorded random number streams. A separate check recomputed 40 B/32 interval rows using 4,000 draws each and checked 72 draw–method combinations against explicit row replication.
+
+The review flagged a denominator issue in the [pilot notes](pilot.md). The bound on the number of hits that can change uses no handwritten outcomes. Expressing it as recall requires the observed number of failures. A dated clarification and the formula in the paper specify this distinction. A second warning concerned the shared photographs and repeated pilot draws. Uncertainty about a different set of photographs cannot be inferred from changing the pilot draw.
+
+## Initial timing run
+
+A fresh review of [the separate MetaCLIP B/32 series](https://github.com/wnby/print-to-pen/commit/f814be5) verified the pinned inputs, all 52 run entries, 82,946 decisions and 55,432 inclusion weights. The two warm-up pairs account for 6,033 decisions. Every measured pair is included. This is direct local inference. The independent transcript check is a replay.
+
+The review found that the original plan's timing boundary was inaccurate. The measured trials looked up the integer pilot rank computed on warm-up. We retained all data, marked the arithmetic as cached and specified a [repeat with fresh arithmetic](timing_deviation.md). In the original series, the sampled rule finished first in four of twelve pairs on each collection. A change in run time cannot be attributed to sequential rounds alone.
+
+## Exact filter
+
+A fresh review independently reconciled all 18,432 draws, 108 fixed-screen runs and 72 summaries. It checked the declared sample streams, distinct queries, certificate calculations, cost bounds and probability vectors. The maximum absolute inclusion error was zero on the stored tables. Four of the 18 pools used more queries on average at sample size 32. The reviewer flagged incomplete tracking of this post hoc extension. The [completion register](completed.md) now links the fixed inputs, study plan and outputs. The target here is a mathematical function of the stored answer table. It is distinct from the photographed outcome used to evaluate recall.
+
+The [follow-up accounting](filter_accounting.md) decomposes the exact cost without new inference. It is an exploratory comparison on these same grids. The three nonnegative terms are checked by integer arithmetic for every draw. Neither certificate cost nor a best target screen selected in hindsight is an available on-line rule.

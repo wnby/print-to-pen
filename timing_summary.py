@@ -57,6 +57,8 @@ def run(root):
             desc["mean_"+field] = statistics.mean(r[field] for r in pool)
         desc["faster"] = sum(r["sample_faster"] for r in pool)
         desc["n_pairs"] = len(pool)
+        desc["aggregate_ratio"] = (sum(r["sample_seconds"] for r in pool) /
+                                   sum(r["full_seconds"] for r in pool))
         summaries.append(desc)
         print({k:round(v,5) if isinstance(v,float) else v for k,v in desc.items()})
     assert set(outcomes)==set(DATA)

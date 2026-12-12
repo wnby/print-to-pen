@@ -53,7 +53,7 @@ def endpoint(model, images, text):
                            for i in range(0,len(images),BATCH)])
 
 
-def run_dataset(ds, rows, proc, model, diff):
+def run_dataset(ds, rows, proc, model, diff, recompute_rank=False):
     """Accept only the edited pair. No manual outcomes are loaded or scored here."""
     print("Preprocessing", ds, flush=True)
     assert not any("hand" in r for r in rows)
@@ -89,6 +89,8 @@ def run_dataset(ds, rows, proc, model, diff):
 
             seed = 341000 + 100*dataset_index + trial
             ids = None
+            if method == "sample" and recompute_rank:
+                pilot_rank.cache_clear()
             torch.cuda.synchronize()
             before = time.perf_counter_ns()
             if method=="full":
@@ -101,6 +103,9 @@ def run_dataset(ds, rows, proc, model, diff):
                 first, rounds, count = detail["first"], detail["rounds"], detail["calls"]
             torch.cuda.synchronize()
             elapsed = time.perf_counter_ns()-before
+            if method == "sample" and recompute_rank:
+                state = pilot_rank.cache_info()
+                assert state.misses == 1 and state.hits == 0
             assert rounds==len(calls) and count==sum(len(c[0]) for c in calls)
             assert all((c[2] != 0).all() for c in calls)
             meta = dict(dataset=ds,trial=trial,method=method)
@@ -143,12 +148,15 @@ def run(args, key=KEY):
     if key in OPENCLIP:
         import open_clip
         config["open_clip"] = open_clip.__version__
+    recompute_rank = getattr(args,"recompute_rank",False)
+    if recompute_rank:
+        config["rank_cache"] = "clear before each timed sample, one verified miss"
     (args.results/"timing_config.json").write_bytes((json.dumps(config,indent=2)+"\n").encode())
     diffs, blank = {},{}
     rows, calls, weights = [], [], []
     for ds,cases in paired.items():
         diffs[ds] = np.stack([vec[r["object"]]-vec[r["word"]] for r in cases])
-        blank[ds], stats, transcript, decisions = run_dataset(ds,cases,proc,model,diffs[ds])
+        blank[ds], stats, transcript, decisions = run_dataset(ds,cases,proc,model,diffs[ds],recompute_rank)
         rows.extend(stats)
         calls.extend(transcript)
         weights.extend(decisions)
@@ -174,4 +182,11 @@ if __name__=="__main__":
     parser.add_argument("--cache",type=Path,default=Path("cache"))
     parser.add_argument("--results",type=Path,default=Path("results"))
     parser.add_argument("--endpoint",default="https://huggingface.co")
-    run(parser.parse_args())
+    parser.add_argument("--recompute-rank",action="store_true",
+                        help="Repeat the MetaCLIP B/32 trial in timing/recomputed with a fresh rank.")
+    args = parser.parse_args()
+    if args.recompute_rank:
+        args.results = args.results / "timing" / "recomputed"
+    if (args.results / "timing_outcomes.csv.gz").exists():
+        raise FileExistsError("Completed run. Choose another results folder.")
+    run(args)
