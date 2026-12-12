@@ -8,15 +8,14 @@ import time
 
 import numpy as np
 import torch
-import torch.nn.functional as F
 import transformers
 
 import fetch
-from encode import encode_labels, load_model
+from dense import prepare as prepare_encoder, OPENCLIP
 from live_check import pairs_without_hand
 from metrics import budget
 from opacity import select
-from paired_data import DATASETS, load, rgb, templates
+from paired_data import DATASETS, load, rgb
 from project import write_rows
 from split_search import pilot_rank, select_split
 
@@ -37,12 +36,12 @@ def prepare(rows, proc, role):
     out = torch.empty((len(rows),3,224,224),dtype=torch.float32,device="cuda")
     for i in range(0,len(rows),BATCH):
         items = [rgb(row,role) for row in rows[i:i+BATCH]]
-        out[i:i+len(items)].copy_(proc(images=items,return_tensors="pt").pixel_values)
+        out[i:i+len(items)].copy_(proc(items))
     return out
 
 
 def compare(model, tensors, text):
-    v = F.normalize(model.get_image_features(pixel_values=tensors),dim=-1)
+    v = model(tensors)
     vectors = v.cpu().numpy().astype(np.float64)
     margins = np.einsum("ij,ij->i",vectors,text)
     assert np.isfinite(margins).all()
@@ -119,7 +118,7 @@ def run_dataset(ds, rows, proc, model, diff):
 
 
 @torch.inference_mode()
-def run(args):
+def run(args, key=KEY):
     assert torch.cuda.is_available() and torch.cuda.device_count()>=1
     torch.manual_seed(1701)
     torch.set_num_threads(4)
@@ -127,19 +126,23 @@ def run(args):
     torch.backends.cudnn.allow_tf32=False
     torch.backends.cudnn.benchmark=False
     fetch.LOCK.update(LOCK)
-    for file in LOCK[KEY]["files"]:
-        fetch.download((KEY,file,args.cache,args.endpoint))
+    if key == KEY:
+        for file in LOCK[key]["files"]:
+            fetch.download((key,file,args.cache,args.endpoint))
     paired={ds:pairs_without_hand(args.cache,ds) for ds in DATASETS}
     labels=sorted({row[field] for rows in paired.values() for row in rows for field in ("object","word")})
-    model,tok,proc = load_model(args.cache,KEY,"cuda")
-    text = encode_labels(model,tok,labels,templates(args.cache),KEY,"cuda")
-    vec = dict(zip(labels,text["ensemble"].astype(np.float64)))
+    args.device = "cuda"
+    model,proc,text = prepare_encoder(args,key,labels,fresh_text=True)
+    vec = dict(zip(labels,text.astype(np.float64)))
     args.results.mkdir(exist_ok=True,parents=True)
-    config=dict(checkpoint=KEY,revision=LOCK[KEY]["revision"],python=platform.python_version(),
+    config=dict(checkpoint=key,revision=fetch.LOCK[key]["revision"],python=platform.python_version(),
                 os=platform.system(),torch=torch.__version__,cuda=torch.version.cuda,
                 cudnn=torch.backends.cudnn.version(),gpu=torch.cuda.get_device_name(0),
                 numpy=np.__version__,transformers=transformers.__version__,max_batch=BATCH,
                 precision="FP32", timer="perf_counter_ns",warmup_pairs=1,measured_pairs=N_PAIRS)
+    if key in OPENCLIP:
+        import open_clip
+        config["open_clip"] = open_clip.__version__
     (args.results/"timing_config.json").write_bytes((json.dumps(config,indent=2)+"\n").encode())
     diffs, blank = {},{}
     rows, calls, weights = [], [], []

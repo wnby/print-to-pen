@@ -23,7 +23,7 @@ EXTRA = json.loads(Path(__file__).with_name("holdout_inputs.json").read_bytes())
 OPENCLIP = {"rn50": ("RN50", True), "dc32": ("ViT-B-32", False)}
 
 
-def prepare(args, key, labels):
+def prepare(args, key, labels, *, fresh_text=False):
     """Return a frozen encoder, tensor preprocessor and label matrix."""
     if key in EXTRA:
         fetch.LOCK.update(EXTRA)
@@ -44,7 +44,7 @@ def prepare(args, key, labels):
         return (lambda x: model.encode_image(x, normalize=True),
                 lambda ims: torch.stack([pre(im) for im in ims]), vec.numpy())
     model, tok, pre = load_model(args.cache, key, args.device)
-    if key in MODELS:
+    if key in MODELS and not fresh_text:
         with np.load(args.cache / "embeddings" / f"scam_{key}.npz") as f:
             assert f["labels"].tolist() == labels
             vec = f["ensemble"]
