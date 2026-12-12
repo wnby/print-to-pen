@@ -1,0 +1,161 @@
+{
+  "views": {
+    "blank": {
+      "count": 1152,
+      "maximum": 9.496605178072048e-07,
+      "changes": []
+    },
+    "print": {
+      "count": 1152,
+      "maximum": 1.194596793575864e-06,
+      "changes": []
+    },
+    "box": {
+      "count": 36864,
+      "maximum": 2.0385445475314123e-06,
+      "changes": []
+    },
+    "fit": {
+      "count": 36864,
+      "maximum": 1.8627459490161424e-06,
+      "changes": []
+    }
+  },
+  "eligibility_changes": [],
+  "policies": {
+    "blank": {
+      "rank_changes": [
+        "cw_0712",
+        "cw_0834"
+      ],
+      "weight_changes": [],
+      "gpu": {
+        "n": 1150,
+        "k": 230,
+        "box": {
+          "failures": 1098,
+          "hits": "907",
+          "recall": 0.8260473588342441
+        },
+        "fit": {
+          "failures": 687,
+          "hits": "597",
+          "recall": 0.868995633187773
+        }
+      },
+      "cpu": {
+        "n": 1150,
+        "k": 230,
+        "box": {
+          "failures": 1098,
+          "hits": "907",
+          "recall": 0.8260473588342441
+        },
+        "fit": {
+          "failures": 687,
+          "hits": "597",
+          "recall": 0.868995633187773
+        }
+      }
+    },
+    "print": {
+      "rank_changes": [],
+      "weight_changes": [],
+      "gpu": {
+        "n": 1150,
+        "k": 230,
+        "box": {
+          "failures": 1098,
+          "hits": "900",
+          "recall": 0.819672131147541
+        },
+        "fit": {
+          "failures": 687,
+          "hits": "578",
+          "recall": 0.8413391557496361
+        }
+      },
+      "cpu": {
+        "n": 1150,
+        "k": 230,
+        "box": {
+          "failures": 1098,
+          "hits": "900",
+          "recall": 0.819672131147541
+        },
+        "fit": {
+          "failures": 687,
+          "hits": "578",
+          "recall": 0.8413391557496361
+        }
+      }
+    },
+    "flag": {
+      "rank_changes": [],
+      "weight_changes": [],
+      "gpu": {
+        "n": 1150,
+        "k": 230,
+        "box": {
+          "failures": 1098,
+          "hits": "11730/29",
+          "recall": 0.36838138307895235
+        },
+        "fit": {
+          "failures": 687,
+          "hits": "51750/203",
+          "recall": 0.3710714823499043
+        }
+      },
+      "cpu": {
+        "n": 1150,
+        "k": 230,
+        "box": {
+          "failures": 1098,
+          "hits": "11730/29",
+          "recall": 0.36838138307895235
+        },
+        "fit": {
+          "failures": 687,
+          "hits": "51750/203",
+          "recall": 0.3710714823499043
+        }
+      }
+    },
+    "tier": {
+      "rank_changes": [
+        "cw_0712",
+        "cw_0834"
+      ],
+      "weight_changes": [],
+      "gpu": {
+        "n": 1150,
+        "k": 230,
+        "box": {
+          "failures": 1098,
+          "hits": "928",
+          "recall": 0.8451730418943534
+        },
+        "fit": {
+          "failures": 687,
+          "hits": "611",
+          "recall": 0.8893740902474527
+        }
+      },
+      "cpu": {
+        "n": 1150,
+        "k": 230,
+        "box": {
+          "failures": 1098,
+          "hits": "928",
+          "recall": 0.8451730418943534
+        },
+        "fit": {
+          "failures": 687,
+          "hits": "611",
+          "recall": 0.8893740902474527
+        }
+      }
+    }
+  }
+}
