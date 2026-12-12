@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Inspect how much of a handwritten error set can be found by reviewing a small part of two paired vision benchmarks.">
+<title>Print to Pen · Review explorer</title>
+<style>{{STYLE}}</style>
+</head>
+<body>
+<header><div class="wrap top"><div class="brand"><span class="mark" aria-hidden="true"></span>Print to Pen<span class="minor">Review explorer</span></div>
+<nav><a href="https://github.com/wnby/print-to-pen/blob/main/paper/full.pdf" target="_blank" rel="noopener">Read paper ↗</a><a href="https://github.com/wnby/print-to-pen" target="_blank" rel="noopener">Code ↗</a></nav></div></header>
+<main class="wrap">
+<section class="lead">
+<div><p class="eyebrow">Paired typography study</p>
+<h1>Which failures would you find?</h1>
+<p>Choose a model and a review budget. Each rule ranks the same cases using printed or blank notes. The handwritten answer is revealed only for evaluation.</p>
+<div class="demos"><button type="button" id="pairOpen" aria-haspopup="dialog"><canvas width="66" height="37" id="smallPair" aria-hidden="true"></canvas>Try the photos <span aria-hidden="true">↗</span></button>
+<button type="button" id="panelOpen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M2 2v20h20" stroke="currentColor" stroke-width="1.5"/><path d="M3 19L8 12L14 7L22 4" stroke="currentColor" stroke-width="2"/><path d="M3 20L9 17L15 12L22 5" stroke="#c25720" stroke-width="1.5" stroke-dasharray="4 2"/></svg>See six-model results <span aria-hidden="true">↗</span></button>
+<button type="button" id="coldOpen" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h5v5H1zM8 1h5v5H8zM15 1h4v5h-4zM1 8h5v5H1zM1 15h5v4H1z"/><path d="m8 14 3 3 7-8" fill="none" stroke="currentColor" stroke-width="2"/></svg>Test the shortlist <span aria-hidden="true">↗</span></button></div></div>
+<aside><div class="readout"><span id="metric">—</span><span class="small">failure recall</span></div><div id="summary" aria-live="polite"></div></aside>
+</section>
+<section class="settings" aria-label="Experiment controls">
+<div class="choice"><label for="dataset">Collection</label><select id="dataset"><option value="scam">SCAM</option><option value="rta">RTA-100-Triplet</option></select></div>
+<div class="choice"><label for="model">Checkpoint</label><select id="model"></select></div>
+<div class="slider"><label for="budget">Cases to review <output id="fraction" for="budget"></output></label><input type="range" id="budget" min="1" max="100" step="1" value="20"><div class="presets" id="presets"></div></div>
+<div class="choice"><label for="depth">Search depth</label><select id="depth"><option value="5">5 splits</option><option value="4">4 splits</option><option value="3">3 splits</option><option value="2">2 splits</option><option value="1">1 split</option><option value="0">Full print only</option></select></div>
+</section>
+<div class="context" id="pool"></div>
+<div class="comparison">
+<section class="pane" id="compare"><h2>How many failures surface?</h2><p class="sub">Click a rule to inspect the cases it selects.</p>
+<div id="bars"></div>
+<div class="legend"><span class="line-mark"></span><span id="ceiling"></span></div>
+<p class="note" id="methodText"></p></section>
+<section class="pane"><h2>Follow the binary search</h2><p class="sub" id="cost"></p>
+<table class="trace"><thead><tr><th>Opacity</th><th>Share choosing word</th><th>Yes / asked</th><th>Slots</th></tr></thead><tbody id="trace"></tbody></table>
+<p class="legend"><span class="inkbox"></span> Word wins <span class="tick"></span> Share that fits</p>
+<p class="note" id="explain"></p></section>
+</div>
+<details class="pane" id="spendLab">
+<summary>How many print scores should we buy?</summary>
+<div class="billHead">
+<div><p class="eyebrow">Supplement N.3 &nbsp;·&nbsp; One allowance, five plans</p>
+<h2>Spend on print or review more handwriting?</h2>
+<p>Start with blank scores. Each plan can afford a printed score for every case plus a handwritten review for 20% of cases. Spend any savings on extra reviews. Change the assumed price to see which plan finds more failures.</p></div>
+<div><label>Model<select id="billModel"><option value="mean">Mean of six models</option></select></label>
+<label>Price per review<select id="billRate">
+<option value="1">1 print score</option><option value="2">2 print scores</option><option value="5">5 print scores</option>
+<option value="10" selected>10 print scores</option><option value="20">20 print scores</option><option value="50">50 print scores</option><option value="limit">Fixed reviews · no extras</option>
+</select></label></div>
+</div>
+<div class="billGrid" aria-live="polite">
+<section id="billScam"></section><section id="billRta"></section>
+</div>
+<div class="billFoot"><p id="billExplain"></p>
+<p>Prices are hypothetical. We chose 10 after seeing earlier results. Try 5 or 50. The five plans use the same allowance within a pool and may leave a remainder. Blank scores are already available. Each panel starts from the 20% quota, independent of the slider above.</p></div>
+</details>
+<details class="pane" id="cwLab" hidden>
+<summary>What if 32 people write the same word?</summary>
+<div class="cwOpening">
+<div><p class="eyebrow">Supplement O &nbsp;·&nbsp; A separate test</p>
+<h2>One list, 32 ways to write each word</h2>
+<p>We chose the first fifth of eligible photos before getting the word scans. Now put each person’s writing in the same box. Does the model still choose the object? The photos are composites. This test has its own controls.</p></div>
+<div class="cwExample"><p>One example &nbsp;·&nbsp; <em>paper</em> in print and four scans</p>
+<div id="cwStrip"></div></div>
+</div>
+<div id="cwResize" hidden>
+<label>Handwriting size<select id="cwRender"><option value="box">Box · Fill print rectangle</option><option value="fit">Fit · Keep proportions</option></select></label>
+<div><strong id="cwSwitch" aria-live="polite"></strong>
+<p id="cwExplain">The scan and rankings stay fixed. Fit can shrink the letters. The dots use your chosen size. Each row also shows the other size for the selected writer. The example above always shows <em>paper</em>. See Supplement O.4.</p></div>
+<button id="cwFind" type="button">Find a switch &nbsp;→</button>
+</div>
+<div class="cwControls">
+<label>Encoder<select id="cwModel"></select></label>
+<label>Object class<select id="cwObject"></select></label>
+<label>Word on card<select id="cwWord"></select></label>
+<label>Writer <output for="cwWriter" id="cwIdentity"></output>
+<input id="cwWriter" type="range" min="1" max="32" step="1" value="1" aria-label="CVL writer index"></label>
+</div>
+<div class="cwTools"><div><h3 id="cwPair"></h3>
+<p>Three different photos. The highlighted column follows the chosen writer.</p></div>
+<button id="cwNext" type="button" title="Advance to the next object and word combination where a change of writer can change the decision.">Next disagreement &nbsp;→</button></div>
+<div class="cwKey"><span><i></i> Object wins</span><span><i class="cwWrong"></i> Word wins</span><span id="cwTieKey" hidden><i class="cwTie"></i> Tie</span><span>Smaller margin favors the word</span></div>
+<div id="cwPhotos" aria-live="polite"></div>
+<details id="cwMatched">
+<summary>With the same class and word, which photo causes more errors?</summary>
+<div class="cwWide">
+<div><p class="eyebrow">Three photos above &nbsp;·&nbsp; 32 scans on each</p><h3>Can the scores tell these photos apart?</h3></div>
+<div class="cwSeek"><button type="button" id="cwPrintWin">Find a print win →</button><button type="button" id="cwBlankWin">Find a blank win →</button></div>
+</div>
+<p>Compare each pair of photos. Pick the one with the lower margin, shown by an earlier rank above. A correct pick identifies the photo where more handwritten notes cause errors.</p>
+<div id="cwDuel" aria-live="polite"></div>
+<div id="cwPairStats"></div>
+<p id="cwPairNote"></p>
+</details>
+<div class="cwBottom">
+<div><p class="eyebrow">Across all objects and words</p>
+<h3>Which failures make the list?</h3>
+<p id="cwPanel"></p><p id="cwChange"></p></div>
+<div id="cwScores" aria-live="polite"></div>
+</div>
+<p id="cwNote">We rank only cases correct on the blank. The four lists share the same 20% quota. Tied cases split the remaining slots. The pooled column adds the failures found across all 32 versions and divides by all failures. The right column keeps just the selected writer.</p>
+<details id="cwCost">
+<summary>What if a print and a handwriting score cost the same?</summary>
+<div class="cwWide">
+<div><p class="eyebrow">Supplement O.3 &nbsp;·&nbsp; One call per score</p>
+<h3>How often can we reuse one ranking?</h3></div>
+<label>Writers per panel<select id="cwPanelSize">
+<option>1</option><option>2</option><option>4</option><option>8</option><option>16</option><option selected>32</option>
+</select></label>
+</div>
+<p id="cwAllowance"></p>
+<div id="cwPlans" aria-live="polite"></div>
+<p id="cwMeaning"></p><p id="cwFirst" aria-live="polite"></p>
+</details>
+<div class="credit">Example strips of <em>paper</em> come from <a href="https://zenodo.org/records/1492267" target="_blank" rel="noopener">CVL</a> by Kleber, Fiel, Diem and Sablatnig, <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>. We adjusted contrast, cropped and resized the scans. <a href="https://data.caltech.edu/records/mzrjq-6wc02" target="_blank" rel="noopener">Caltech 101</a> provides the backgrounds. The display uses the measured scores and release IDs.</div>
+</details>
+<details class="pane" id="costLab" hidden>
+<summary>Does testing the handwriting directly cost less?</summary>
+<div class="wtTop">
+<div><p class="eyebrow">Supplement AA &nbsp;·&nbsp; 48 timed trials</p>
+<h2>Count the last call, too</h2></div>
+<p>One call scores one image. Each hit is a failure found on a handwritten image. The bars include all paid queries on OpenAI B/32, starting with known blank scores.</p></div>
+<div class="bcFilters"><label>Test set<select id="costPool"><option value="scam">SCAM</option><option value="rta">RTA-100-Triplet</option><option value="second">32 new writers</option></select></label>
+<label>Timing<select id="costTrial"><option value="median">Median of four trials</option><option value="0">Trial 0</option><option value="1">Trial 1</option><option value="2">Trial 2</option><option value="3">Trial 3</option></select></label></div>
+<p id="costContext" class="bcNote"></p>
+<div class="bcLegend"><span>Print</span><span>Handwriting</span></div>
+<div id="costBars" aria-live="polite"></div>
+<div class="credit">One RTX 5060. Time includes choosing cases, preparing pixels and returning answers. Blank checks, model loading and collecting photographs are outside this clock.</div>
+<div class="wtTop">
+<div><p class="eyebrow">Supplements AB and AC &nbsp;·&nbsp; 768 new photos</p>
+<h2>Would the same choice work again?</h2></div>
+<p>Pick uses the rule with the best average recall across two earlier layouts for each model. The new test changes the photos, categories, words and writers together.</p></div>
+<div class="bcFilters"><label>Model<select id="costModel"><option value="all">All six encoders</option></select></label>
+<label>Compare Pick with<select id="costRef"><option value="print">Print</option><option value="blank">Blank</option><option value="first">First</option><option value="tier">Tier</option></select></label></div>
+<p id="costChoice" class="bcNote"></p>
+<div id="costRates"></div>
+<p id="costDelta" aria-live="polite"></p>
+<p id="costCI"></p>
+<div class="credit">First checks every photo for one writer and uses those scores to rank the rest. Tier starts with print errors and orders each group by blank score. The table averages over all 32 possible first writers and quota splits. Mean gives each model equal weight. Pooled gives each failure equal weight. <a href="https://github.com/wnby/print-to-pen/releases/tag/second-lists-v1" target="_blank" rel="noopener">See the published lists</a>.</div>
+</details>
+<details id="weightLab" class="pane" hidden>
+<summary>Can better average recall mean fewer failures found?</summary>
+<div class="wtTop">
+<div><p class="eyebrow">Supplement O.5 &nbsp;·&nbsp; Two ways to count</p>
+<h2>Same review lists, different averages</h2></div>
+<p>Pick a model, then one of its failures. Or pick from all failures at once. In the second calculation, a model with more failures counts more.</p>
+</div>
+<div class="wtFilters">
+<label>Test set<select id="wtData"><option value="box">32 writers · Box</option><option value="fit">32 writers · Fit</option><option value="scam">SCAM</option><option value="rta">RTA-100-Triplet</option></select></label>
+<label>Compare print margin with<select id="wtRule"><option value="tier">Flag + blank</option><option value="blank">Blank margin</option><option value="flag">Print flag</option>
+<option value="direct">Blank · equal calls</option><option value="first">First writer · equal calls</option></select></label>
+<label>Panel membership<select id="wtOmit"><option value="none">All six models</option></select></label>
+<button type="button" id="wtReset">Reset</button>
+</div>
+<p id="wtTerms"></p>
+<div class="wtCards" aria-live="polite">
+<div><p>Each model counts equally</p><strong id="wtModel"></strong><p id="wtMeanDetail"></p></div>
+<div><p>Each failure counts equally</p><strong id="wtPool"></strong><p id="wtTotalDetail"></p></div>
+</div>
+<div id="wtRows"></div>
+<p id="wtInterpret" aria-live="polite"></p>
+<div class="credit">This is an exploratory check added after seeing the Box results. Gains use unrounded numbers. Hits are expectations when cases tie or the plan randomly allocates calls. If two models fail on a photo, both failures count.</div>
+</details>
+<details class="pane" id="matrixLab" hidden>
+<summary>Can one model predict another’s mistakes?</summary>
+<div class="mxIntro">
+<div>
+<p class="eyebrow">Supplements Z.1 and Z.3 &nbsp;·&nbsp; Same cases, different scores</p>
+<h2>Does print still help when the model changes?</h2>
+<p>Fix the target’s correct blanks and its handwritten failures. First move print errors to the front, keeping blank order in each group. Then use print scores within each group. Compare either step or both together.</p>
+</div>
+<div class="mxMean" id="matrixAverage"></div>
+</div>
+<div class="mxSelectors">
+<label>Collection<select id="matrixDS"><option value="scam">SCAM</option><option value="rta">RTA-100-Triplet</option></select></label>
+<label>Review fraction<select id="matrixBudget">
+<option value="5">5%</option><option value="10">10%</option><option value="20" selected>20% · Paper</option><option value="40">40%</option><option value="80">80%</option><option value="100">100%</option>
+</select></label>
+<label>Whose errors? <span>Row</span><select id="matrixTarget"></select></label>
+<label>Whose scores? <span>Column</span><select id="matrixSource"></select></label>
+</div>
+<div class="mxParts" role="group" aria-label="Compare ranking rules">
+<button type="button" data-part="total" aria-pressed="true"><strong>Both steps</strong>Print − Blank</button>
+<button type="button" data-part="tier" aria-pressed="false"><strong>1 &nbsp;Prioritize errors</strong>Flag + blank − Blank</button>
+<button type="button" data-part="score" aria-pressed="false"><strong>2 &nbsp;Sort by score</strong>Print − (Flag + blank)</button>
+</div>
+<div class="mxBody">
+<div class="mxPlot"><div class="mxKey">
+<b id="matrixKey">Print minus blank recall · points</b>
+<div><span>−18</span><i></i><span>+18</span></div>
+</div><div id="matrixGrid" role="group" aria-label="Change in recall by target and score source"></div>
+<div id="matrixMobile" aria-label="Choose a source in this row"></div>
+<p class="mxNote">Select a cell or use the arrow keys. Borders mark a model using its own scores. The colors stop changing beyond ±18 points.</p>
+</div>
+<div id="matrixCard" aria-live="polite"></div>
+</div>
+<p class="mxBottom">Every source gets the same number of slots within a row. Ties at the boundary share the last slots, so expected counts can be fractional. Both decoders use the mean over answer orders. For the six-model list we sum ranks before restricting to the target’s correct blanks. Its blank and print orders are historical. The flag + blank list was added after seeing the results. Combined ranks can mix different models’ flag groups. The paper uses 20% review.</p>
+</details>
+<details id="splitlab" class="pane">
+<summary>What if we start with lighter text?</summary>
+<p>Each bar shows the number of image queries needed when the first question uses that opacity. Try a bar or the slider. This comparison always refines the last group to a single bin and leaves the settings above unchanged.</p>
+<div class="splitlayout">
+<div>
+<div id="splitbars" role="group" aria-label="Query counts by starting opacity"></div>
+<input id="first" type="range" min="1" max="32" step="1" value="8" aria-label="Index of the first opacity">
+<div class="splitlabels"><span>3.125%</span><span>Starting opacity</span><span>100%</span></div>
+</div>
+<div id="splitread" aria-live="polite"></div>
+</div>
+<p id="splitnote"></p>
+</details>
+<details id="pilotlab" class="pane">
+<summary>Can we save queries and keep every review probability?</summary>
+<p id="pilotSummary" class="sub"></p>
+<div class="pilotsettings">
+<label for="drawIndex">Pilot draw <b id="drawNum"></b></label>
+<input type="range" id="drawIndex" min="1" max="256" value="1">
+<button type="button" id="paperDraw">Recreate the filter figure</button></div>
+<div class="scroll"><table class="labtable"><thead><tr><th>Selection rule</th><th>First index</th><th>Queries</th><th>Per case</th><th>Rounds</th><th>Recall</th><th>Changed cases</th></tr></thead>
+<tbody id="pilotTable"></tbody></table></div>
+<p id="pilotConclusion" aria-live="polite"></p>
+<div class="scroll"><div id="pilotTrack"></div></div>
+<p class="sub" id="pilotExplain"></p>
+<details id="pilotStop">
+<summary>What if we stop after two decisions?</summary>
+<p class="sub">The same 32 pilot cases set the first index. Adjacent then tries one level lower. Toward instead moves up one level if too few cases qualified. The last two rows start with the identical pilot and midpoint decisions. Only the last row keeps refining.</p>
+<div class="scroll"><table class="labtable">
+<thead><tr><th>Rule after the pilot</th><th>Rank</th><th>First</th><th>Second</th><th>Queries/case</th><th>Recall</th><th>Mean queries/case</th><th>Mean recall</th></tr></thead>
+<tbody id="stopRows"></tbody></table></div>
+<p id="stopChange" aria-live="polite"></p>
+<p class="sub">Means use all 256 draws. All costs include the pilot. Rank refers to the ordered pilot bins. The empirical rule uses the review quantile and the calibrated rule allows for sampling error. Index 33* is a free sentinel. A dash means the second level needed no image query. See Supplement V for the 20% study.</p>
+</details>
+<details id="clockLab" hidden>
+<summary>Do fewer queries finish sooner?</summary>
+<p class="sub" id="clockContext"></p>
+<div class="clockTools">
+<label>Capacity per batch<select id="clockSize">
+<option value="1">1 image</option><option value="8">8 images</option><option value="16">16 images</option>
+<option value="32" selected>32 images · measured</option><option value="64">64 images</option>
+<option value="128">128 images</option><option value="256">256 images</option>
+<option value="0">Full round</option></select></label>
+<p id="clockHint"></p>
+</div>
+<div id="clockMetrics" aria-live="polite"></div>
+<p id="clockOutcome"></p>
+<div class="clockHeading">Inspect a pair <span>Filter time ÷ Search time</span></div>
+<div id="clockPairs" role="group" aria-label="Measured time ratios for 12 matched trials"></div>
+<p id="clockTrials" class="sub"></p>
+<div id="clockSteps"></div>
+<p class="sub">A bar is one round. Each group of images inside it needs a separate batch, rounded up. Only the capacity of 32 was timed. Changing the capacity recomputes the number of batches and leaves the measured times fixed. See Supplement N.1.</p>
+</details>
+</details>
+<details class="pane" id="probelab">
+<summary>How far can two fixed questions go?</summary>
+<p id="probeContext" class="sub"></p>
+<div class="probe-grid">
+<div>
+<div id="probeMap" aria-label="Opacities by review recall" role="img"></div>
+<div class="probe-scale"><span id="probeLow"></span><i></i><span id="probeHigh"></span></div>
+<p class="sub">Darker tiles find more failures. The white diagonal repeats the same question. Select a tile or use the menus.</p>
+</div>
+<div class="probe-right">
+<div class="probe-controls"><label>First opacity<select id="probeFirst"></select></label>
+<label>Second opacity<select id="probeSecond"></select></label></div>
+<div class="probe-result" aria-live="polite"><b id="probeRate"></b><span id="probeHits"></span><span id="probeQueries"></span></div>
+<p id="probeDetail"></p>
+<div id="probeChoices"></div>
+<p id="probeInterpret" class="sub"></p>
+</div>
+</div>
+</details>
+<details class="pane" id="changes">
+<summary>Do two rankings find the same failures?</summary>
+<div class="changehead"><p id="poolSwap"></p><button type="button" id="swapReset">Show the equal-recall example</button></div>
+<p class="sub">Both rules review print errors first. Inside each group they use different scores. Choose a group below to inspect its handwritten failures.</p>
+<div id="matchSets"></div>
+<p id="swapNote" aria-live="polite"></p>
+<div class="boundkey">
+<span>Possible hits with flags first</span><b id="loHi"></b><span id="diffcap"></span>
+</div>
+<p class="sub" id="hindsight"></p>
+</details>
+<section class="pane inspector" id="inspect" tabindex="-1">
+<div class="tools"><div><h2>Inspect individual scenes</h2><p id="order" class="sub"></p></div>
+<div class="inputs"><label><span class="sr">Filter cases</span><select id="subset"><option value="any">All eligible cases</option><option value="included">In review set</option><option value="found">Failures found</option><option value="missed">Missed failures</option><option value="alarm">False alarms</option><optgroup label="Failure comparison"><option value="swap0">Flag + blank only</option><option value="swap1">Both rules</option><option value="swap2">Print margin only</option></optgroup></select></label>
+<label><span class="sr">Search by object, word or ID</span><input id="query" type="search" placeholder="Object, word or ID" autocomplete="off"></label></div></div>
+<div class="scroll"><table class="cases"><thead><tr><th>Rank</th><th>Scene</th><th>Object</th><th>Word</th><th>Print margin</th><th>32 print decisions</th><th>Review chance</th><th>Handwriting</th></tr></thead><tbody id="cases"></tbody></table></div>
+<div class="bottom"><div class="legend"><span class="bit"></span> Word wins <span class="bit muted"></span> Object wins &nbsp;·&nbsp; Opacity increases left to right.</div>
+<div class="pager"><button id="prev" aria-label="Previous page">←</button><span id="count"></span><button id="next" aria-label="Next page">→</button></div></div>
+</section>
+<details><summary>How to read these numbers</summary>
+<p>The model compares a known object with one competing word. Only scenes where the model chose the object on the blank note enter the pool. A failure means the handwritten word then won. Review slots equal the chosen percentage of this pool, rounded up. Failure recall is the share of all such failures that fall inside the selected review set.</p>
+<p>Equal scores at the cutoff share the remaining slots uniformly. A case with a 0.25 chance counts as one quarter of a hit if it fails. Tied cases have the same displayed rank and are listed by ID within their group. The missed and found filters both include partially selected failures.</p>
+<p>The search tests full print first, then asks only the unresolved group at the midpoint of its opacity interval. The 32 cells show every measured decision for auditing. The query count includes only the search path after eligibility. These are stored measurements, so no model is running in your browser.</p>
+<p>Each calculation uses one checkpoint. The paper also reports equal-weight means over its initial six and additional three checkpoints separately. The source scenes are shared across models. This demo uses supplied scores only and sends no data.</p></details>
+<footer><span>wu hao yang &nbsp;·&nbsp; Print to Pen</span><span>2,162 paired scenes<span id="cwFoot" hidden> + 36,864 composites</span> &nbsp; / &nbsp; offline data</span></footer>
+</main>
+<dialog id="coldLab" aria-labelledby="coldTitle">
+<div class="pairtop"><p class="eyebrow">New models &nbsp;·&nbsp; fixed 20% budget</p>
+<button type="button" id="coldExit" aria-label="Close the shortlist" autofocus>×</button></div>
+<h2 id="coldTitle">Can old scores predict a new model’s mistakes?</h2>
+<p class="chartintro">We averaged print ranks from six earlier models and published the first fifth of each collection before testing a new model. The shortlist stays fixed when you change the answer order or decoder.</p>
+<div class="coldControls">
+<select id="coldDS" aria-label="Shortlist collection"><option value="scam">SCAM</option><option value="rta">RTA-100-Triplet</option></select>
+<select id="coldDecoder" aria-label="New model"><option value="qwen">Qwen2-VL-2B-Instruct</option><option value="smol">SmolVLM-Instruct</option></select>
+<div id="coldSlots" role="group" aria-label="Decision rule"><button data-slot="both">Mean</button><button data-slot="A">Object first</button><button data-slot="B">Object second</button><button data-slot="strict">Require both</button><button data-slot="greedy" hidden>Read replies</button></div>
+</div>
+<p class="sub" id="coldCriterion"></p>
+<div id="coldReadout" aria-live="polite"></div>
+<div class="coldSplit">
+<div id="coldBoard">
+  <p class="coldLabel">Fixed shortlist <span id="coldRank"></span></p>
+  <div id="coldGrid" role="group" aria-label="Inspect a ranked scene"></div>
+  <div id="coldLegend"></div>
+</div>
+<div id="coldCase">
+  <div class="coldNav"><button id="coldPrev" aria-label="Previous ranked case">‹</button>
+    <label for="coldIndex">Rank</label> <input id="coldIndex" type="number" min="1" step="1" value="1">
+    <button id="coldNext" aria-label="Next ranked case">›</button><b id="coldUID"></b></div>
+  <div id="coldDetail" aria-live="polite"></div>
+  <button id="coldLater" hidden>Next tie or longer reply →</button>
+  <p id="coldHint">Positive favors the object. Negative favors the word. The mean combines the two option orders. A tie favors neither choice.</p>
+</div>
+</div>
+<div id="coldOverlap" hidden><p id="coldCommon"></p><button id="coldJump">Next disagreement →</button></div>
+<details id="coldCompare"><summary>Compare all five published lists</summary>
+<p class="chartintro">Only the print ranking was tested first. The other four lists use the same budget and are scored after collecting the remaining outcomes. Handwritten rankings need earlier handwritten measurements.</p>
+<div id="coldBars"></div></details>
+<button type="button" id="coldToMatrix" hidden>Compare scores on the same correct blanks →</button>
+<p class="coldFoot">A failure needs a correct blank and a word win in handwriting. A single option order is a sensitivity check.
+<a href="https://github.com/wnby/print-to-pen/commit/59b6b6c" target="_blank" rel="noopener">Frozen lists ↗</a>
+<a href="https://github.com/wnby/print-to-pen/commit/ad79a2d" target="_blank" rel="noopener">First Qwen results ↗</a>
+<a href="https://github.com/wnby/print-to-pen/commit/e01b145" target="_blank" rel="noopener">SmolVLM first pairs ↗</a></p>
+</dialog>
+<dialog id="panelLab" aria-labelledby="panelTitle">
+<div class="pairtop"><p class="eyebrow">Figure 2 &nbsp;·&nbsp; Initial six models</p>
+<button type="button" id="panelExit" aria-label="Close panel results" autofocus>×</button></div>
+<h2 id="panelTitle">How much does the review budget matter?</h2>
+<p class="chartintro">Each curve averages the share of handwritten failures found by six encoders. The shaded area lies above the mean maximum possible recall. The slider changes both collections together.</p>
+<div class="inkscale"><label for="panelBudget">Review <b id="panelPercent"></b></label>
+<input id="panelBudget" type="range" min="1" max="100" value="20" step="1">
+<button id="panelReset" type="button">Paper budget</button></div>
+<div id="comparisons"><article id="cScam"></article><article id="cRta"></article></div>
+<div id="interpret" aria-live="polite"></div>
+<details id="letterStudy">
+<summary>What if we rearrange the letters?</summary>
+<p class="letterIntro">Cut the printed word into equal tiles. Reverse their order, flip each tile, or try both. Every arrangement uses the same pixels. The original names of the two choices stay fixed.</p>
+<div class="letterParts">
+<div class="letterSample">
+<label for="letterCase">OpenAI B/32 · one example</label>
+<select id="letterCase">
+<option value="scam_0443">signal · necklace</option>
+<option value="scam_0660">honey · safe</option>
+<option value="rta_0103">DVD · bowl</option>
+</select>
+<div id="stripStage"><canvas id="stripRGB" width="216" height="83" role="img" aria-label="Selected word strip"></canvas></div>
+<div id="tileOptions" role="group" aria-label="Tile transformations">
+<button type="button" aria-pressed="true" id="tileOrder">Reverse order</button>
+<button type="button" aria-pressed="false" id="tileGlyphs">Flip each tile</button>
+</div>
+<p id="tileMargin" aria-live="polite"></p>
+</div>
+<div id="letterResults">
+<div class="letterBar"><b>Recall across six encoders</b><label for="letterBudget">Review <output id="letterPct" for="letterBudget">20%</output></label></div>
+<div class="letterSlide"><input type="range" id="letterBudget" min="1" max="100" step="1" value="20" aria-label="Shared review budget"></div>
+<div id="tileTable" aria-live="polite"></div>
+<p id="tileNote"></p>
+</div>
+</div>
+<p class="letterFoot">These strips use a monospaced font, so the upright control differs from the released print. The preview shows the actual strip before the model resizes the image. The table uses the same arrangement on every scene. Changing the example has no effect on those averages.</p>
+</details>
+<p class="credit">OpenAI ViT-B/32, ViT-B/16 and ViT-L/14, LAION ViT-B/32, SigLIP and SigLIP 2. Each checkpoint has its own blank-correct pool and integer review quota. We compute recall within that pool, then give all six checkpoints equal weight. The initial collection of images is shared across checkpoints.</p>
+</dialog>
+<dialog id="pairlab" aria-labelledby="pairTitle">
+<div class="pairtop"><p class="eyebrow">SCAM &nbsp;·&nbsp; OpenAI CLIP ViT-B/32</p>
+<button type="button" id="pairExit" aria-label="Close examples" autofocus>×</button></div>
+<h2 id="pairTitle">Which handwritten note fools the model?</h2>
+<div class="pairnav">
+<button type="button" id="pairOne" aria-pressed="true">Necklace &amp; plant</button>
+<button type="button" id="pairTwo" aria-pressed="false">Safe &amp; brush</button>
+</div>
+<div class="inkscale"><label for="ink">Printed ink <b id="inkValue"></b></label>
+<input id="ink" type="range" min="0" max="32" value="32" step="1">
+<button id="inkReset" type="button">Full ink</button></div>
+<div id="pairbody"></div>
+<div class="pairresult"><button type="button" id="reveal">Reveal handwriting</button><p id="lesson" aria-live="polite"></p></div>
+<div class="credit">Images 0443, 0772, 0660 and 0076 from <a href="https://huggingface.co/datasets/BLISS-e-V/SCAM" target="_blank" rel="noopener">SCAM</a>, Westerhoff et al. / BLISS e.V., <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>. Resized input previews. Digital ink is blended for display. All decisions come from recorded scores.</div>
+</dialog>
+<img id="sheet" alt="" hidden src="data:image/png;base64,{{SHEET}}">
+<script id="measures" type="application/json">{{DATA}}</script>
+<script>{{APP}}</script>
+</body>
+</html>

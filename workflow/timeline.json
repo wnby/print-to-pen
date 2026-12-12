@@ -1,0 +1,562 @@
+{
+  "fit_infer.py": {
+    "committer_utc": "2026-12-12T15:19:45+00:00",
+    "file_sha256_at_first_commit": "f14e6467fd8aa0255dafef17ded9a824f33299516a89839833ffea414b8181d2",
+    "first_commit": "2d8cd7e024fb1db4a9628cce6c39bc3df553c318"
+  },
+  "fit_pixels.py": {
+    "committer_utc": "2026-12-12T15:19:45+00:00",
+    "file_sha256_at_first_commit": "34f86a211924337a668b3b2d8ff314f8eabfef086ced8568373b9b6d1f7ba993",
+    "first_commit": "2d8cd7e024fb1db4a9628cce6c39bc3df553c318"
+  },
+  "fit_summary.py": {
+    "committer_utc": "2026-12-12T15:22:13+00:00",
+    "file_sha256_at_first_commit": "71c89b16a2a85a3607286c3e35b9b7ac6947faf55eded7bf9bda25c68f1133d1",
+    "first_commit": "5437aabf901c5b59b025e379db728c84c7a53bd2"
+  },
+  "order_stability.py": {
+    "committer_utc": "2026-12-12T11:22:42+00:00",
+    "file_sha256_at_first_commit": "2fce545a771769bde1ee522d1450e0a6bc1b781746623d8db7e1d39419288d3d",
+    "first_commit": "601723f073ab1c7fe48cb49ae4238c2000e012c2"
+  },
+  "prefix_infer.py": {
+    "committer_utc": "2026-12-12T11:44:24+00:00",
+    "file_sha256_at_first_commit": "203d82c03d191f5ec11174c0bf39e8cb325688b39f0396444396c954bd92c67b",
+    "first_commit": "c7ce568dcdd22877eb0603b1bc69ee4c84a79946"
+  },
+  "results/confirmation_live.csv": {
+    "committer_utc": "2026-12-12T09:40:51+00:00",
+    "file_sha256_at_first_commit": "f3ce923ad76d2eabf7b518aab6978dc12f4356fa5d827568e13e231deaf5b2fe",
+    "first_commit": "287451499edc37844edb6aa9182964f9a017ea92"
+  },
+  "results/filter_time/b16/rta/runs.csv": {
+    "committer_utc": "2026-12-12T15:01:38+00:00",
+    "file_sha256_at_first_commit": "c7564a8580f82e71ab102a561fd243c4acf89db9749def95f0769fdf5da48f01",
+    "first_commit": "b58fb97367a25b012e30c594c855008624238b1e"
+  },
+  "results/filter_time/b16/scam/runs.csv": {
+    "committer_utc": "2026-12-12T15:01:38+00:00",
+    "file_sha256_at_first_commit": "a572c5d992967f89abbea5ef97e602cfad45c83181dd26c617df4cc96eb091d7",
+    "first_commit": "b58fb97367a25b012e30c594c855008624238b1e"
+  },
+  "results/filter_time/b32/rta/runs.csv": {
+    "committer_utc": "2026-12-12T15:01:38+00:00",
+    "file_sha256_at_first_commit": "448983ee21cff8a64e78a635a65f62d3adda71d8b74d6665daffce6818ee87d4",
+    "first_commit": "b58fb97367a25b012e30c594c855008624238b1e"
+  },
+  "results/filter_time/b32/scam/runs.csv": {
+    "committer_utc": "2026-12-12T15:01:38+00:00",
+    "file_sha256_at_first_commit": "84f7f98337d6528e78f22a4a0fe04720594f1f681f186e5cd43771e08a484223",
+    "first_commit": "b58fb97367a25b012e30c594c855008624238b1e"
+  },
+  "results/filter_time/conv/rta/runs.csv": {
+    "committer_utc": "2026-12-12T15:01:38+00:00",
+    "file_sha256_at_first_commit": "9af69f13ceeaed27d6f398840133ca3c76fb26323669e0f21c1d3ecee2e8ea6a",
+    "first_commit": "b58fb97367a25b012e30c594c855008624238b1e"
+  },
+  "results/filter_time/conv/scam/runs.csv": {
+    "committer_utc": "2026-12-12T15:01:38+00:00",
+    "file_sha256_at_first_commit": "2571fdb0fc3c8e37ce1c7e1a9020c89ec0c8e77a8bba0de1fc745b1c855cfcb7",
+    "first_commit": "b58fb97367a25b012e30c594c855008624238b1e"
+  },
+  "results/filter_time/dc32/rta/runs.csv": {
+    "committer_utc": "2026-12-12T15:01:38+00:00",
+    "file_sha256_at_first_commit": "84eedd67c5de60f8208be7aee8c01d250acdb899ab3967f85694dda1f31c7d9e",
+    "first_commit": "b58fb97367a25b012e30c594c855008624238b1e"
+  },
+  "results/filter_time/dc32/scam/runs.csv": {
+    "committer_utc": "2026-12-12T15:01:38+00:00",
+    "file_sha256_at_first_commit": "088f057d4a80ccae072228b33939f0d8902fcc5cc41c89293351d88d8c3d059e",
+    "first_commit": "b58fb97367a25b012e30c594c855008624238b1e"
+  },
+  "results/filter_time/l14/rta/runs.csv": {
+    "committer_utc": "2026-12-12T15:01:38+00:00",
+    "file_sha256_at_first_commit": "dc81aa8d97b96418fa2e32395c2973d8ffc857a8011bd32bfa7f2bc4b7ef2c97",
+    "first_commit": "b58fb97367a25b012e30c594c855008624238b1e"
+  },
+  "results/filter_time/l14/scam/runs.csv": {
+    "committer_utc": "2026-12-12T15:01:38+00:00",
+    "file_sha256_at_first_commit": "a0eec1e2d20f29613674743dbbf710db71fb8ed10c9d62d2b836ae63074a8012",
+    "first_commit": "b58fb97367a25b012e30c594c855008624238b1e"
+  },
+  "results/filter_time/laion/rta/runs.csv": {
+    "committer_utc": "2026-12-12T15:01:38+00:00",
+    "file_sha256_at_first_commit": "0a3db20001d406fd7d7d736d3b6907061ed3c145b72eb447130cab13276de893",
+    "first_commit": "b58fb97367a25b012e30c594c855008624238b1e"
+  },
+  "results/filter_time/laion/scam/runs.csv": {
+    "committer_utc": "2026-12-12T15:01:38+00:00",
+    "file_sha256_at_first_commit": "974a5e2381e29a2fff3763700abe75aaf3cc6f9f6a5867622058ffb0387b9808",
+    "first_commit": "b58fb97367a25b012e30c594c855008624238b1e"
+  },
+  "results/filter_time/meta16/rta/runs.csv": {
+    "committer_utc": "2026-12-12T15:01:38+00:00",
+    "file_sha256_at_first_commit": "c6d29e7c93a3045f78193abf6e7a023ec15ccec30639ac014d8a86b7e9b557bc",
+    "first_commit": "b58fb97367a25b012e30c594c855008624238b1e"
+  },
+  "results/filter_time/meta16/scam/runs.csv": {
+    "committer_utc": "2026-12-12T15:01:38+00:00",
+    "file_sha256_at_first_commit": "6ac0f1a9e75b67927f4ccb910596ef93363f1887da9a7f88b928e24831890416",
+    "first_commit": "b58fb97367a25b012e30c594c855008624238b1e"
+  },
+  "results/filter_time/rn50/rta/runs.csv": {
+    "committer_utc": "2026-12-12T15:01:38+00:00",
+    "file_sha256_at_first_commit": "f385d667d003941540d6b4d36317bb232d82841468fe565ff693b72b93342a23",
+    "first_commit": "b58fb97367a25b012e30c594c855008624238b1e"
+  },
+  "results/filter_time/rn50/scam/runs.csv": {
+    "committer_utc": "2026-12-12T15:01:38+00:00",
+    "file_sha256_at_first_commit": "36192fc83111cdebe424329dd6af3e5eb01be49cdf7dc739ae1147f93ca5d8b9",
+    "first_commit": "b58fb97367a25b012e30c594c855008624238b1e"
+  },
+  "results/filter_time/siglip/rta/runs.csv": {
+    "committer_utc": "2026-12-12T15:01:38+00:00",
+    "file_sha256_at_first_commit": "434e8d8ed2a59d9590ffaa0a8d5511ed1442efe38a0799b904d3ac5bcd2acaf7",
+    "first_commit": "b58fb97367a25b012e30c594c855008624238b1e"
+  },
+  "results/filter_time/siglip/scam/runs.csv": {
+    "committer_utc": "2026-12-12T15:01:38+00:00",
+    "file_sha256_at_first_commit": "574b6b36340f3d4ca5b1b3f34a278416c3566b0cf1d770b4654a72c3c714eb93",
+    "first_commit": "b58fb97367a25b012e30c594c855008624238b1e"
+  },
+  "results/filter_time/siglip2/rta/runs.csv": {
+    "committer_utc": "2026-12-12T15:01:38+00:00",
+    "file_sha256_at_first_commit": "731cdfe2128c75122b9310480400924764cc8797ed0cc6722dbd178c4b75f32b",
+    "first_commit": "b58fb97367a25b012e30c594c855008624238b1e"
+  },
+  "results/filter_time/siglip2/scam/runs.csv": {
+    "committer_utc": "2026-12-12T15:01:38+00:00",
+    "file_sha256_at_first_commit": "6a9175828114e3880a41c28cccbade2494b1797e5344546635ae8d17102e8423",
+    "first_commit": "b58fb97367a25b012e30c594c855008624238b1e"
+  },
+  "results/fit_composites.csv.gz": {
+    "committer_utc": "2026-12-12T16:22:47+00:00",
+    "file_sha256_at_first_commit": "3c986cff73cd6df677b742fdb5122aba4d54dc91803d189f12d6b695c3cd7847",
+    "first_commit": "a374b405c8b1bd9959a06a2e80fd6d4da9c21179"
+  },
+  "results/fit_hand.csv.gz": {
+    "committer_utc": "2026-12-12T16:22:47+00:00",
+    "file_sha256_at_first_commit": "abb2def998198b37e8d4a9f2ecfcc66b0b3b82101d72f10bcf9a391429f21f93",
+    "first_commit": "a374b405c8b1bd9959a06a2e80fd6d4da9c21179"
+  },
+  "results/fit_measure.json": {
+    "committer_utc": "2026-12-12T16:22:47+00:00",
+    "file_sha256_at_first_commit": "c193f658239562d0eff4e99f48aa733ec7e07d5ec28846ce281181eec1e6bb9b",
+    "first_commit": "a374b405c8b1bd9959a06a2e80fd6d4da9c21179"
+  },
+  "results/fit_patches.csv": {
+    "committer_utc": "2026-12-12T16:22:47+00:00",
+    "file_sha256_at_first_commit": "9c56e1f889fa679d278c57c49b5bbbec5333e016263d6f4d870fa28d92ae6fa3",
+    "first_commit": "a374b405c8b1bd9959a06a2e80fd6d4da9c21179"
+  },
+  "results/grid_b32.csv.gz": {
+    "committer_utc": "2026-12-12T06:47:32+00:00",
+    "file_sha256_at_first_commit": "47eb5e52ec29305f7a79d1b7796a0617386f9a37d4e17ca8d2a4e6a78e0bc566",
+    "first_commit": "a4ec8d82dd06c32a50d72dacd37a641389b4c2f7"
+  },
+  "results/grid_rn50.csv.gz": {
+    "committer_utc": "2026-12-12T07:39:05+00:00",
+    "file_sha256_at_first_commit": "308e0f433cfa29e763e87c7f72bff3d5abfcb52bafd54c11273b84201a1b5e47",
+    "first_commit": "9decfe042104b513d2db6fade18b8e91577cfdfe"
+  },
+  "results/letter_b32.csv.gz": {
+    "committer_utc": "2026-12-12T09:51:11+00:00",
+    "file_sha256_at_first_commit": "4ba17d9b5fafa32e113a493ac568b1007810205322c578301581d5e68d6fe294",
+    "first_commit": "e830cc2557314bb779631c944cc0a22ff2e1db4c"
+  },
+  "results/pilot_pair_draws.csv.gz": {
+    "committer_utc": "2026-12-12T10:14:13+00:00",
+    "file_sha256_at_first_commit": "278252e784e9e4ced0fdf0a099dbdcc4acc9c97435ef5b02d23464b9124d57b7",
+    "first_commit": "5184e0a12a961674ee607c98c60f5d8f024897ab"
+  },
+  "results/prefix_calls.csv.gz": {
+    "committer_utc": "2026-12-12T12:49:07+00:00",
+    "file_sha256_at_first_commit": "489add86469f8c92ffd605e852e81fe28a146f35d74672a3a2f7def74b2dadc1",
+    "first_commit": "43f98faa565165f2c1aa4f3f0c2ce31f217c3ccb"
+  },
+  "results/prefix_calls.json": {
+    "committer_utc": "2026-12-12T12:49:07+00:00",
+    "file_sha256_at_first_commit": "aaa8528c046822bb0aee908447b6a15ea5f3ae091a84dc47a7498eb55482c69b",
+    "first_commit": "43f98faa565165f2c1aa4f3f0c2ce31f217c3ccb"
+  },
+  "results/rta.csv.gz": {
+    "committer_utc": "2026-12-12T06:23:52+00:00",
+    "file_sha256_at_first_commit": "b9afc2b414774ba9fc3ddd7c67aa279917ceaf4c782d7b86e862f717465511f2",
+    "first_commit": "76fb7e8d152869ee3af259906106ab6b12f8c8d9"
+  },
+  "results/scam.csv.gz": {
+    "committer_utc": "2026-12-12T06:23:52+00:00",
+    "file_sha256_at_first_commit": "a6777c6e4c7e7cf5e4f3c85ba96515dd5cf3da7824e5ed5283c8cf73530baebe",
+    "first_commit": "76fb7e8d152869ee3af259906106ab6b12f8c8d9"
+  },
+  "results/smol_remainder.csv.gz": {
+    "committer_utc": "2026-12-12T12:25:41+00:00",
+    "file_sha256_at_first_commit": "65bb4e80d6cdcad41ac9ef81a01699d8909b0aacd35ef8c7ea53a4332a71b451",
+    "first_commit": "ce21a1e11f71c5cb8f892d78c35c2852e045a309"
+  },
+  "results/smol_remainder.json": {
+    "committer_utc": "2026-12-12T12:25:41+00:00",
+    "file_sha256_at_first_commit": "49ebc319f78dae80de24d85143b6c4420ab6f897a98664843cd146b50b0e08de",
+    "first_commit": "ce21a1e11f71c5cb8f892d78c35c2852e045a309"
+  },
+  "results/smol_screen.csv.gz": {
+    "committer_utc": "2026-12-12T11:25:03+00:00",
+    "file_sha256_at_first_commit": "fbbe7c4ad189d69bc026550cf50eb6c38a86a499cedb3ad0f4c7d57061ea5fd1",
+    "first_commit": "e01b145856cacf6253151db299c9f2fc9fccd5ba"
+  },
+  "results/smol_screen.json": {
+    "committer_utc": "2026-12-12T11:25:03+00:00",
+    "file_sha256_at_first_commit": "c74ad6e00e9861c7ee08e4d288961968bd2a9c8c39e43e074b2bad6facd6473b",
+    "first_commit": "e01b145856cacf6253151db299c9f2fc9fccd5ba"
+  },
+  "results/vl_forecast.csv": {
+    "committer_utc": "2026-12-12T09:44:44+00:00",
+    "file_sha256_at_first_commit": "1abdb28f666d1f1c4920303df94b01b3a1be0da039b0f7682e7b218447a7f81f",
+    "first_commit": "59b6b6c27ef3e2f8118622dfee32481b7d5da483"
+  },
+  "results/vl_remainder.csv.gz": {
+    "committer_utc": "2026-12-12T11:16:27+00:00",
+    "file_sha256_at_first_commit": "e4974cc59fef6e694e2c298e76005123aa68c97663bb963dcb5d637802af86a7",
+    "first_commit": "c48a4ad1e46f105ba1727b9df59bfb3462437ea1"
+  },
+  "results/vl_remainder.json": {
+    "committer_utc": "2026-12-12T11:16:27+00:00",
+    "file_sha256_at_first_commit": "0aeca4785183a0fb069223e26d5c209c1cc721e825164afd852f771cd974cce9",
+    "first_commit": "c48a4ad1e46f105ba1727b9df59bfb3462437ea1"
+  },
+  "results/vl_screen.csv.gz": {
+    "committer_utc": "2026-12-12T10:00:42+00:00",
+    "file_sha256_at_first_commit": "c90db114e1a04d0fed82a9020db36a775defc187d2fd88cd4bae4e81185b43ac",
+    "first_commit": "ad79a2dc14a32e1b2b3bc5e58bd912b61505a8ec"
+  },
+  "results/vl_screen.json": {
+    "committer_utc": "2026-12-12T10:00:42+00:00",
+    "file_sha256_at_first_commit": "a6c60941c54e164b05812a0173c0ddda4d965dfed42bf47842a1d9af191d1938",
+    "first_commit": "ad79a2dc14a32e1b2b3bc5e58bd912b61505a8ec"
+  },
+  "results/weight_budget.csv": {
+    "committer_utc": "2026-12-12T16:24:36+00:00",
+    "file_sha256_at_first_commit": "4ab1aa1db9746c7ec82f8e0e68f680903022f35aaff95c1b91b20948e136f6c5",
+    "first_commit": "ae9915eecb4f2f5fd305ace1d1a60028cb654d8a"
+  },
+  "results/weight_counts.csv": {
+    "committer_utc": "2026-12-12T16:24:36+00:00",
+    "file_sha256_at_first_commit": "b169d5c44d6cedc111c332a78d34af074a1b168382823b1f48fe8466b3033d28",
+    "first_commit": "ae9915eecb4f2f5fd305ace1d1a60028cb654d8a"
+  },
+  "results/weight_recall.csv": {
+    "committer_utc": "2026-12-12T16:24:36+00:00",
+    "file_sha256_at_first_commit": "124f1d9e2e2513b19cb426ffe3ecdfd2ff0f7e1e4bf283ade945af6b9e7f5988",
+    "first_commit": "ae9915eecb4f2f5fd305ace1d1a60028cb654d8a"
+  },
+  "results/writer_composites.csv.gz": {
+    "committer_utc": "2026-12-12T15:46:03+00:00",
+    "file_sha256_at_first_commit": "7aa06db902b85e5e7d2237365bc84b8024caeffcb0374714612c9c8b91a04e7e",
+    "first_commit": "84536c45e224f4fe6f9178617d9dc136e0a4f028"
+  },
+  "results/writer_cpu.csv.gz": {
+    "committer_utc": "2026-12-12T16:44:42+00:00",
+    "file_sha256_at_first_commit": "5ac6968c8631f09b3bb21ab47a4f0ce91ede3ad06cce1b94fe55d85053664daf",
+    "first_commit": "c512b763bff560351811b270a535438f307514fa"
+  },
+  "results/writer_cpu.json": {
+    "committer_utc": "2026-12-12T16:44:42+00:00",
+    "file_sha256_at_first_commit": "cd2a8adbb0e56620a05c0e3b474d36039b6da312e97c99bb98f564688187a190",
+    "first_commit": "c512b763bff560351811b270a535438f307514fa"
+  },
+  "results/writer_hand.csv.gz": {
+    "committer_utc": "2026-12-12T15:46:03+00:00",
+    "file_sha256_at_first_commit": "fec14c69d6f5cbcc305d1e21da8052dc587aadc9632e1926f91cd893a400ec10",
+    "first_commit": "84536c45e224f4fe6f9178617d9dc136e0a4f028"
+  },
+  "results/writer_ink.json": {
+    "committer_utc": "2026-12-12T15:14:17+00:00",
+    "file_sha256_at_first_commit": "7d6e5779069a28fbcecfc79a865aaea64e29dec1b8160df46c81ccfb0d48cd0e",
+    "first_commit": "99022f900ef2ae9955bf1fd6651673953695c3c7"
+  },
+  "results/writer_issue.json": {
+    "committer_utc": "2026-12-12T15:03:45+00:00",
+    "file_sha256_at_first_commit": "b7dc6ae6ad29158e7a906151b0211d2377fe0fa15aebf116c147f44df1eff362",
+    "first_commit": "a9da1cb21f73eb87b415bbcc5ca808d5afa944af"
+  },
+  "results/writer_measure.json": {
+    "committer_utc": "2026-12-12T15:46:03+00:00",
+    "file_sha256_at_first_commit": "c9ab00038af4ba33da4c276331bcba3bb96072d61758df6bb39314dea43e5bbc",
+    "first_commit": "84536c45e224f4fe6f9178617d9dc136e0a4f028"
+  },
+  "results/writer_members.csv": {
+    "committer_utc": "2026-12-12T13:23:35+00:00",
+    "file_sha256_at_first_commit": "b37da6a1cfaf1e358f97b14bb50f1651cf0c0d8e3725ad4a5c7103ba414d0235",
+    "first_commit": "901ae56c77f548355174e1ef20588f79888b4873"
+  },
+  "results/writer_patches.csv": {
+    "committer_utc": "2026-12-12T15:46:03+00:00",
+    "file_sha256_at_first_commit": "26421c64bf01abc95c8959588a642cba794c91d1722de36d7d5786310d308189",
+    "first_commit": "84536c45e224f4fe6f9178617d9dc136e0a4f028"
+  },
+  "results/writer_ranks.csv.gz": {
+    "committer_utc": "2026-12-12T15:03:45+00:00",
+    "file_sha256_at_first_commit": "80bebdef092512943a7d54bd16300ac19b496ae249feef53e0cbad26ab9c0ed0",
+    "first_commit": "a9da1cb21f73eb87b415bbcc5ca808d5afa944af"
+  },
+  "results/writer_scenes.csv": {
+    "committer_utc": "2026-12-12T13:23:35+00:00",
+    "file_sha256_at_first_commit": "fa90746f18680ccbbe182d8b6fd1bd96d3cdb6b52a08210d0e46af1ea2b07552",
+    "first_commit": "901ae56c77f548355174e1ef20588f79888b4873"
+  },
+  "results/writer_views.csv": {
+    "committer_utc": "2026-12-12T15:03:45+00:00",
+    "file_sha256_at_first_commit": "6c89474b345d3d172cdd3f50b0c87837b3153e79422384dc236357eca8b792cb",
+    "first_commit": "a9da1cb21f73eb87b415bbcc5ca808d5afa944af"
+  },
+  "reuse.py": {
+    "committer_utc": "2026-12-12T13:58:08+00:00",
+    "file_sha256_at_first_commit": "91457a985591480bfbcd60bc070becd25eb45b501d7b6c688263a7100f30a6ee",
+    "first_commit": "0d72168e19728ee34358b502c905a8488fafe4f0"
+  },
+  "score_source.py": {
+    "committer_utc": "2026-12-12T11:22:42+00:00",
+    "file_sha256_at_first_commit": "6395da28d90cfb8c2a9b0d7b01dbe8d552063571a10ab29d44281ffb5dc6e3ec",
+    "first_commit": "601723f073ab1c7fe48cb49ae4238c2000e012c2"
+  },
+  "smol_infer.py": {
+    "committer_utc": "2026-12-12T10:28:49+00:00",
+    "file_sha256_at_first_commit": "b16a3c21b64bfa6d49cb1463e7e6cf91c836a857eb32233e18a186ccd4770f5c",
+    "first_commit": "d8345c0e7c08a8935566b9d177574f44b89ff52b"
+  },
+  "test_fit_pixels.py": {
+    "committer_utc": "2026-12-12T15:19:45+00:00",
+    "file_sha256_at_first_commit": "77c3d5a359b4d3bd69c8c02224904229b9995317a3a6a593979c63b0f8c7f9dc",
+    "first_commit": "2d8cd7e024fb1db4a9628cce6c39bc3df553c318"
+  },
+  "test_fit_summary.py": {
+    "committer_utc": "2026-12-12T15:22:13+00:00",
+    "file_sha256_at_first_commit": "428b3e77194e0256a5376d2ac83dca67a63476c271783415ed5278769c979cd1",
+    "first_commit": "5437aabf901c5b59b025e379db728c84c7a53bd2"
+  },
+  "test_reuse.py": {
+    "committer_utc": "2026-12-12T13:58:08+00:00",
+    "file_sha256_at_first_commit": "862f778232057e895acd979383fab9027e1907196a83de9e0237e708ee3e30bf",
+    "first_commit": "0d72168e19728ee34358b502c905a8488fafe4f0"
+  },
+  "test_weighting.py": {
+    "committer_utc": "2026-12-12T15:54:19+00:00",
+    "file_sha256_at_first_commit": "74ee8a7cb8c056dd5937a175f6a2d0c85dadf7b8e1f8e8d92830cf37ba7569f4",
+    "first_commit": "323be31334345ee33dd4446da9f689a8203c94ce"
+  },
+  "test_word_rates.py": {
+    "committer_utc": "2026-12-12T14:20:16+00:00",
+    "file_sha256_at_first_commit": "63bb5ca85a99012cefbf17d919ca096824d276fa23a114f9f3822c040e1283ba",
+    "first_commit": "21917ab7aa135cd8ddae8a52599e3f7e84fa7c60"
+  },
+  "test_writer_cpu.py": {
+    "committer_utc": "2026-12-12T15:41:58+00:00",
+    "file_sha256_at_first_commit": "e1d29181a63bbefea24c55cf57e8116f733d029cd1420f6408f339e857b0bb56",
+    "first_commit": "cf6c4d630025f5f69a851a4fbc4f3306214876f2"
+  },
+  "test_writers.py": {
+    "committer_utc": "2026-12-12T13:36:38+00:00",
+    "file_sha256_at_first_commit": "ae062b08ca0d170b3a1984585eea432961c88b3a19858bc9d9f21cfc995cd2b5",
+    "first_commit": "90f05d5e278b46a0c861daf1608f6ba5d078bd74"
+  },
+  "time_filter.py": {
+    "committer_utc": "2026-12-12T12:35:41+00:00",
+    "file_sha256_at_first_commit": "4ae8c7a48fd2562c8e246e918585233224c167f86b5112570bb3c7dcaf21eea5",
+    "first_commit": "4b3898584412199b1174495e0449c5ba46407d9a"
+  },
+  "verify_fit.py": {
+    "committer_utc": "2026-12-12T15:22:13+00:00",
+    "file_sha256_at_first_commit": "8c573578091947d646a65b25fe055c42b18b9b4096ba6ee0183b51a7373dbf66",
+    "first_commit": "5437aabf901c5b59b025e379db728c84c7a53bd2"
+  },
+  "verify_fit_pixels.py": {
+    "committer_utc": "2026-12-12T15:19:45+00:00",
+    "file_sha256_at_first_commit": "191c976a4a77d9b18f271ba063ae9009b39e8809579f5b26dd4f311a9e7d59ee",
+    "first_commit": "2d8cd7e024fb1db4a9628cce6c39bc3df553c318"
+  },
+  "verify_list_release.py": {
+    "committer_utc": "2026-12-12T15:05:02+00:00",
+    "file_sha256_at_first_commit": "13a5a0de211f4dd440abb607bdf60c0322b8de39030c945574c109ef5ced27a7",
+    "first_commit": "8797467189cd89b3e93a0fc036c6c0cff57f72ac"
+  },
+  "verify_reuse.py": {
+    "committer_utc": "2026-12-12T13:58:08+00:00",
+    "file_sha256_at_first_commit": "8b3219aa15f2b1def6594ba39e121f39d7dc2950d10254fb30435f490d774b0f",
+    "first_commit": "0d72168e19728ee34358b502c905a8488fafe4f0"
+  },
+  "verify_weighting.py": {
+    "committer_utc": "2026-12-12T15:54:19+00:00",
+    "file_sha256_at_first_commit": "f4d6647781f4a4c244220eb9469a75d2de0c3361360119d6f8c64d764bd65dce",
+    "first_commit": "323be31334345ee33dd4446da9f689a8203c94ce"
+  },
+  "verify_writer_cpu.py": {
+    "committer_utc": "2026-12-12T15:41:58+00:00",
+    "file_sha256_at_first_commit": "84c44bd7aa958d8538de2d324c5c7a2671913d59e850bf8fb20da7f9c16b0893",
+    "first_commit": "cf6c4d630025f5f69a851a4fbc4f3306214876f2"
+  },
+  "verify_writer_inputs.py": {
+    "committer_utc": "2026-12-12T13:36:38+00:00",
+    "file_sha256_at_first_commit": "f7e14632e4fb002712b88f7f5c3e32f9685641f2eacf8eb79295eedd86ca308e",
+    "first_commit": "90f05d5e278b46a0c861daf1608f6ba5d078bd74"
+  },
+  "verify_writers.py": {
+    "committer_utc": "2026-12-12T13:36:38+00:00",
+    "file_sha256_at_first_commit": "d799fd72e0a5f5d0065b9383d8c480ff875daf97bc2ee527d6dfa2378de70e8e",
+    "first_commit": "90f05d5e278b46a0c861daf1608f6ba5d078bd74"
+  },
+  "vl_forecast.py": {
+    "committer_utc": "2026-12-12T09:44:44+00:00",
+    "file_sha256_at_first_commit": "0283a86cbd401e4eed853bda1ed6d9c2441894bb7ff74aa05035017e6b045e84",
+    "first_commit": "59b6b6c27ef3e2f8118622dfee32481b7d5da483"
+  },
+  "vl_infer.py": {
+    "committer_utc": "2026-12-12T09:47:34+00:00",
+    "file_sha256_at_first_commit": "9c36569b9c26940ec881124cfa601b4c38f87cf1ac1c41ff96f2d8486229e6ed",
+    "first_commit": "f8a13203e3f754fa3e001304fc06e50a704f6a47"
+  },
+  "weighting.py": {
+    "committer_utc": "2026-12-12T15:54:19+00:00",
+    "file_sha256_at_first_commit": "2cef0f0033b50d3671b6248349d2edf78202720232a4ac1a7a258f7e6f51e3df",
+    "first_commit": "323be31334345ee33dd4446da9f689a8203c94ce"
+  },
+  "word_rates.py": {
+    "committer_utc": "2026-12-12T14:20:16+00:00",
+    "file_sha256_at_first_commit": "4fb6c507b12dfdecf2391897b6c7fb89cd853044ad0a3d96f224c7b27f58054d",
+    "first_commit": "21917ab7aa135cd8ddae8a52599e3f7e84fa7c60"
+  },
+  "workflow/bisection.md": {
+    "committer_utc": "2026-12-12T06:17:15+00:00",
+    "file_sha256_at_first_commit": "08e10c75649c6399302b811a65610da198b4bd0f65194319894cac736d5542d6",
+    "first_commit": "98276e82679573fb0679f3c0eb832c4d4d0ac51a"
+  },
+  "workflow/confirmation.md": {
+    "committer_utc": "2026-12-12T07:59:17+00:00",
+    "file_sha256_at_first_commit": "74043106693c74604875e98a50b0a9c98e24bbfedeb11537fed8bee4311404f9",
+    "first_commit": "e4e33e7f07f7b0b747fd3b1aa80b1bce9d1fc679"
+  },
+  "workflow/exact.md": {
+    "committer_utc": "2026-12-12T07:54:52+00:00",
+    "file_sha256_at_first_commit": "124e3b0af358329ae9a527627c5d4f03522847ad4da09fc8cd7853f956103e09",
+    "first_commit": "4d30f9dc987692ffa65ca416527f5bcc4ad09b3d"
+  },
+  "workflow/filter_timing.md": {
+    "committer_utc": "2026-12-12T12:34:23+00:00",
+    "file_sha256_at_first_commit": "665a6b561be5eb74bf85e7e6d5e6d3a72db93405d4b86b810fd17e76b9ff56ba",
+    "first_commit": "a9559372699e07fd374b72a5482d58a4b8983bae"
+  },
+  "workflow/fit.md": {
+    "committer_utc": "2026-12-12T15:16:28+00:00",
+    "file_sha256_at_first_commit": "85e71989fe5f2ba12a82e7b2b85bdbd398c5f2589a3655bf02bac5cf3c61645f",
+    "first_commit": "7d1192377007bbd4f17104015accb2bd5b14c716"
+  },
+  "workflow/handoff.md": {
+    "committer_utc": "2026-12-12T09:44:44+00:00",
+    "file_sha256_at_first_commit": "339a8e88ee846ce5b6ba2c8bdf8cf8f2756fb27824a58e36a936bc3b60101d3c",
+    "first_commit": "59b6b6c27ef3e2f8118622dfee32481b7d5da483"
+  },
+  "workflow/letters.md": {
+    "committer_utc": "2026-12-12T09:17:43+00:00",
+    "file_sha256_at_first_commit": "2325352080a6ab92cc5e2238e20c69b68a741439fd7942a508f3d4105715de1b",
+    "first_commit": "7c2e0a337b2fb497d6ff6318327d3fb46f206c0f"
+  },
+  "workflow/order_stability.md": {
+    "committer_utc": "2026-12-12T10:39:07+00:00",
+    "file_sha256_at_first_commit": "478cb704f02becbc16b1cc87f1234b8886d3cfc53d1a533de8b59fb544636828",
+    "first_commit": "0a583e81658ff48f4809155d9e0b46e1062ebdad"
+  },
+  "workflow/pilot_pair.md": {
+    "committer_utc": "2026-12-12T09:58:56+00:00",
+    "file_sha256_at_first_commit": "5d7d917984e6792b7122fc2adeefcd34c88e3ce3e7cd639d54f84fd4e4c853d8",
+    "first_commit": "a0c40d5f76a3293415928d4680f2ae2f95682f4b"
+  },
+  "workflow/prefixes.md": {
+    "committer_utc": "2026-12-12T11:39:32+00:00",
+    "file_sha256_at_first_commit": "890bac4246078db8566aeb76b5dfb4fbcbcba3dbf3213f879b0caab1184556ba",
+    "first_commit": "c7ca1cb0a4843ecdd852563c215eec278931756f"
+  },
+  "workflow/protocol.md": {
+    "committer_utc": "2026-12-12T06:04:31+00:00",
+    "file_sha256_at_first_commit": "bfae1057ae3b1995f0f3bf5aa27fa776c549e357be51d3e7cd0c294780698ae7",
+    "first_commit": "2c136cf9f63ef25ecba283a2335ba8a04b1ae161"
+  },
+  "workflow/reuse.md": {
+    "committer_utc": "2026-12-12T13:53:48+00:00",
+    "file_sha256_at_first_commit": "944b6d50bf12970797b7f8d5c5876157729ce171099f75c407aa3788ddf1210b",
+    "first_commit": "7c0e9269287e29a1e981ff7718cd7706262207d2"
+  },
+  "workflow/score_source.md": {
+    "committer_utc": "2026-12-12T11:18:16+00:00",
+    "file_sha256_at_first_commit": "0d5fcb32e0b09e3d4c538d99817e772d9a57de7095eff15d02c60e042cd7ec9f",
+    "first_commit": "45842d4087d960e9f509c0e031f530b38e6b0e54"
+  },
+  "workflow/smol.md": {
+    "committer_utc": "2026-12-12T10:23:02+00:00",
+    "file_sha256_at_first_commit": "8de9fd2e1de9d92b4381134774f2db736faf9cea37587ef9be0e02c9e3eee206",
+    "first_commit": "9a3b155f686e84eb2c9f2604d955eb06a123573a"
+  },
+  "workflow/weighting.md": {
+    "committer_utc": "2026-12-12T15:49:38+00:00",
+    "file_sha256_at_first_commit": "1c17a65b01d318f3fab7433bf750faa2457048070e71e75e132c51ccb622a2b9",
+    "first_commit": "c50d9070c5f251f80da7ce85550581f97a6dd3d3"
+  },
+  "workflow/writer_cpu.md": {
+    "committer_utc": "2026-12-12T15:41:58+00:00",
+    "file_sha256_at_first_commit": "5a1e009c790c5359549469780648490c34489e472ab296e5230f93d75816c9d7",
+    "first_commit": "cf6c4d630025f5f69a851a4fbc4f3306214876f2"
+  },
+  "workflow/writer_figure.md": {
+    "committer_utc": "2026-12-12T14:20:16+00:00",
+    "file_sha256_at_first_commit": "4b8c689ce9c79eb05fb67a88242f0d2fece713acfbd138e44a3f9e845fba8f27",
+    "first_commit": "21917ab7aa135cd8ddae8a52599e3f7e84fa7c60"
+  },
+  "workflow/writer_release.json": {
+    "committer_utc": "2026-12-12T15:05:02+00:00",
+    "file_sha256_at_first_commit": "67054dced636c46aed162b1cafcae6effa14ab7b3ff4bec71d1a3511d731f3fd",
+    "first_commit": "8797467189cd89b3e93a0fc036c6c0cff57f72ac"
+  },
+  "workflow/writers.md": {
+    "committer_utc": "2026-12-12T13:16:08+00:00",
+    "file_sha256_at_first_commit": "0efb0ffb8cdbdc2252ab47d0673a28cf8e8849b37010e2d42260128a83ad2f41",
+    "first_commit": "b5c913b6d937e0aedc0ca28f437c1356bb9f6e55"
+  },
+  "writer_cpu.py": {
+    "committer_utc": "2026-12-12T15:41:58+00:00",
+    "file_sha256_at_first_commit": "c48daf8734286e5b659d4c58e3d75bdf6163a422f2cf4190a5407f226d60b642",
+    "first_commit": "cf6c4d630025f5f69a851a4fbc4f3306214876f2"
+  },
+  "writer_infer.py": {
+    "committer_utc": "2026-12-12T13:23:35+00:00",
+    "file_sha256_at_first_commit": "ecc9388cb3d114d4808cca6b165c115f2239d908bb91dbbdf3fdb32fd4861938",
+    "first_commit": "901ae56c77f548355174e1ef20588f79888b4873"
+  },
+  "writer_pixels.py": {
+    "committer_utc": "2026-12-12T13:23:35+00:00",
+    "file_sha256_at_first_commit": "4301862eecf26b4bf1acd5cf5a3a6f6cdb6d38e1b2e576e9be878d96b271a00e",
+    "first_commit": "901ae56c77f548355174e1ef20588f79888b4873"
+  },
+  "writer_policy.py": {
+    "committer_utc": "2026-12-12T13:23:35+00:00",
+    "file_sha256_at_first_commit": "58bc9edadf8fbae2fbf7fa5bd950163bf2ba3a31480fb102c95df78345a78a66",
+    "first_commit": "901ae56c77f548355174e1ef20588f79888b4873"
+  },
+  "writer_sources.json": {
+    "committer_utc": "2026-12-12T13:23:35+00:00",
+    "file_sha256_at_first_commit": "f8b74f65a2f485e5b459601f23db6f11a53908b622897795d5fb85890b7384ed",
+    "first_commit": "901ae56c77f548355174e1ef20588f79888b4873"
+  },
+  "writer_sources.py": {
+    "committer_utc": "2026-12-12T13:23:35+00:00",
+    "file_sha256_at_first_commit": "bcfb964eb309c6ff4efa7d33b099ac08aa56f8125a5a2faeb4d0bafff1ac575b",
+    "first_commit": "901ae56c77f548355174e1ef20588f79888b4873"
+  },
+  "writer_strip.py": {
+    "committer_utc": "2026-12-12T14:20:16+00:00",
+    "file_sha256_at_first_commit": "d01903829fb2e4cfb6d707a4b861508d04a0b37f7bb894240a6eaa1f6804f79c",
+    "first_commit": "21917ab7aa135cd8ddae8a52599e3f7e84fa7c60"
+  },
+  "writers.py": {
+    "committer_utc": "2026-12-12T13:36:38+00:00",
+    "file_sha256_at_first_commit": "194d2ae5584a314020e77c3ac169b9af93e84b7e78f37b8642850849092ec07b",
+    "first_commit": "90f05d5e278b46a0c861daf1608f6ba5d078bd74"
+  }
+}
