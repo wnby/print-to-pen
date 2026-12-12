@@ -1,0 +1,14 @@
+{
+  "release_api": "https://api.github.com/repos/wnby/print-to-pen/releases/tags/writer-lists-v1",
+  "release": "https://github.com/wnby/print-to-pen/releases/tag/writer-lists-v1",
+  "release_id": 479567591,
+  "tag": "writer-lists-v1",
+  "commit": "a9da1cb21f73eb87b415bbcc5ca808d5afa944af",
+  "published_at": "2026-12-12T15:04:44Z",
+  "download": "https://github.com/wnby/print-to-pen/releases/download/writer-lists-v1/writer_ranks.csv.gz",
+  "file": "writer_ranks.csv.gz",
+  "asset_id": 870557279,
+  "asset_created_at": "2026-12-12T15:04:24Z",
+  "bytes": 220888,
+  "asset_digest": "sha256:80bebdef092512943a7d54bd16300ac19b496ae249feef53e0cbad26ab9c0ed0"
+}
