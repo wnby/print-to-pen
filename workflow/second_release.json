@@ -1,0 +1,14 @@
+{
+  "release_api": "https://api.github.com/repos/wnby/print-to-pen/releases/tags/second-lists-v1",
+  "release": "https://github.com/wnby/print-to-pen/releases/tag/second-lists-v1",
+  "release_id": 479664918,
+  "tag": "second-lists-v1",
+  "commit": "5dfa67b535740931146b78592592a1fd70970240",
+  "published_at": "2026-12-12T17:11:36Z",
+  "download": "https://github.com/wnby/print-to-pen/releases/download/second-lists-v1/second_ranks.csv.gz",
+  "file": "second_ranks.csv.gz",
+  "asset_id": 871012517,
+  "asset_created_at": "2026-12-12T17:11:19Z",
+  "bytes": 146327,
+  "asset_digest": "sha256:2768bcbffa64d7fa5901eea1792ff0f32766e530f0f62c3ea9221e11e4059ba3"
+}
