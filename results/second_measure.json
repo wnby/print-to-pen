@@ -1,0 +1,98 @@
+{
+  "start": "2026-12-12T17:29:39+00:00",
+  "source_sha256": {
+    "writer_infer.py": "ecc9388cb3d114d4808cca6b165c115f2239d908bb91dbbdf3fdb32fd4861938",
+    "writer_policy.py": "58bc9edadf8fbae2fbf7fa5bd950163bf2ba3a31480fb102c95df78345a78a66",
+    "writer_pixels.py": "4301862eecf26b4bf1acd5cf5a3a6f6cdb6d38e1b2e576e9be878d96b271a00e",
+    "writer_sources.py": "bcfb964eb309c6ff4efa7d33b099ac08aa56f8125a5a2faeb4d0bafff1ac575b",
+    "writer_sources.json": "f8b74f65a2f485e5b459601f23db6f11a53908b622897795d5fb85890b7384ed",
+    "card_pixels.py": "e42a45845a18b253ff0ed6add851bb4a8e11e5d2659fe96c76eff286e12e49be",
+    "paired_data.py": "122f0087dac909f3069072b35f8a46ed9cc492e2dc41b9675867e01ff9719f67",
+    "project.py": "4e3d80451d2a6501878671b67f297516b6fd8eb504fb07e684b2c0e89ffcb24d",
+    "encode.py": "662a8c5209c1cc944b18b21cd86c8e3dc2b215e3bcad257031be3d3bec74a3ce",
+    "fetch.py": "b4408cbc77f7e5d27b76d6b5b75393cf049eb748a258f251f18b72d5519e4460",
+    "inputs.json": "df8d4850a2368bc331def7886d2b1f1762a4d33570f2706fee21703d4f847665",
+    "workflow/writers.md": "0efb0ffb8cdbdc2252ab47d0673a28cf8e8849b37010e2d42260128a83ad2f41",
+    "second_panel.py": "2b9358461dc7158f463c6a04a636b21605d8e766fa2b36de5d544bfce3145bf0",
+    "second_infer.py": "65763155781e02c33d3eabb12e1653dbf3ec94f5c2cc2eeb589781d0eb31fb96",
+    "fit_pixels.py": "34f86a211924337a668b3b2d8ff314f8eabfef086ced8568373b9b6d1f7ba993",
+    "workflow/fit.md": "85e71989fe5f2ba12a82e7b2b85bdbd398c5f2589a3655bf02bac5cf3c61645f",
+    "workflow/second_panel.md": "40a8594c1bb64838d64b6ff7b289b6d70e2362d4bdf0811e0898ceff33d1f547",
+    "workflow/direct_clock.md": "2159054f74a4d2b9eab9a4171d3da5f927b72e1db0ff05b1c8f1336d704084ab"
+  },
+  "design": {
+    "second_scenes.csv": "789f053b3b73daa2e0fba8f40a12090ab51f945837e59b0282802a1e75cf0f5d",
+    "second_members.csv": "07870c6a0ccd6ada93008c4558a154f5e5101c582f69904a59837eb5a6949af9",
+    "second_choice.csv": "466355114634b8bae35f97cf3e17aa0fcaf556f4981b35384d99beb4ccc36eb4"
+  },
+  "earlier": {
+    "writer_scenes.csv": "fa90746f18680ccbbe182d8b6fd1bd96d3cdb6b52a08210d0e46af1ea2b07552",
+    "writer_members.csv": "b37da6a1cfaf1e358f97b14bb50f1651cf0c0d8e3725ad4a5c7103ba414d0235",
+    "fit_cost.csv": "a92e7b7e69d188c3d926ce97525c2caf338260660b728c6675bb1eef1f28dbfd",
+    "fit_summary.csv": "b78faad92d08488a56811ce4a0fc2f25a79ba184553e8586e225d85cc87a53ef"
+  },
+  "device": "cuda",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "gpu": "NVIDIA GeForce RTX 5060",
+  "transformers": "4.47.1",
+  "pillow": "11.3.0",
+  "numpy": "1.26.4",
+  "batch": 32,
+  "runs": {
+    "b32": {
+      "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+      "text_sha256": "df3e60bcd7d5a576cc2b8c380f0ee2c0d848a8bd3e2cc2b6638472f93179bfdf",
+      "begin": "2026-12-12T17:29:55+00:00",
+      "end": "2026-12-12T17:31:24+00:00",
+      "margins": 24576
+    },
+    "b16": {
+      "revision": "57c216476eefef5ab752ec549e440a49ae4ae5f3",
+      "text_sha256": "5503e1d90cf79c5ab1fc91e301c72afa45eaf7384ae8c9136d32973ea49a5db7",
+      "begin": "2026-12-12T17:31:24+00:00",
+      "end": "2026-12-12T17:34:16+00:00",
+      "margins": 24576
+    },
+    "l14": {
+      "revision": "32bd64288804d66eefd0ccbe215aa642df71cc41",
+      "text_sha256": "9d258526e9cec603b5f0168e7f54d974a6ed08831cd22a87393be6c052c5c0bb",
+      "begin": "2026-12-12T17:34:17+00:00",
+      "end": "2026-12-12T17:43:35+00:00",
+      "margins": 24576
+    },
+    "laion": {
+      "revision": "1a25a446712ba5ee05982a381eed697ef9b435cf",
+      "text_sha256": "ca3cb3c5f09080f2241fde73d1607a3cac1d55fe33e13fce3e50678d9f985c2b",
+      "begin": "2026-12-12T17:43:35+00:00",
+      "end": "2026-12-12T17:45:02+00:00",
+      "margins": 24576
+    },
+    "siglip": {
+      "revision": "7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed",
+      "text_sha256": "9d60a04d8a801d45d843c2a5c170debc59fe8fc5e16c03cc1e1bd83da0421d8e",
+      "begin": "2026-12-12T17:45:02+00:00",
+      "end": "2026-12-12T17:47:53+00:00",
+      "margins": 24576
+    },
+    "siglip2": {
+      "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+      "text_sha256": "a605ff6ae2920a4d521059573f70729a33cac326d5d1fd5168b61f18429afb34",
+      "begin": "2026-12-12T17:47:53+00:00",
+      "end": "2026-12-12T17:50:37+00:00",
+      "margins": 24576
+    }
+  },
+  "before_measure": {
+    "second_issue.json": "cbb34c0c681290e239d5f346fb8438ec8ffc9b4e7c7b614b917c44665241174c",
+    "second_ink.json": "7b2fc57f3ca34bf1b8c2f9fb477298ccbb32c768b87ea8e2f3b80d4447dd8f4d",
+    "second_ranks.csv.gz": "2768bcbffa64d7fa5901eea1792ff0f32766e530f0f62c3ea9221e11e4059ba3",
+    "direct_trials.csv": "ca6000a764fea9a7c04d24b8be0f6bae2786267ac814f7cbf7834f00ebdcc2e2",
+    "direct_queries.csv.gz": "d53ec14b5521850ac631ad6b1e148bae60c5c4ee00dd69e8e2543fda15ea19eb",
+    "direct_time.json": "00496093226cbeaf6d735b4a53f20cca9c7f58f9428db6c4ba9122e31e49902a"
+  },
+  "second_patches.csv": "5da2f59aad486eb2714d13818368fbb30196b627ae777b429c5e0d271b79e358",
+  "second_composites.csv.gz": "a31f8bf9f1a169fc8d7b548dd774ffc8fa535b5017c618aed40b2d535db6d029",
+  "hand_sha256": "2d4d0c1048ad3ccec9c62646b0c8ba4fb00eee68c1f76bdff4f018e55d75d1c5",
+  "end": "2026-12-12T17:50:38+00:00"
+}
