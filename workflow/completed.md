@@ -14,8 +14,13 @@
 | Larger vocabulary | DONE | Six checkpoints, all scenes and correct-blank subsets | [Plan](vocabulary.md), [scores](../results/vocabulary_scores.csv) |
 | Layout controls | DONE | Alternate cards, original and moved patches, matched references | [Cards](card.md), [patches](relocation.md), [card contrasts](../results/card_intervals.csv), [patch contrasts](../results/patch_intervals.csv) |
 | MetaCLIP B/32 timing | DONE | 24 measured pairs plus two warm-up pairs | [Plan](timing.md), [recorded boundaries](timing_deviation.md), [measured pairs](../results/timing_pairs.csv) |
+| Panel timing | DONE | 216 measured pairs and 18 warm-up pairs across the original nine checkpoints | [Design](panel_timing.md), [pool statistics](../results/timing_pools.csv), [trials](../results/timing_trials.csv) |
+| Fresh-rank timing | DONE | Separate MetaCLIP B/32 repeat, 24 measured pairs and two warm-up pairs | [Correction](timing_deviation.md), [run records](../results/timing/recomputed/timing_runs.csv), [comparison](../timing_panel.py) |
 | Exact filter | DONE | Nine dense models, four sample sizes, 18,432 draws | [Plan](exact.md), [draws](../results/exact_draws.csv), [fixed roots](../results/exact_fixed.csv), [means](../results/exact_summary.csv) |
 | Filter cost decomposition | DONE | Post hoc, using the same 18,432 draws | [Definitions](filter_accounting.md), [ledger](../results/filter_costs.csv), [calculation](../filter_costs.py) |
+| Flag-compatible ordering | DONE | Six checkpoints, two collections, every integer quota | [Question](ordering.md), [counts](../results/ordering.csv), [limits](../results/ordering_curve.csv) |
+| Two-probe comparison | DONE | 1,024 fixed settings per pool, including 32 single opacities | [Question](two_rounds.md), [all settings](../results/two_round_rules.csv), [cost certificates](../results/two_rounds.csv) |
+| Expanded audit | DONE | Reconstructed image inputs, pilot paths and resamples | [Input check](../verify_inputs.py), [sample check](../verify_search.py), [interval check](../verify_resamples.py) |
 
 ## Exact filter
 

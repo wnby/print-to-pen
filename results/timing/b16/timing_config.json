@@ -1,0 +1,17 @@
+{
+  "checkpoint": "b16",
+  "revision": "57c216476eefef5ab752ec549e440a49ae4ae5f3",
+  "python": "3.9.13",
+  "os": "Windows",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "gpu": "NVIDIA GeForce RTX 5060",
+  "numpy": "1.26.4",
+  "transformers": "4.47.1",
+  "max_batch": 32,
+  "precision": "FP32",
+  "timer": "perf_counter_ns",
+  "warmup_pairs": 1,
+  "measured_pairs": 12
+}
