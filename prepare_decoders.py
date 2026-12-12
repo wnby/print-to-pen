@@ -8,7 +8,11 @@ from vl_forecast import checked, checksum
 
 SOURCE = Path(__file__).resolve().parent / "results"
 HISTORY = ("scam.csv.gz", "rta.csv.gz", "vl_forecast.csv",
-           "cluster_counts.csv.gz", "image_digests.csv.gz")
+           "cluster_counts.csv.gz", "image_digests.csv.gz", "ranking.csv")
+# The conditional source test needs the less common blank-incorrect rows too.
+HISTORY += tuple("grid_" + m + ".csv.gz" for m in (
+    "b32", "b16", "l14", "laion", "siglip", "siglip2", "rn50", "dc32", "meta16", "conv"
+))
 FROZEN = "1abdb28f666d1f1c4920303df94b01b3a1be0da039b0f7682e7b218447a7f81f"
 
 
