@@ -50,7 +50,13 @@ def verify(root):
     total = 0
     for ds in ("scam", "rta"):
         by_model = defaultdict(list)
+        seen = set()
         for r in read(root / (ds+".csv.gz")):
+            assert r["dataset"] == ds and r["uid"]
+            key = r["model"], r["prompt"], r["uid"]
+            assert key not in seen
+            seen.add(key)
+            assert all(math.isfinite(float(r[q])) for q in ("b", "p", "h"))
             if r["prompt"]=="ensemble" and float(r["b"])>0:
                 p = float(r["p"])
                 by_model[r["model"]].append((p>=0, float(r["h"])<0, float(r["b"]), p, r["uid"]))

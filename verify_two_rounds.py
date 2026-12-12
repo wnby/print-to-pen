@@ -3,6 +3,7 @@ from collections import defaultdict
 import csv
 from fractions import Fraction as R
 import gzip
+import math
 from itertools import combinations_with_replacement, product
 from pathlib import Path
 import sys
@@ -97,10 +98,16 @@ def run(root):
             consumed[r["model"],r["dataset"]].append((int(r["calls"]),R(r["recall"])))
     solutions={}
     for (model,ds),s in summary.items():
-        raw=[r for r in rows(root/f"grid_{model}.csv.gz") if r["dataset"]==ds and float(r["b"])>0]
+        pool=[r for r in rows(root/f"grid_{model}.csv.gz") if r["dataset"]==ds]
+        assert len(pool) == len({r["uid"] for r in pool}) == {"scam": 1162, "rta": 1000}[ds]
+        for r in pool:
+            assert r["model"]==model and r["uid"]
+            assert all(math.isfinite(float(r[q])) for q in ["b", "h"]+labels)
+        raw=[r for r in pool if float(r["b"])>0]
         paths=[[float(r[j])<0 for j in labels] for r in raw]
         failures=[float(r["h"])<0 for r in raw]
         n,f=len(paths),sum(failures)
+        assert 0 < f < n
         k=(n+4)//5
         assert [n,f,k]==[int(s[q]) for q in ("n","failures","k")]
         mask=(1<<n)-1

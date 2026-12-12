@@ -4,12 +4,29 @@ from itertools import product
 import unittest
 
 import numpy as np
+import pandas as pd
 
-from ordering import limits
+from analyze import eligible_pool
+from ordering import analyze_pool, limits
 from two_rounds import evaluate, best_mixture, Rule
 
 
 class DiagnosticTests(unittest.TestCase):
+    def test_validate_before_eligibility_and_sign(self):
+        frame = pd.DataFrame(dict(uid=["a","b","c"], b=[1.,2.,-1.],
+                                  h=[-1.,1.,1.], p=[-1.,1.,2.], g01=[1.,1.,1.]))
+        self.assertEqual(len(eligible_pool(frame, ["p", "g01"])), 2)
+        for field, idx, value in [("b", 2, np.nan), ("p", 1, -np.inf),
+                                  ("h", 0, np.nan), ("h", 2, np.inf),
+                                  ("uid", 2, "a"), ("h", 0, 1.)]:
+            bad = frame.copy()
+            bad.loc[idx, field] = value
+            with self.subTest(field=field, index=idx), self.assertRaises(ValueError):
+                analyze_pool(bad)
+        frame.loc[2, "g01"] = np.nan
+        with self.assertRaises(ValueError):
+            eligible_pool(frame, ["p", "g01"])
+
     def test_every_boundary(self):
         for n in range(1,8):
             k=np.arange(n+1)

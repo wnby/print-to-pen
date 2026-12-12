@@ -12,6 +12,19 @@ from project import PROMPTS
 PROXIES = ["dataset", "b", "p", "b_obj", "p_obj", "area_pct", "delta_other", "x25", "x50", "x75"]
 
 
+def eligible_pool(frame, probes):
+    """Validate a whole model/collection pool before thresholding any column."""
+    if not frame.uid.is_unique or frame.uid.isna().any() or frame.uid.eq("").any():
+        raise ValueError("Every case needs a unique identity")
+    values = frame[["b", "h", *probes]].to_numpy(dtype=float)
+    if not np.isfinite(values).all():
+        raise ValueError("Nonfinite margin in the pool")
+    eligible = frame.loc[frame.b > 0]
+    if eligible.h.lt(0).nunique() != 2:
+        raise ValueError("The eligible pool needs both handwritten outcomes")
+    return eligible
+
+
 def load_ledgers(path, prompt="ensemble"):
     output = {}
     for ds, n in DATASETS.items():
@@ -21,6 +34,7 @@ def load_ledgers(path, prompt="ensemble"):
         for key in MODELS:
             frame = data[(data.model == key) & (data.prompt == prompt)].sort_values("uid").reset_index(drop=True)
             assert len(frame) == n and frame.uid.nunique() == n and frame.dataset.eq(ds).all()
+            eligible_pool(frame, ["p", "x25", "x50", "x75"])
             for part in ("b", "p", "h", "x25", "x50", "x75"):
                 np.testing.assert_allclose(frame[part], frame[part + "_obj"] - frame[part + "_word"], atol=1e-14)
             for col in ("uid", "object", "word", "area_pct"):

@@ -37,3 +37,10 @@ The nine-checkpoint replication finished in its original order in one process. T
 * The eleven series contain 1,125,041 measured query records after the blank test, or 1,218,791 with warm-ups. The nine checkpoints that have a dense grid contribute 1,052,899 of the latter. Their on-demand decisions and 38,916 blank or handwritten scores matched the signs from the corresponding dense ledgers. The maximal observed margin difference in this cross-check was below 0.00000111. It would be incorrect to assume that every batching or hardware choice must preserve signs.
 
 [Trial table](../results/timing_trials.csv) · [Pool statistics](../results/timing_pools.csv) · [Independent timing checks](../verify_timing.py) · [Cross-run checks](../timing_panel.py)
+
+
+## New visual architecture
+
+We fixed a [separate ConvNeXt-Base test](confirmation.md) after the original selectors had been specified. The 1,145 and 983 eligible cases were retained. The print margin improves recall over the blank by 5.07 and 4.76 points and over flag plus blank by 3.00 and 4.08 points. The 4,000-draw [word intervals](../results/confirmation_intervals.csv) lie above zero for each contrast. All three policies agree on the review probabilities both in the [direct measurements](../results/confirmation_live.csv) and in [512 paired draws](../results/confirmation_draws.csv). Four eligible RTA paths contain reversals. All 17,981 requested signs, including the 2,162 blank decisions, agree with the subsequently measured table. The largest absolute discrepancy in the underlying margins is below 0.00000025.
+
+The first sampled draw was run directly before grid construction and is counted once among the 256 draws on each collection. The two sampled policies save queries on average here, with the exact filter requiring more than the sampled split. Both needed more sequential rounds than Search in each direct run. There is no timing comparison on this encoder. All scenes are shared with earlier analyses.

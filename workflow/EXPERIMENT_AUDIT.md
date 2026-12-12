@@ -42,3 +42,14 @@ The review found that the original plan's timing boundary was inaccurate. The me
 A fresh review independently reconciled all 18,432 draws, 108 fixed-screen runs and 72 summaries. It checked the declared sample streams, distinct queries, certificate calculations, cost bounds and probability vectors. The maximum absolute inclusion error was zero on the stored tables. Four of the 18 pools used more queries on average at sample size 32. The reviewer flagged incomplete tracking of this post hoc extension. The [completion register](completed.md) now links the fixed inputs, study plan and outputs. The target here is a mathematical function of the stored answer table. It is distinct from the photographed outcome used to evaluate recall.
 
 The [follow-up accounting](filter_accounting.md) decomposes the exact cost without new inference. It is an exploratory comparison on these same grids. The three nonnegative terms are checked by integer arithmetic for every draw. Neither certificate cost nor a best target screen selected in hindsight is an available on-line rule.
+
+
+## Ordering and two fixed probes
+
+A separate CPU reviewer enumerated the 18,432 settings, traced 4,608 pilot costs and 13,824 single-probe records, checked the fixed-flag extremes, the source choices, the hindsight certificates and the claims in the rendered tables. The transferred rule is allowed to use source outcomes only. The mixtures use target outcomes. The adjacent diagnostic is given the target cutoff. Neither target-informed calculation describes what must be achievable by an on-line selector.
+
+An injection test exposed a missing nonfinite-value check at two analysis entry points. A missing handwritten margin could have passed the sign test as a nonfailure. All original measurements are finite. The [loader](../analyze.py) now validates identities, both outcome classes and finite margins before turning scores into signs. Both independent checks reject invalid records. The new [regression test](../test_two_rounds.py) exercises corrupt inputs including an ineligible row. Re-running both analyses left all four output files byte-identical.
+
+## Extended timing comparison
+
+A fresh audit checked all measured and warm-up runs in the [timing records](../results/timing/) against their individual transcripts. It reconstructed 286 paired samples, 572 method calls, 609,596 inclusion weights, 22 pool summaries and 308 numeric table entries. The nine-model grid subset provided 1,091,815 independent sign comparisons, all matching. The original and repeated timing-only runs agreed on all decisions and inclusion probabilities. The warm-up arithmetic cache remains a recorded deviation. The [session notes](timing_deviation.md) describe limitations of the timing records. This single-device study has no uncertainty guarantee about small speed differences.

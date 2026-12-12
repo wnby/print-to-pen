@@ -16,6 +16,7 @@
 | MetaCLIP B/32 timing | DONE | 24 measured pairs plus two warm-up pairs | [Plan](timing.md), [recorded boundaries](timing_deviation.md), [measured pairs](../results/timing_pairs.csv) |
 | Panel timing | DONE | 216 measured pairs and 18 warm-up pairs across the original nine checkpoints | [Design](panel_timing.md), [pool statistics](../results/timing_pools.csv), [trials](../results/timing_trials.csv) |
 | Fresh-rank timing | DONE | Separate MetaCLIP B/32 repeat, 24 measured pairs and two warm-up pairs | [Correction](timing_deviation.md), [run records](../results/timing/recomputed/timing_runs.csv), [comparison](../timing_panel.py) |
+| Different encoder | DONE | ConvNeXt-Base CLIP, both collections, on-demand selection followed by 512 draws on measured grids | [Plan](confirmation.md), [direct results](../results/confirmation_live.csv), [summaries](../results/confirmation_summary.csv), [intervals](../results/confirmation_intervals.csv) |
 | Exact filter | DONE | Nine dense models, four sample sizes, 18,432 draws | [Plan](exact.md), [draws](../results/exact_draws.csv), [fixed roots](../results/exact_fixed.csv), [means](../results/exact_summary.csv) |
 | Filter cost decomposition | DONE | Post hoc, using the same 18,432 draws | [Definitions](filter_accounting.md), [ledger](../results/filter_costs.csv), [calculation](../filter_costs.py) |
 | Flag-compatible ordering | DONE | Six checkpoints, two collections, every integer quota | [Question](ordering.md), [counts](../results/ordering.csv), [limits](../results/ordering_curve.csv) |

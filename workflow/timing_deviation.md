@@ -7,3 +7,7 @@ The issue was identified after [the tenth checkpoint](https://github.com/wnby/pr
 ## Separate measurement with the rank recomputed
 
 After completing the nine-model run, repeat **only the originally planned tenth-checkpoint comparison** with the same apparatus and predetermined draws. Clear the arithmetic cache before starting the clock for each sampled call and verify a cache miss. The timed region includes drawing the sample and evaluating the hypergeometric tail from scratch. Keep the full-first method unchanged. Perform every pair even if it reverses the original trend. Save the output in `results/timing/recomputed/`, with the same pairing, raw data and checks. Compare timing summaries, decision signs and inclusion weights against the first run. Report both runs separately. Elapsed times come from different sessions, so their difference cannot isolate the cost of the arithmetic.
+
+## Run records
+
+The two MetaCLIP B/32 runs and the nine-model panel ran in separate processes. The published configurations, requests and weights cover all planned trials, including warm-ups. No contemporaneous log tracks process restarts, background GPU use or system changes throughout each session. Matching software versions cannot rule these out. Treat timings as descriptive for this machine. This matters especially for the three panel medians within 0.001 of parity.

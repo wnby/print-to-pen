@@ -7,7 +7,7 @@ import argparse
 from pathlib import Path
 import numpy as np
 
-from analyze import load_ledgers, write_table
+from analyze import eligible_pool, load_ledgers, write_table
 from metrics import ranking_curve, budget
 
 
@@ -32,7 +32,7 @@ def review_set(scores, k):
 
 
 def analyze_pool(frame):
-    frame = frame.loc[frame.b > 0]
+    frame = eligible_pool(frame, ["p"])
     p, b = frame.p.to_numpy(), frame.b.to_numpy()
     flags, y = p < 0, frame.h.to_numpy() < 0
     n, f, m, j = len(y), int(y.sum()), int(flags.sum()), int((flags & y).sum())

@@ -1,0 +1,14 @@
+{
+  "checkpoint": "conv",
+  "revision": "4c478c07a1511dafb7331443cd20bf7867a0f1b1",
+  "torch": "2.8.0+cu128",
+  "python": "3.9.13",
+  "numpy": "1.26.4",
+  "open_clip": "2.30.0",
+  "timm": "1.0.11",
+  "cuda": "12.8",
+  "device": "NVIDIA GeForce RTX 5060",
+  "batch": 32,
+  "precision": "FP32",
+  "parameters": 151518849
+}

@@ -7,8 +7,8 @@ from typing import NamedTuple
 import numpy as np
 import pandas as pd
 
-from analyze import write_table
-from grid_analysis import ALL, LEVELS, MODELS
+from analyze import eligible_pool, load_ledgers, write_table
+from grid_analysis import ALL, LEVELS, MODELS, read_grid
 from metrics import budget
 from opacity import bins, from_scores
 
@@ -121,13 +121,14 @@ def run(root):
     draws = pd.read_csv(root/"split_draws.csv",keep_default_na=False)
     draws = draws[(draws.variant=="calibrated") & (draws.a==32)]
     curves, summaries = [], []
+    primary = load_ledgers(root)
     for model in ALL:
-        raw = pd.read_csv(root/f"grid_{model}.csv.gz",float_precision="round_trip",keep_default_na=False)
+        raw = read_grid(root, model, primary)
         groups = {}
         pools = {}
         for ds in ("scam","rta"):
             panel = "main" if model in MODELS else "extra"
-            subset = raw[(raw.dataset==ds) & (raw.b>0)]
+            subset = eligible_pool(raw[ds], LEVELS)
             bits = subset[LEVELS].to_numpy()<0
             y = subset.h.to_numpy()<0
             n,f = len(y), int(y.sum())
