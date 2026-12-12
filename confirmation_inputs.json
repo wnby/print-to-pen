@@ -1,0 +1,12 @@
+{
+  "conv": {
+    "repo": "laion/CLIP-convnext_base-laion400M-s13B-b51K",
+    "revision": "4c478c07a1511dafb7331443cd20bf7867a0f1b1",
+    "files": {
+      "open_clip_pytorch_model.bin": {
+        "bytes": 606154023,
+        "sha256": "f4a46714436bfb10d950778127f038db639b38d5e224167750c810a68662384c"
+      }
+    }
+  }
+}
