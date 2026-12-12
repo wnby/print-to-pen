@@ -24,6 +24,7 @@
 | Matched two-probe pilot | DONE | Five policies on the same 5,120 samples across 20 pools | [Plan](pilot_pair.md), [contrasts](../results/pilot_pair.csv), [25,600 records](../results/pilot_pair_draws.csv.gz), [verification](../verify_pilot_pair.py) |
 | Two-probe comparison | DONE | 1,024 fixed settings per pool, including 32 single opacities | [Question](two_rounds.md), [all settings](../results/two_round_rules.csv), [cost certificates](../results/two_rounds.csv) |
 | Qwen decoder | DONE | Five historical orderings and four within-model rules on 2,162 scenes, two option orders, 12,972 prompts | [Plan](handoff.md), [initial release](../results/vl_screen_yield.csv), [remainder](../results/vl_remainder.csv.gz), [scores](../results/vl_scores.csv), [intervals](../results/vl_intervals.csv), [diagnostics](../results/vl_quality.csv) |
+| CPU replication | DONE | B/32 on all SCAM endpoints, plus the illustrated paths. A separate input check covers both collections. | [Plan](opening.md), [measurements](../results/opening_cpu.csv.gz), [check](../verify_opening.py), [archive check](../verify_archives.py) |
 | Expanded audit | DONE | Reconstructed image inputs, pilot paths and resamples | [Input check](../verify_inputs.py), [sample check](../verify_search.py), [interval check](../verify_resamples.py) |
 
 ## Exact filter
