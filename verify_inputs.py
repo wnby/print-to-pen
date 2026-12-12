@@ -23,6 +23,9 @@ def digest(value):
 def run(root):
     cfg=json.loads((root/"trace_inputs.json").read_bytes())
     assert len(set(cfg["ordered_template_sha256"]))==32 and all(map(digest,cfg["ordered_template_sha256"]))
+    prompts=json.loads((BASE/"workflow/templates.json").read_bytes())
+    assert [hashlib.sha256(s.encode("utf8")).hexdigest() for s in prompts]==cfg["ordered_template_sha256"]
+    assert "2025 BLISS e.V." in (BASE/"workflow/SCAM-LICENSE.txt").read_text(encoding="utf8")
     assert digest(cfg["edit_config"]["font_sha256"])
     refs={}
     for file in ("inputs","holdout_inputs","timing_inputs","confirmation_inputs","audit_inputs"):

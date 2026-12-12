@@ -21,6 +21,7 @@
 | Exact filter | DONE | Nine dense models, four sample sizes, 18,432 draws | [Plan](exact.md), [draws](../results/exact_draws.csv), [fixed roots](../results/exact_fixed.csv), [means](../results/exact_summary.csv) |
 | Filter cost decomposition | DONE | Post hoc, using the same 18,432 draws | [Definitions](filter_accounting.md), [ledger](../results/filter_costs.csv), [calculation](../filter_costs.py) |
 | Flag-compatible ordering | DONE | Six checkpoints, two collections, every integer quota | [Question](ordering.md), [counts](../results/ordering.csv), [limits](../results/ordering_curve.csv) |
+| Matched two-probe pilot | DONE | Five policies on the same 5,120 samples across 20 pools | [Plan](pilot_pair.md), [contrasts](../results/pilot_pair.csv), [25,600 records](../results/pilot_pair_draws.csv.gz), [verification](../verify_pilot_pair.py) |
 | Two-probe comparison | DONE | 1,024 fixed settings per pool, including 32 single opacities | [Question](two_rounds.md), [all settings](../results/two_round_rules.csv), [cost certificates](../results/two_rounds.csv) |
 | Expanded audit | DONE | Reconstructed image inputs, pilot paths and resamples | [Input check](../verify_inputs.py), [sample check](../verify_search.py), [interval check](../verify_resamples.py) |
 

@@ -60,3 +60,12 @@ A fresh audit checked all measured and warm-up runs in the [timing records](../r
 A fresh reviewer checked both archives, the [frozen model revision](../confirmation_inputs.json), the timing of the archived steps, direct transcripts, grid, selectors and printed values. A separate reconstruction reproduced all 512 PCG64 draws, 17,981 live decisions, the four word intervals and all four supplementary tables. On SCAM the exact filter was more expensive than Search in 20 of 256 draws, including 15 fallback draws and five starting at full strength. The paper reports this exception alongside the lower average. The false-positive rate of a screening flag and the efficiency of a query scheme cannot be inferred from each other.
 
 The initial check saw the transcripts before commit. All ConvNeXt measurements are archived in [2874514](https://github.com/wnby/print-to-pen/commit/2874514). Commit order, local logs and matching paths are evidence of the measurement sequence. They are not an independent timestamping service. The new model used the same scenes as its predecessors.
+
+
+## Letter order and orientation
+
+The [letter check](letters.md) passed the six experiment-audit questions. The reviewer reconstructed all 8,648 tile images and verified the RGB digests and histograms, 51,888 predictions in the stored ledgers, 72 summary rows, 16,000 paired draws and 196 intervals. The eight `DVD` cases provide a direct check of the order manipulation. All 96 comparisons with unchanged glyph order match exactly. No additional GPU run was part of the audit. A reversal changes which letter appears where. These comparisons do not isolate reading as a cognitive mechanism.
+
+## Two decisions after a common pilot
+
+The [comparison](pilot_pair.md) reuses 5,120 archived samples across 20 pools. The auditor traced the selector's inputs, reconstructed the ranks and costs, and checked each of the 27,276,800 inclusion weights across [25,600 records](../results/pilot_pair_draws.csv.gz) with no discrepancy. The 408 numeric table entries were checked against those records. The original review flagged the missing separate entry in the [completion register](completed.md). That entry has been added. The fixed settings and the comparison using identical pilot samples remain distinct experiments. All images and grid decisions were already available before this analysis.
