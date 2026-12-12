@@ -29,6 +29,7 @@
 | Both option orders | DONE | Strict signs and cross-decoder overlap on the original pools and lists | [Design](order_stability.md), [counts](../results/stability_cells.csv), [scores](../results/stability_scores.csv), [intervals](../results/stability_intervals.csv) |
 | Source change | DONE | Fixed target eligibility, twelve scoring models in both directions, two collections | [Design](score_source.md), [matrix](../results/score_source.csv), [contrasts](../results/score_source_intervals.csv), [draws](../results/score_source_draws.csv.gz) |
 | Review cost | DONE | 40%, 60%, 80% and full print coverage versus more blank-ranked reviews at equal spend. Prices are hypothetical. | [Plan](review_cost.md), [policies](../results/review_coverage.csv), [prices](../results/review_prices.csv), [draws](../results/review_draws.csv.gz), [intervals](../results/review_intervals.csv), [independent calculation](../verify_review.py) |
+| Greedy answer prefixes | DONE | Initial option, tie and continuation check on all blank and handwritten prompts for both decoders | [Design](prefixes.md), [transcripts](../results/prefix_calls.csv.gz), [outcomes](../results/prefix_outcomes.csv.gz), [choices](../results/prefix_choices.csv), [list scores](../results/prefix_scores.csv), [intervals](../results/prefix_intervals.csv) |
 | Expanded audit | DONE | Reconstructed image inputs, pilot paths and resamples | [Input check](../verify_inputs.py), [sample check](../verify_search.py), [interval check](../verify_resamples.py) |
 
 ## Exact filter

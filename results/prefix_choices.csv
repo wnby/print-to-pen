@@ -1,0 +1,9 @@
+model,dataset,view,n,first_choice,extended,replayed,ties,resolved_ties,changed_nonties,unresolved_ties,unresolved_nonties
+vl,scam,blank,2324,2324,0,0,0,0,0,0,0
+vl,scam,hand,2324,2324,0,0,42,42,0,0,0
+vl,rta,blank,2000,2000,0,0,2,2,0,0,0
+vl,rta,hand,2000,2000,0,0,52,52,0,0,0
+smol,scam,blank,2324,1555,769,1430,3,3,13,0,1
+smol,scam,hand,2324,1788,536,808,47,47,112,0,0
+smol,rta,blank,2000,1105,895,1552,0,0,13,0,1
+smol,rta,hand,2000,1576,424,600,30,30,103,0,0
