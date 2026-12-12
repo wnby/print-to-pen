@@ -1,0 +1,24 @@
+\suppage{How many questions after the pilot?}{
+\renewcommand{\stablefont}{\footnotesize}
+\stable{pilotpair}{llrrrrrrrrrr}
+{\textbf{Matching the pilot.} Every row uses the same 256 samples of 32 cases per pool. R is failure recall (\%) at 20\% review. Q is queries per eligible case, L is sequential rounds and $\Delta$ is mass moved from Search in slots. Gap gives Sample minus the row in recall points. Costs include the pilot, reuse all cached answers and exclude the blank. A post-pilot limit of two permits more queries on the pilot itself.}
+{& &\multicolumn{5}{c}{SCAM}&\multicolumn{5}{c}{RTA-100-Triplet}\\
+\cmidrule(lr){3-7}\cmidrule(l){8-12}
+Panel & Rule & R & Q & L & $\Delta$ & Gap & R & Q & L & $\Delta$ & Gap}
+\medskip
+\stable{decision}{lrrrrrrrrrrrr}
+{\textbf{Full-strength and four-setting controls.} The Full flag asks once at 100\% opacity. Four prioritizes more word wins at 25, 50, 75 and 100\%. Other columns give the results from Table~\ref{tab:decision} for the two fully refined policies.}
+{& \multicolumn{6}{c}{SCAM} & \multicolumn{6}{c}{RTA-100-Triplet}\\
+\cmidrule(lr){2-7}\cmidrule(l){8-13}
+Checkpoint & Full & Four & Search & $Q/N$ & Sample & $Q/N$ & Full & Four & Search & $Q/N$ & Sample & $Q/N$}
+}
+\paragraph{Estimated cutoff.}
+Adjacent 7 replaces the oracle cutoff in Supplement~\suppref{J}{two} with the seventh smallest pilot bin, rank $\lceil32K/N\rceil$. Query at this index $c$ and, only in the group straddling the quota, at $c-1$. Word wins come first. Split any residual tie uniformly. Indices 0 and 33 are constants. Toward 7 uses $c+1$ instead of $c-1$ when the first group has fewer than $K$ cases. Toward 10 uses the starting point of Sample.
+
+\paragraph{Matched truncation.}
+Stop at two follows Sample through at most two post-pilot splits, including the midpoint choice, then shares the remaining slots uniformly. Each nonempty batch of fresh queries at one opacity counts as one round.
+\newpage
+\paragraph{When fewer probes suffice.}
+Of 20 pools, Adjacent 7 costs less than Sample in 18. It matches or beats Sample at lower cost in only one, RN50 on RTA. The advantage in recall is just 0.003 points. Toward 7 gives the same counts. Toward 10 costs less in all 20 pools, with lower recall in every one.
+
+Stop at two costs less in 19 pools. On SigLIP with SCAM it reaches 86.73\% at 1.28 calls per case, versus 86.58\% at 1.34 for Sample. On RN50 with RTA it ties Sample in cost and recall. The remaining 18 comparisons favor further refinement in recall. These are retrospective comparisons, including on ConvNeXt.

@@ -1,0 +1,35 @@
+\suppage{Tests with a different encoder and with new images}{
+\renewcommand{\stablefont}{\footnotesize}
+\stable{othermodel}{lrrrrrrrrrrrrr}
+{\textbf{ConvNeXt-Base CLIP.} Counts follow Table~\ref{tab:main}. Bold marks Print. Coverage is $100J/F$. Remaining columns report \Rtwenty{} in percent. F+B uses blank margin to break ties inside each flag group. Search starts at full opacity. The exact filter has the same recall as Search on the fixed grid. Sample averages 256 draws of 32 cases.}
+{&\multicolumn{5}{c}{Case counts}&&\multicolumn{4}{c}{With endpoint scores or flags}&\multicolumn{3}{c}{Binary queries}\\
+\cmidrule(lr){2-6}\cmidrule(lr){8-11}\cmidrule(l){12-14}
+Data & $N$ & $K$ & $F$ & $M$ & $J$ & Coverage & Blank & Flag & F+B & Print & Four & Search & Sample}
+\medskip
+\stable{otherci}{lrrrr}
+{\textbf{Do the print contrasts transfer?} Differences in recall in percentage points. Intervals use the 2.5th and 97.5th percentiles of 4,000 paired word resamples. The same multiplicities apply to both orderings in a comparison.}
+{&\multicolumn{2}{c}{Print $-$ blank}&\multicolumn{2}{c}{Print $-$ (flag + blank)}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Data & Difference & 95\% interval & Difference & 95\% interval}
+\medskip
+\stable{othercost}{lrrrrrrrrrrrr}
+{\textbf{Cost and stability on the measured grid.} $V$ counts paths with a reversal, $C$ is the minimum certificate. Costs exclude blanks. Bold marks Filter. Its columns show the percentages starting at 32 and falling back, and the maximum absolute probability error. For Sample we give the mean number of changed probabilities, moved mass in slots and absolute recall gap in points, relative to Search.}
+{&&&\multicolumn{4}{c}{Queries per case}&\multicolumn{3}{c}{Exact filter}&\multicolumn{3}{c}{Sampled split}\\
+\cmidrule(lr){4-7}\cmidrule(lr){8-10}\cmidrule(l){11-13}
+Data & $V$ & $C$ & Min. & Search & Sample & Filter & At 32 & Back & Error & Changed & Mass & Gap}
+\medskip
+\stable{otherlive}{llrrrrrrr}
+{\textbf{Direct inference before replay.} Both sampled methods use the first draw. Each policy starts with a fresh answer cache. First is the initial screen index after the pilot. Rounds count sequential requests before batching. Mass measures movement from the direct Search weights. Sign changes and maximum margin drift compare on-demand answers to the corresponding entries of the later dense grid.}
+{Data & Rule & First & Queries & Rounds & Recall (\%) & Mass & Sign changes & Max.\ drift ($10^{-6}$)}
+}
+\paragraph{Scope and model.}
+We chose LAION-400M ConvNeXt-Base CLIP after fixing all three selectors. We kept the same scenes and 32 templates, using the OpenCLIP 2.30.0 validation transform. We exclude this model from panel means.
+
+\paragraph{What transfers?}
+Print adds 3.00 and 4.08 points over flag plus blank. Search beats the continuous score on SCAM and trails it on RTA. All three selectors agree in every draw despite four RTA reversals. Filter costs more than Search in 20 SCAM draws. Sample uses the fewest queries on average.
+\newpage
+\paragraph{Order of measurement.}
+The loader withholds handwriting from selection. We save all direct decisions and review probabilities before measuring the grids or handwriting. Direct runs use the first draw of each PCG64 stream (seeds 907100 and 907101).
+
+\paragraph{Does changing the batch matter?}
+All 17,981 on-demand signs agree with the grid, including 2,162 blank decisions. Absolute margin drift stays below $2.5\times10^{-7}$. This checks the fixed-answer assumption only on the paths visited. Inconsistent labels across batches could change the result.

@@ -1,0 +1,23 @@
+\suppage{What a binary confusion matrix leaves open}{
+\renewcommand{\stablefont}{\footnotesize}
+\sfig[.96\textwidth]{ordering}{\textbf{How far can reordering go?} Shading spans the minimum and maximum recall compatible with reviewing flags first, averaged over six checkpoints. Dots on the curves mark 20\% review. In (c), both rules select the middle 148 cases. Each selects 81 others, including 64 failures unique to that rule.}
+\smallskip
+\stable{ordering}{lrrrrrrrrrrrrrr}
+{\textbf{Failure counts and rank bounds.} At quota $K$, $L$ and $U$ bound hits with flags first. $C$ is the unrestricted maximum. For a switch from flag then blank (F+B) to Print, we count slots reassigned, failures gained and failures lost. Gaps in points scale $C-U$ and $U-\text{Print}$ by $100/F$. $I$ counts unavoidable inversions.}
+{&\multicolumn{6}{c}{Quota and handwritten failures found}&\multicolumn{3}{c}{Changed cases}&\multicolumn{2}{c}{Gap (pp)}&&\multicolumn{2}{c}{AUC (\%)}\\
+\cmidrule(lr){2-7}\cmidrule(lr){8-10}\cmidrule(lr){11-12}\cmidrule(l){14-15}
+Checkpoint & $K$ & $L$ & $U$ & $C$ & F+B & Print & Slots & Gain & Loss & Flags & Order & $I$ & Max & Print}
+}
+
+\paragraph{Tight bounds at any quota.}
+For $n$ cases with $f$ failures, $x$ slots yield between $\max(0,x-n+f)$ and $\min(x,f)$ hits. Putting failures last or first attains either bound at every quota. For flags first, let $k=\min(K,M)$. Sum each bound over the two groups $(n,f,x)=(M,J,k)$ and $(N-M,F-J,K-k)$ to get $L(K)$ and $U(K)$ in hindsight.
+
+\paragraph{At 20\% review.}
+Only SigLIP on SCAM has $U<C$. Its 231 slots fit within 255 flags, excluding all 20 unflagged failures. The mean gaps from flag priority and within-group order are 1.68 and 9.25 points on SCAM, and 0 and 8.17 on RTA. Neither score ties at the cutoff in any pool.
+\newpage
+\paragraph{Across all quotas.}
+Each flagged success precedes every unflagged failure, forcing $I=(M-J)(F-J)$ inversions. Putting failures first inside both groups avoids all others. For $0<F<N$, the best possible AUC is $1-I/[F(N-F)]$. The same count appears as an area,
+\[
+\sum_{K=0}^{N}\big[\min(K,F)-U(K)\big]=I.
+\]
+Number failures in this optimistic order. Failure $i$ at rank $r_i$ contributes one missing hit for $K=i,\ldots,r_i-1$. The count $r_i-i$ equals the number of successes ahead of it. Summing counts each forced inversion once. We checked all integer quotas and enumerated binary sequences through length ten with every flag boundary.

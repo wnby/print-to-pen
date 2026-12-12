@@ -1,0 +1,20 @@
+\suppage{Decision paths from four to 32 opacity levels}{
+\renewcommand{\stablefont}{\footnotesize}
+\stable{coarse}{lrrrrrrrrrrrr}
+{\textbf{Coarse decisions, initial panel.} Recall (\%) at 20\% review. Two counts word wins at 50 and 100\%, Four at all four levels. Src. uses opacity $t_s$ (\%) learned on the other collection. Rev. counts nonmonotone paths and Diff. counts grade disagreements between Tree and Four. Calls is the cost per case for the complete tree ranking.}
+{&\multicolumn{4}{c}{Single opacity}&\multicolumn{4}{c}{Rules}&\multicolumn{4}{c}{Diagnostics}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(l){10-13}
+Checkpoint & 25\% & 50\% & 75\% & 100\% & Two & Four & Tree & Src. & $t_s$ & Rev. & Diff. & Calls}
+\medskip
+\stable{paths}{lrrrrrrrrrrrrr}
+{\textbf{Dense paths.} $N,F,M$ denote eligible cases, failures and full flags. Rev. and Diff. count reversals and disagreements between the search bin and first crossing. $j_s,j_*$ are the indices maximizing single-flag recall on the source and target. Best uses $j_*$ in hindsight. First ranks by first observed win. Count ranks by total wins. Margin uses $p$. Recall and AUC are percentages. Rows after SigLIP~2 are the additional checkpoints.}
+{&\multicolumn{5}{c}{Counts}&\multicolumn{2}{c}{Indices}&\multicolumn{5}{c}{Recall at 20\% review}& Search\\
+\cmidrule(lr){2-6}\cmidrule(lr){7-8}\cmidrule(lr){9-13}\cmidrule(l){14-14}
+Checkpoint & $N$ & $F$ & $M$ & Rev. & Diff. & $j_s$ & $j_*$ & Best & First & Count & Margin & Search & AUC}
+}
+
+\paragraph{Coarse rule.}
+First test full opacity. If the object wins, assign zero. Otherwise test 50\%. A word win gives grade $3+D(8)$, a loss $1+D(24)$. Review higher grades first. For a monotone path the grade equals the sum of the four bits.
+\newpage
+\paragraph{What is measured?}
+A reversal is any transition from a word win back to the object as opacity increases. The first-crossing index is 33 if the word never wins. Computing AUC requires a complete order, whereas selecting $K$ cases permits early stopping.

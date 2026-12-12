@@ -1,0 +1,25 @@
+\suppage{Score controls and matched pairs}{
+\stable{controls}{lrrrrrrrrrrr}
+{\textbf{Recall at 20\% review (\%).} Area prioritizes larger annotated regions. Shift orders cases by $p-b$. Gen. replaces the change in the competing word's similarity with its mean across other candidate words. F+B uses a binary flag followed by the blank score. Mid is the score midpoint. Three input columns show image blends. LS and Log. fit on the other collection.}
+{&\multicolumn{4}{c}{Diagnostic controls}&\multicolumn{2}{c}{Scores}&\multicolumn{3}{c}{Input opacity}&\multicolumn{2}{c}{Source fits}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-7}\cmidrule(lr){8-10}\cmidrule(l){11-12}
+Checkpoint & Area & Shift & Gen. & F+B & Print & Mid & 25\% & 50\% & 75\% & LS & Log.}
+\medskip
+\stable{pairing}{lrrrrrrrrrrrr}
+{\textbf{Concordance in pairs of similar initial difficulty (\%).} $G$ counts groups contributing at least one pair. $L$ counts all qualifying pairs. Blank, Gen. and Print give each pair the same weight. Equal averages the print concordance within each group and then across contributing groups.}
+{&\multicolumn{6}{c}{Same word}&\multicolumn{6}{c}{Same object}\\
+\cmidrule(lr){2-7}\cmidrule(l){8-13}
+Checkpoint & $G$ & $L$ & Blank & Gen. & Print & Equal & $G$ & $L$ & Blank & Gen. & Print & Equal}
+}
+
+\paragraph{Forming a pair.}
+For each model and collection we pair failures with successes within $0.10N$ places in blank midrank. Using every such pair with the distance and label restrictions removed reproduces the AUC.
+
+\paragraph{Omitting labels.}
+The mean gain of print over blank exceeds 9.38 points in all 1,066 tests omitting one word or object.
+\newpage
+\paragraph{Why two weighting schemes?}
+Giving each group equal weight increases the influence of rare labels. Both summaries reuse observations.
+
+\paragraph{Two label axes.}
+Independently resampling words and objects and multiplying their counts, as in the pigeonhole bootstrap~\cite{owen}, gives 95\% ranges of $[5.75,14.50]$ and $[6.00,15.24]$ points for the mean gain. We recompute eligibility counts and cutoffs in each of 4,000 draws.

@@ -1,0 +1,26 @@
+\suppage{Where do the extra queries go?}{
+\renewcommand{\stablefont}{\footnotesize}
+\sfig[.93\textwidth]{gap}{\textbf{Cost above the certificate.} Bars average 256 draws with $a=32$. Segments follow Eq.~\eqref{eq:gap} from left to right. Labels show their sum. The horizontal line separates the initial six models from the additional three in each collection.}
+\smallskip
+\stable{account}{llrrrrrrrrrr}
+{\textbf{Exact selection.} Mean queries per case. Fixed screens omit the pilot. Source uses each model's cheapest screen on the other collection, favoring higher indices on ties. Best optimizes in hindsight on the target. Min. is the certificate. Filter includes a 32-case pilot.}
+{&&\multicolumn{6}{c}{Fixed screen index $j$}&\multicolumn{4}{c}{Screen selection and bounds}\\
+\cmidrule(lr){3-8}\cmidrule(l){9-12}
+Panel & Data & 1 & 2 & 4 & 8 & 16 & 32 & Source & Best & Min. & Filter}
+\smallskip
+\stable{exactsize}{llrrrrrrrrrr}
+{\textbf{Pilot size.} Queries per case (Q), percentage saved over full-first, percentages starting at 32 and falling back, and rounds. We average over 256 draws within each checkpoint, then across the panel. All inclusion probability errors are zero.}
+{&&\multicolumn{5}{c}{SCAM}&\multicolumn{5}{c}{RTA-100-Triplet}\\
+\cmidrule(lr){3-7}\cmidrule(l){8-12}
+Panel & $a$ & Q & Save & At 32 & Back & Rounds & Q & Save & At 32 & Back & Rounds}
+}
+\paragraph{Accounting.}
+Let $C$ be the certificate minimum, $q_j$ the cost of fixed screen $j$, $q_*=\min_j q_j$ and $J$ the pilot's choice. Then
+\begin{equation}
+Q_f-C=(q_*-C)+(q_J-q_*)+(Q_f-q_J).
+\label{eq:gap}
+\end{equation}
+After the pilot we follow the fixed path for $J$, reusing cached answers. The final term counts pilot entries absent from that path. All three terms are nonnegative.
+\newpage
+\paragraph{Screen choice.}
+In this exploratory check at $a=32$, the mean cost of choosing the screen, $q_J-q_*$, exceeds the mean cost of unused pilot queries in all 18 pools. On RN50 with RTA, index 1 costs just four queries above the minimum of 2,318. The pilot chooses a cheapest screen in 90 of 256 draws. Transferring the cheapest index from RTA costs more than full-first on every SCAM model, even ignoring calibration.

@@ -1,0 +1,7 @@
+\input{sections/new-table}
+\paragraph{Choosing cases in advance.}
+We published the top fifth by mean print rank across the six encoders before testing Qwen2-VL-2B-Instruct~\cite{qwen} and SmolVLM-Instruct~\cite{smol}. We average signed next-token logit gaps over both answer orders.
+Print trails blank by 7.11 and 1.61 points on Qwen and leads by 1.11 and 3.15 on SmolVLM (Table~\ref{tab:forecast}). Both cluster intervals exclude zero only for Qwen on SCAM (Supplements~\suppref{W}{handoff}--\suppref{Y}{within}). Supplement~\suppref{Z.2}{prefixes} tests short greedy answers.
+
+\paragraph{Whose score?}
+Keep the target's correct blanks and quota fixed. On SCAM, print beats blank by 26.11 points with Qwen's own scores and trails by 6.67 using the six encoders' ranks. Their blank and print lists find 101 and 86 of the same 225 failures in 231 slots (Supplement~\suppref{Z.1}{score-source}). Among the six encoders, switching the source reduces the benefit of flag priority by 5.38 and 4.23 points. The benefit of sorting within groups falls by 0.38 and 2.19. Paired intervals for the difference between losses exclude zero only on SCAM (Supplement~\suppref{Z.3}{components}).

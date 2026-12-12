@@ -1,0 +1,19 @@
+\suppage{Choosing cases before the first call to a new model}{
+\sfig{shortlist}{\textbf{Failures on the same shortlist.} Each mark represents one selected scene. Read across rows in order of mean print rank, starting at the top left. Diamonds indicate failure on both new models, circles on Qwen alone, triangles on SmolVLM alone and squares on neither. Each model uses the mean signed margin over answer orders.}
+\medskip\renewcommand{\stablefont}{\footnotesize}\stable{vlscreen}{lllrrrrr}
+{\textbf{First phase only.} One pair is a blank and handwritten image of the same scene. Mean uses the signed margin averaged over the two orders. A and B use the same pairs with the object restricted to the first or second slot. A failure requires a positive blank margin and a negative handwritten margin. Precision divides failures found by pairs checked.}
+{Decoder & Data & Object slot & Checked pairs & Prompts & Correct blanks & Failures & Precision (\%)}
+}
+\paragraph{Historical evidence.}
+We use all scenes. Give the smallest print margin rank one on each of the six original encoders, using midranks for ties. Sort by increasing sum of ranks, breaking ties by ascending SHA-256 of the UTF-8 string \texttt{print-to-pen:v1:} followed by the scene ID. This procedure needs no target scores, even on blanks. The top fifth fixes $K$ before either target runs.
+
+\paragraph{Order of measurement.}
+We published the \href{https://github.com/wnby/print-to-pen/commit/59b6b6c}{rankings, lists and protocol} before querying Qwen. We \href{https://github.com/wnby/print-to-pen/commit/ad79a2d}{released the first 1,732 answers} before testing the remainder or any printed images. We chose a \href{https://github.com/wnby/print-to-pen/commit/9a3b155}{second decoder} after seeing the first list's results. We \href{https://github.com/wnby/print-to-pen/commit/e01b145}{published its first 1,732 answers} on the same pairs before continuing.
+\newpage
+\paragraph{Option order.}
+CircularEval in MMBench~\cite{mmbench} rotates the choices and requires success in every order. Here we average signed evidence across the two orders. Write $a$ and $b$ for the logits of the single tokens A and B. The margin is $[(a-b)_{o=A}+(b-a)_{o=B}]/2$, where the subscript gives the object slot. Equal logits cast a zero vote. No case is discarded for disagreement.
+
+\paragraph{Two costs.}
+For each decoder, reviewing 433 pairs took 1,732 prompts. Measuring the full denominator took another 6,916 prompts on unseen pairs for that decoder. We also evaluated 4,324 printed prompts for the separate within-model test. The total was 12,972 per decoder. No prompt in the last two groups influenced the list.
+
+Across both lists, 138 pairs induced a failure on both models and 184 did so on only one. The remaining 111 produced no new error on either model.

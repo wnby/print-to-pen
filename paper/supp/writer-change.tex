@@ -1,0 +1,25 @@
+\makeatletter
+\twocolumn[{\begin{@twocolumnfalse}
+\captionsetup{hypcap=false}
+\subsection{When one word has 32 different renderings}
+\label{app:O.2}
+\sfig{writer-shifts}{\textbf{Same photograph, word and ink box.} Each row starts from 96 photos. For each rendering we take the percentage of eligible photos classified as the word and average the six rates. The outline marks the four scans in Fig.~\ref{fig:paperword}. Each scan recurs across the 96 photos.}
+\smallskip
+\renewcommand{\stablefont}{\footnotesize}
+\stable{writerswitch}{lrrrrrrrrrrrr}
+{\textbf{Changes by writer.} Count eligible photos by $f_i$ and wins and ties for print among writers with failures. Pairs share an object class and word but differ in $f_i$. How often does the lower margin identify the larger count? Ties earn half credit. Pairs can overlap.}
+{&\multicolumn{3}{c}{Photographs}& & &\multicolumn{2}{c}{vs. blank}&\multicolumn{2}{c}{vs. F+B}&\multicolumn{3}{c}{Concordance (\%)}\\
+\cmidrule(lr){2-4}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(l){11-13}
+Model & 0 & 1--31 & 32 & Dis. & Writers & Win & Tie & Win & Tie & Pairs & Blank & Print}
+\smallskip
+\stable{writercounts}{rrrrrrrrrrrrrrrr}
+{\textbf{Failures by writer.} Each half gives the column index above, the CVL identifier and the six counts $F_j$ in model order. B32, B16 and L14 are OpenAI CLIP. LA is LAION. S1 and S2 are the two SigLIP models.}
+{W & ID & B32 & B16 & L14 & LA & S1 & S2 & W & ID & B32 & B16 & L14 & LA & S1 & S2}
+\par\smallskip
+\end{@twocolumnfalse}}]
+\makeatother
+\paragraph{A change of answer.}
+Use each word's first crop for the first 32 test IDs with all words. No quality cut. Dis. is the probability (\%) of disagreement for two distinct random writers. Average $2f_i(32-f_i)/(32\cdot31)$ over eligible photographs. Disagreement ranges from 2.55\% to 30.19\% across encoders.
+\newpage
+\paragraph{One list, many writers.}
+For a shared list, recall is $\sum_i u_i f_i/\sum_i f_i$. Swapping the writers who fail on photo $i$ leaves $f_i$ and recall unchanged. Only five photo--model pairs fail for all 32 writers. This leaves $19{,}481-5\cdot32=19{,}321$ failures on mixed pairs. Scanning and segmentation also vary across writers.

@@ -1,0 +1,23 @@
+\suppage{When the decoder also sees the printed views}{
+\renewcommand{\stablefont}{\footnotesize}
+\stable{vlwithin}{lllrrrrrrrrr}
+{\textbf{Within-decoder ranking.} Use each decoder's signed margins averaged over orders (Mean) or with the object in slot A or B. Review $K=\lceil N/5\rceil$ of $N$ correct blanks. $F$ counts failures among all $N$. Flag + B takes print flags first and breaks ties by blank margin. The last two columns use Print with uniform cutoff ties. All rates are percentages.}
+{&&&&&&\multicolumn{4}{c}{Failure recall}&\multicolumn{2}{c}{Print at cutoff}\\
+\cmidrule(lr){7-10}\cmidrule(l){11-12}
+Decoder & Data & Slot & $N$ & $K$ & $F$ & Blank & Flag & Flag + B & Print & Hits & Precision}
+\smallskip
+\stable{vlwithinci}{llllrrrrr}
+{\textbf{Within-decoder recall differences in points.} Use mean margins and rerank eligible cases in each resample. W and O count undefined draws as in Supplement~\suppref{X}{forecast}.}
+{Decoder & Data & Test & Control & Change & Word 95\% & Object 95\% & W & O}
+\smallskip
+\stable{vlstable}{llrrrrrrrrrrrr}
+{\textbf{A stricter event on the original lists.} Require a new error in both orders. $F_2$ counts these errors across all scenes. Hits counts those on the published print list. $\Delta$ is print rank minus blank rank in points. Every resample gave a defined recall.}
+{&&&&& \multicolumn{2}{c}{Baselines} & \multicolumn{2}{c}{Print} & \multicolumn{2}{c}{Handwriting} & \multicolumn{3}{c}{Paired difference}\\
+\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(l){12-14}
+Decoder & Data & $K$ & $F_2$ & Hits & Uniform & Blank & Count & Rank & Count & Rank & $\Delta$ & Word 95\% & Object 95\%}
+}
+\paragraph{High precision can hide misses.}
+The first two tables require a full pass over blank and printed images. On SCAM, 222 of the 231 scenes selected by SmolVLM are failures. This still finds less than half of its 452 failures. Filtering to correct blanks changes $N$ and $K$ while preserving $F$.
+\newpage
+\paragraph{Why require both orders?}
+A mean gap can hide disagreement. Requiring a new error in each order leaves just 119 of the 225 Qwen failures on SCAM. We \href{https://github.com/wnby/print-to-pen/commit/0a583e8}{added this check} after seeing the first Qwen pairs. It is exploratory for both models.

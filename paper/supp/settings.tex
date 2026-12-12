@@ -1,0 +1,25 @@
+\suppage{Checkpoints and experimental protocol}{
+\renewcommand{\stablefont}{\footnotesize}
+\stable{settings}{lllrl}
+{\textbf{Exact model sources.} Each identifier links to the evaluated revision. The activation rows use alternate implementations of three initial checkpoints. They do not enter either panel as additional models. Prep. identifies the image processor below.}
+{Role & Model & Hugging Face repository & Revision & Prep.}
+}
+\paragraph{Image input.}
+Decode a $512\times512$ RGB image, resize to $224\times224$, scale to $[0,1]$ and normalize channels. C uses the Transformers CLIP processor with bicubic resizing of the short side and center cropping. O uses the OpenCLIP validation transform with bicubic resizing and center cropping. Both use means $(0.48145466,0.4578275,0.40821073)$ and standard deviations $(0.26862954,0.26130258,0.27577711)$. S and S2 resize the square directly with bicubic and bilinear interpolation, respectively. Both use 0.5 for every mean and standard deviation.
+
+\paragraph{Labels.}
+Use the object and written strings as released. For the ensemble, substitute each label into all 32 \href{https://github.com/Bliss-e-V/SCAM/blob/3766c42c762c0ab61a946f46f609facf7205a8cc/main_vlm_openclip.py\#L25-L58}{templates in the pinned SCAM source}~\cite{scam}. Twenty-one refer to photos. Others include two each for sculptures and paintings. Mean-pool the text features before normalizing. The command \texttt{python paired\_data.py} \texttt{--show-templates} prints the exact strings in order after verifying the file digest. SigLIP inputs use fixed maximum-length padding.
+
+The ordered list is also available offline in \href{https://github.com/wnby/print-to-pen/blob/main/workflow/templates.json}{\texttt{workflow/templates.json}}.
+
+\paragraph{Score construction.}
+For each main checkpoint, store FP32 features and take dot products in double precision. The generic control replaces the competing word's change with a mean over distinct other words. As a check, we sum the individual changes for the entire vocabulary and subtract the excluded terms. Over 25,944 scores across two prompts and six encoders the two implementations agree within $10^{-12}$.
+\newpage
+\paragraph{Order of the experiments.}
+The \href{https://github.com/wnby/print-to-pen/commit/2c136cf}{initial plan} fixes six checkpoints, eligibility, quota and comparisons of print with blank and the midpoint. Flag plus blank is a \href{https://github.com/wnby/print-to-pen/commit/76fb7e8}{retrospective control}. We fixed \href{https://github.com/wnby/print-to-pen/commit/98276e8}{full-first search} before testing the additional panel, then designed pilot rules on observed paths. The \href{https://github.com/wnby/print-to-pen/commit/4d30f9d}{exact filter} followed. We selected a \href{https://github.com/wnby/print-to-pen/commit/e4e33e7}{separate encoder} after fixing all three selectors. The flag bounds and two-probe comparisons are retrospective.
+
+\paragraph{Paired draws.}
+Order group names lexicographically. With $G$ groups, draw a multinomial vector of $G$ counts with equal probabilities. One draw weights each eligible case by the count of its group. Use NumPy PCG64 with seeds 20261212 and 20261213 for words and objects on SCAM, adding 100 on RTA. The crossed check draws words then objects from one generator per collection with seeds 3109 and 3110. We release the integer counts for all 4,000 draws per setting. Intervals use linear interpolation between adjacent sorted values.
+
+\paragraph{Starting from pixels.}
+All 6,486 decoded RGB arrays have distinct SHA-256 digests. The collections share 65 object names, 28 written words and two ordered label pairs. A \href{https://github.com/wnby/print-to-pen/blob/main/opening.py}{separate CPU program} reruns B/32 on every SCAM view and 31 intermediate levels for each scene in Figs.~\ref{fig:paired} and~\ref{fig:failure}. All 3,610 signs and both the blank and print orderings agree with the GPU run. The largest absolute margin difference is below $1.01\times10^{-6}$.

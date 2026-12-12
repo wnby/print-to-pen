@@ -1,0 +1,21 @@
+\makeatletter
+\twocolumn[{\begin{@twocolumnfalse}
+\captionsetup{hypcap=false}
+\subsection{How many batches does exact selection take?}
+\label{app:N.1}
+\sfig{filter-clock}{\textbf{The cost of a different query order.} Percent change from Search to Filter. Repack each round at the stated capacity. Capacity 1 counts queries. A whole round per batch (all) counts rounds. Outlines mark actual batch counts at 32 and elapsed time. Color saturates at $\pm24\%$.}
+\smallskip
+\renewcommand{\stablefont}{\footnotesize}
+\stable{clock}{lrrrrrrrrrrrrr}
+{\textbf{Paired selection times on one RTX 5060.} A is Search and B is Filter. Ratios divide B by A. Q and Bat. use total queries and batches. Rounds are means. Back counts fallbacks. Seconds are medians. Time ratios give the median of paired ratios, the ratio of total times and the latter split by which method ran first. Wins gives the number of faster B calls. Diff. counts unequal review probabilities including warm-up.}
+{&\multicolumn{2}{c}{Ratios}&\multicolumn{2}{c}{Rounds}&&\multicolumn{2}{c}{Seconds}&\multicolumn{3}{c}{Time comparison}&\multicolumn{2}{c}{First in pair}&\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){7-8}\cmidrule(lr){9-11}\cmidrule(lr){12-13}
+Encoder & Q & Bat. & A & B & Back & A & B & Med. & Sum & Wins & A & B & Diff.}
+\par\smallskip
+\end{@twocolumnfalse}}]
+\makeatother
+\paragraph{Measuring a full call.}
+We \href{https://github.com/wnby/print-to-pen/commit/a955937}{fixed this test} after timing Sample. Exclude one warm-up pair, then alternate order for 12 pairs per pool. Time selection including the 32-case pilot, rank calculation, inference and CUDA synchronization. Exclude preprocessing and eligibility.
+\newpage
+\paragraph{Query savings and wall time.}
+On SCAM with ConvNeXt, Filter saved 5.0\% of queries and 0.9\% of batches but took 2.0\% longer. At 256 images per batch no pool would save batches. Only capacity 32 was timed. Four time comparisons switch sign by order before rounding. Pilots also differ.

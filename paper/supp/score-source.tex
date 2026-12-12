@@ -1,0 +1,23 @@
+\makeatletter
+\twocolumn[{\begin{@twocolumnfalse}
+\captionsetup{hypcap=false}
+\subsection{Holding the review pool fixed while changing the source of scores}
+\label{app:Z.1}
+\sfig{score-source}{\textbf{Whose print response predicts whose errors?} For each target row, keep its blank-correct scenes. Each column supplies a print ranking and a blank ranking of those same scenes. Cells give print minus blank recall in points at 20\% review. A dark outline marks a model scoring its own errors. Rules separate the initial six, four further encoders and two decoders. Colors saturate at $\pm18$ points. DC, Meta and Conv denote DataComp, MetaCLIP and ConvNeXt.}
+\smallskip
+\renewcommand{\stablefont}{\footnotesize}
+\stable{crossed}{llrrrrrrr}
+{\textbf{Does the advantage shrink when we switch models?} Same uses the target's scores. Other averages the 30 directed off-diagonal gains among the initial six or uses the historical rank sum for a decoder. Gap is Same minus Other. Intervals resample words or objects. W and O count undefined draws out of 4,000. All effects are percentage points.}
+{Targets & Data & Same & Other & Gap & Word 95\% & Object 95\% & W & O}
+\par\smallskip
+\end{@twocolumnfalse}}]
+\makeatother
+\paragraph{The same review budget.}
+We \href{https://github.com/wnby/print-to-pen/commit/45842d4}{specified this check} after seeing Qwen and before reading the first SmolVLM results. Each source gets the target's eligible cases, including cases the source itself missed. Filter the historical lists in order and share individual score ties uniformly.
+
+On SCAM all ten encoders lose recall on Qwen when switching from blank to print. Qwen gains 26.11 points on the same 231 slots and 225 errors.
+\newpage
+\paragraph{Direction matters.}
+Using SmolVLM to score Qwen, print gains 7.54 and 7.14 points. Using Qwen to score SmolVLM, the gains are 0.87 and $-1.46$ points. The sign can depend on which model supplies the scores.
+
+This exploratory comparison controls the pool and quota. Query costs differ. Only the unfiltered historical lists can be chosen without even the target's blank answers.

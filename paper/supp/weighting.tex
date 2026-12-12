@@ -1,0 +1,33 @@
+\makeatletter
+\twocolumn[{\begin{@twocolumnfalse}
+\captionsetup{hypcap=false}
+\subsection{How can a higher mean recall yield fewer discoveries?}
+\label{app:O.5}
+\sfig{weighting}{\textbf{A reversal on the Box composites.} Compare print with flag plus blank (F+B). Multiply a gain in (a) by its failure count in (b) and divide by 100 to get the net change in hits (c), before rounding. L/14 loses 384 hits. The other five models together gain 59.}
+\smallskip
+\renewcommand{\stablefont}{\footnotesize}
+\stable{weightmeans}{lrrrrrrrrr}
+{\textbf{Two ways to count failure recall (\%).} Each encoder keeps its own eligible set and review quota. Average the six recalls, or pool the hits and divide by the combined number of failures $F$. The same image can fail on multiple models.}
+{&&\multicolumn{4}{c}{Each model counts equally}&\multicolumn{4}{c}{Each failure counts equally}\\
+\cmidrule(lr){3-6}\cmidrule(l){7-10}
+Images & $F$ & Blank & Flag & F+B & Print & Blank & Flag & F+B & Print}
+\smallskip
+\stable{weightrange}{lrrrrrrrrrrrr}
+{\textbf{Influence of one model.} Wins count encoders strictly favoring print. Mean and Pool give gains in points with all six models. Ranges omit one model at a time. Net is the change in total hits.}
+{&\multicolumn{6}{c}{Print $-$ blank}&\multicolumn{6}{c}{Print $-$ (flag + blank)}\\
+\cmidrule(lr){2-7}\cmidrule(l){8-13}
+Images & Wins & Mean & Omit one & Pool & Omit one & Net & Wins & Mean & Omit one & Pool & Omit one & Net}
+\smallskip
+\stable{weightcost}{lrrrrrrrrrr}
+{\textbf{Equal-call comparison.} At each number of writers $w$, we allow $N+wK$ calls per encoder. $E[F]$ is the expected failure count across the six models. Recall (\%) uses the allocation in Supplement~\suppref{O.3}{reuse}. The last two columns give pooled print gains in points.}
+{&&&\multicolumn{3}{c}{Equal models}&\multicolumn{3}{c}{Equal failures}&\multicolumn{2}{c}{Pooled gain over}\\
+\cmidrule(lr){4-6}\cmidrule(lr){7-9}\cmidrule(l){10-11}
+Images & $w$ & $E[F]$ & Blank & First & Print & Blank & First & Print & Blank & First}
+\par\smallskip
+\end{@twocolumnfalse}}]
+\makeatother
+\paragraph{Which question?}
+Mean recall samples a random model and then a random failure. Pooled recall samples from all failures. We \href{https://github.com/wnby/print-to-pen/commit/c50d907}{added this check} after seeing the Box reversal and before reading Fit outcomes.
+\newpage
+\paragraph{Same price, different winner.}
+On Box with 32 writers the mean favors print. Pooling favors testing one writer first (52.50\% vs.\ 47.37\%). On SCAM and RTA both averages favor print over F+B at fixed $K$.

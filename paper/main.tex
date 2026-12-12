@@ -1,0 +1,83 @@
+% CVPR 2026 author kit, CVPR2026-v1(latex), named version with page numbers.
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[pagenumbers]{cvpr}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{microtype}
+% Restore strict diagnostic reporting without altering any page dimensions.
+\hfuzz=0.1pt
+\vfuzz=0.1pt
+\definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
+\usepackage[pagebackref,breaklinks,bookmarksnumbered=true,colorlinks,allcolors=cvprblue]{hyperref}
+\def\paperID{}
+\def\confName{CVPR}
+\def\confYear{2026}
+\hypersetup{pdftitle={Where Does Handwriting Fool a Vision-Language Model? Ranking Scene-Word Pairs with Printed Text},
+  pdfauthor={wu hao yang},pdfsubject={Predicting handwritten label errors from blank and printed views}}
+\newcommand{\repo}{https://github.com/wnby/print-to-pen}
+% In the article-only edition the same links open the supplement source.
+\newcommand{\suppref}[2]{\ifdefined\includesupplement
+  \hyperref[app:#1]{#1}\else\href{\repo/blob/main/paper/supp/#2.tex}{#1}\fi}
+\newcommand{\suptab}[3]{\ifdefined\includesupplement
+  \ref{stab:#2}\else\href{\repo/blob/main/paper/supp/#3.tex}{#1}\fi}
+\newcommand{\Rtwenty}{\ensuremath{\mathrm{R}{@}20}}
+\makeatletter
+\newcommand{\tablerows}[1]{\@@input tables/#1.tex }
+% The CVPR bibliography style suppresses URL fields. Keep its typesetting
+% and link each reference number to the corresponding BibTeX URL.
+\newcommand{\sourceitem}[2]{\expandafter\def\csname ptplink@#1\endcsname##1{\href{#2}{##1}}}
+\input{reference_links}
+\newcommand{\linkreferences}{%
+  \let\ptpanchor\NAT@anchor
+  \def\NAT@anchor##1##2{%
+    \begingroup
+    \let\ptpformat\bibnumfmt
+    \ifcsname ptplink@##1\endcsname
+      \def\bibnumfmt####1{\csname ptplink@##1\endcsname{\ptpformat{####1}}}%
+    \fi
+    \ptpanchor{##1}{##2}%
+    \endgroup}}
+\makeatother
+\newcommand{\scamcredit}{\href{https://huggingface.co/datasets/BLISS-e-V/SCAM}{SCAM}, Westerhoff et al.\ / BLISS e.V., \href{https://creativecommons.org/licenses/by-nc/4.0/}{CC BY-NC 4.0}}
+\title{Where Does Handwriting Fool a Vision--Language Model?\\Ranking Scene--Word Pairs with Printed Text}
+\author{wu hao yang\\{\tt\small\href{\repo}{github.com/wnby/print-to-pen}}}
+
+\begin{document}
+\makeatletter
+\twocolumn[{\begin{@twocolumnfalse}
+\maketitle
+\centering
+\captionsetup{hypcap=false}
+\includegraphics[width=\textwidth]{figures/paired.pdf}
+\captionof{figure}{\textbf{Two identical print decisions hide a difference.}
+OpenAI CLIP ViT-B/32 chooses \emph{signal} twice in print, but only once in handwriting. Labels are predictions. Open markers show when the word first wins on the sampled grid. By full-print margin, the necklace ranks 31st for review and the plant 531st among 1,134 cases. Images 0443 and 0772 from \scamcredit. Side padding cropped for display.}
+\label{fig:paired}
+\par\medskip
+\end{@twocolumnfalse}}]
+\makeatother
+\input{sections/intro}
+\input{sections/prior}
+\input{sections/design}
+\input{sections/results}
+\input{sections/writers}
+\input{sections/spending}
+\input{sections/search}
+\input{sections/decision}
+\input{sections/exact-filter}
+\input{sections/checks}
+\clearpage
+{\small
+\pdfbookmark[1]{References}{refsection}
+\linkreferences
+% Keep the same numbers in both editions for references unique to the supplement.
+\nocite{mmbench,openclip,owen}
+% Keep each reference intact across column and page breaks.
+\interlinepenalty=10000
+\bibliographystyle{ieeenat_fullname}
+\bibliography{references}
+}
+\ifdefined\includesupplement
+\input{supplement}
+\fi
+\end{document}

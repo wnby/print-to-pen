@@ -1,0 +1,31 @@
+\makeatletter
+\twocolumn[{\begin{@twocolumnfalse}
+\captionsetup{hypcap=false}
+\subsection{Do next-token choices agree with a short greedy answer?}
+\label{app:Z.2}
+\renewcommand{\stablefont}{\footnotesize}
+\stable{vlprefix}{lllrrrrrrr}
+{\textbf{Reading an answer.} Each image has two prompts. First counts answers recognized in one token. Extended counts prompts read further. Ties counts equal first-step A and B logits. Resolved counts such ties yielding an answer. Changed counts a greedy choice opposite a strict first-step preference. Unknown counts unrecognized replies.}
+{Decoder & Data & View & Prompts & First & Extended & Ties & Resolved & Changed & Unknown}
+\smallskip
+\stable{vlanswers}{lllrrrrrrrrrrr}
+{\textbf{New errors after reading the choice.} A or B specifies the object slot. Both requires a failure in \emph{each} order. Forced counts events using strict logit signs. Gains and losses are changes to that set. $F$ counts greedy events. Upper includes all additional events possible under favorable resolution of unknown replies. Recall (\%) uses $F$ and the five original lists on all scenes.}
+{&&& \multicolumn{5}{c}{Event counts} & \multicolumn{2}{c}{Baselines} & \multicolumn{2}{c}{Print} & \multicolumn{2}{c}{Handwriting}\\
+\cmidrule(lr){4-8}\cmidrule(lr){9-10}\cmidrule(lr){11-12}\cmidrule(l){13-14}
+Decoder & Data & Slot & Forced & Gain & Loss & $F$ & Upper & Uniform & Blank & Count & Rank & Count & Rank}
+\smallskip
+\stable{vlanswerci}{llrrrrrrrr}
+{\textbf{Both orders, greedy choices.} Print and Blank count hits in $K$ slots using mean historical ranks. Change is print minus blank recall in points. W and O count draws without events among 4,000 word and object resamples each.}
+{Decoder & Data & $K$ & Print & Blank & Change & Word 95\% & Object 95\% & W & O}
+\par\smallskip
+\end{@twocolumnfalse}}]
+\makeatother
+\paragraph{Reading replies.}
+In 539 of the first 1,732 SmolVLM prompts the top token was \texttt{Answer} with a leading space. We \href{https://github.com/wnby/print-to-pen/commit/c7ca1cb}{added this check} after seeing them. Take the largest logit, preferring the lowest token ID on ties. Accept A or B alone or after \texttt{Answer} or \texttt{Answer is} and a colon or space. Stop at a choice, an end token or six tokens.
+
+Qwen gave a letter immediately in all 8,648 prompts. Its 96 ties went to A. Requiring failure in both orders now gives 135 and 158 errors, up from 119 and 140.
+\newpage
+\paragraph{What changes?}
+When either order needed more tokens we replayed both. All 4,390 first winners and option scores matched. Of 2,624 extended prompts, 2,622 yielded a letter. The two blank replies of \texttt{Bottle.} cannot change the event counts.
+
+On 241 SmolVLM prompts the letter reversed a strict initial preference. At SCAM rank 5 with the object in slot B, the first position favors A on the handwritten view. The model writes \texttt{Answer: B}. The object is a zucchini. This removes the case from the two-order failures.

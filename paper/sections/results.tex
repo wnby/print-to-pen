@@ -1,0 +1,73 @@
+\section{Which information transfers?}
+\label{sec:main}
+\subsection{Coverage and the price of a tie}
+Let $M$ count the print flags, defined by $p<0$, and let $J$ count those that are also handwritten failures. Checking every flag covers $J/F$ of the failures. At a quota $K\leq M$, each flag has inclusion probability $K/M$. Expected recall becomes
+\begin{equation}
+R_{\mathrm{flag}}(K)=
+\underbrace{\frac{J}{F}}_{\text{coverage}}
+\ \underbrace{\frac{K}{M}}_{\text{fraction checked}} .
+\label{eq:flag}
+\end{equation}
+When $M<K$, all flags enter and the remaining slots recover an expected $(K-M)(F-J)/(N-M)$ additional failures. In the opening example, only $227/606$ of the flags fit. The expected yield is 122.9 failures. Ordering by blank margin finds 139 and ordering by print margin finds 165.
+
+On SCAM, SigLIP~2 flags 201 cases for 232 slots (Table~\ref{tab:main}). Taking all flags and 31 random others recovers 90.7\% of failures. OpenAI B/16 flags 758 for 229 slots and recovers just 29.1\%. Across six models, flags cover 93.4\% and 96.1\% of failures but fill 44.6\% and 51.8\% of the pools. At the 20\% quota, flagging trails blank difficulty on all four CLIP models and beats it on both SigLIPs in each collection.
+
+\paragraph{What the score adds.}
+Ranking by $p$ beats $b$ in all twelve comparisons, by 10.06 points on SCAM and 10.24 on RTA on average. Both SigLIPs gain over 16 points. The word interval for B/16 on SCAM spans zero. Precision rises from 66.9\% to 77.5\% and from 74.5\% to 88.7\%. The mean recall ceilings are 71.2\% and 62.2\% because failures can outnumber slots.
+
+Taking flags first and sorting each group by $b$ recovers 58.32\% and 50.34\%. Sorting by $p$ changes only the order within groups, gaining 1.97 and 3.71 points. Equal counts can hide different cases. On B/16 SCAM both rules find 198 failures, only 134 in common. In 11 of 12 pools an ideal order within groups could reach the unrestricted ceiling (Supplement~\suppref{B}{ordering}). Print also beats blank on average with a single prompt (Supplement~\suppref{A}{endpoints}).
+
+\paragraph{How much can be reviewed?}
+The print advantage over blank rises from 1.9 and 1.4 points at 5\% review to 11.2 and 13.1 at 40\% (Fig.~\ref{fig:budget}). It contracts to 3.5 and 4.3 at 80\%, where print recovers over 99\% of failures.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{What can substitute for a printed margin?} Means over six models, in percent. R is \Rtwenty. Bold identifies the fixed reference. The final two rules use handwriting outcomes from the other collection.}
+\label{tab:scores}
+\small
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{SCAM} & \multicolumn{3}{c}{RTA-100-Triplet}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Ordering & R & AUC & AP & R & AUC & AP\\
+\midrule
+\tablerows{scores}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{What does the paired view contribute?}
+\paragraph{Specificity to the competing word.}
+Note area on SCAM and text box area on RTA trail blank difficulty (Table~\ref{tab:scores}). A large drop from blank to print can leave an easy object ahead of the word, which helps explain the weak ranking by $p-b$.
+
+Does the specific word matter? Write $\delta_c=s(P,c)-s(B,c)$, so $p=b+\delta_o-\delta_w$. Replacing $\delta_w$ with the mean over other distinct competing words (excluding $o,w$) beats blank but trails $p$ by 7.5 and 7.9 points.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/matched.pdf}
+\caption{\textbf{Which member of a pair will fail?} Each pair contains one failure and one success within ten percentile points of blank rank. Rows specify a shared label or allow any pair. Shapes show mean concordance. Ticks mark the six checkpoints and can overlap. Lines span their range. Chance is 50\%.}
+\label{fig:matched}
+\end{figure}
+
+\paragraph{Holding a label fixed.}
+Match each failure with all successes within $0.10N$ places in blank rank. Pairs count equally, ties half. Among pairs sharing a word (141--356 on SCAM and 188--322 on RTA per model), print ranks the failure first in 84.1\% and 86.4\% (Fig.~\ref{fig:matched}). Matching on object gives 82.4\% and 85.3\% on 50--138 and 189--356 pairs.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/placement.pdf}
+\caption{\textbf{What changes when the word moves?} Recall losses with 95\% word intervals. Circles show SCAM, squares RTA. Adjusted subtracts the blank-patch loss. The fixed card is compared with the supplied print. Edited SCAM 0772 from \scamcredit.}
+\label{fig:location}
+\end{figure}
+
+\paragraph{Changing the print layout.}
+Printing $w$ on a fixed white card over $B$ costs 9.90 and 7.20 points relative to $p$. This changes font, contrast, position and occlusion together. We next paste the original print rectangle onto $B$ (Fig.~\ref{fig:location}). In place, mean recall is within 0.1 points of the supplied print. Moving the same pixels to the opposite position about the image center costs 6.18 points $[4.51,8.08]$ and 5.71 points $[4.31,7.29]$. Subtracting the effect of moving a blank patch leaves losses of 5.00 and 4.10 points. Local contrast, seams and occlusion can still contribute.
+
+\paragraph{Reordering the same pixels.}
+In a monospaced rendering, reversing letter order while keeping each glyph upright (\emph{signal} to \emph{langis}) costs 8.50 and 8.30 points. Reflecting individual glyphs in place costs 11.32 and 9.52 points. All variants permute the same RGB pixels before preprocessing (Supplement~\suppref{S}{letters}).
+
+\subsection{Should a weaker print predict better?}
+A legible font could exaggerate the effect of handwriting. Relative to $p$, the score midpoint $(b+p)/2$ changes recall by $-2.26$ points $[-4.02,-0.61]$ and $-1.72$ points $[-2.97,-0.48]$. Blending preprocessed \emph{images} gives $X(t)=(1-t)B+tP$ at opacity $t$. Ranking by $m(X(0.5))$ changes recall by $+0.18$ points $[-0.70,1.42]$ and $+0.34$ points $[-0.35,1.19]$.
+
+\paragraph{Learning from a second collection.}
+Fit $h-b\approx\alpha(p-b)$ on eligible source cases by least squares, $0\leq\alpha\leq1$. On the other collection both $b+\alpha(p-b)$ and source-trained logistic regression on standardized $(b,p)$ (intercept, $\ell_2$, $C=1$) give mean recalls within 0.6 points of $p$. Vocabularies overlap.

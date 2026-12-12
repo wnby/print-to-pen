@@ -1,0 +1,24 @@
+\suppage{How far can two fixed probes go?}{
+\renewcommand{\stablefont}{\footnotesize}
+\stable{tworounds}{lrrrrrrrrrrrrr}
+{\textbf{Choosing one or two opacities.} R gives recall (\%) at 20\% review and Q gives queries per eligible case. For one setting we transfer the best index from the other collection (Src.) or use 64 or 128 pilot cases. Pair uses the best source pair $(j,l)$ on the target. Best and Mix maximize target recall in hindsight for a fixed rule or mixture under Sample's observed 256-draw mean cost in each pool. Gap is Sample minus Mix in points.}
+{&\multicolumn{3}{c}{Single setting, R}&\multicolumn{4}{c}{Transferred pair}&\multicolumn{3}{c}{Hindsight}&\multicolumn{2}{c}{Sample}&\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-8}\cmidrule(lr){9-11}\cmidrule(lr){12-13}
+Checkpoint & Src. & 64 & 128 & $j$ & $l$ & R & Q & Best R & Mix R & Mix Q & R & Q & Gap}
+\smallskip
+\stable{adjacent}{lrrrrrrrrrrrr}
+{\textbf{Knowing the cutoff.} The adjacent rule receives the full-first cutoff $c$ for free. $E$ counts code mismatches. $\Delta$ is half the $\ell_1$ distance between inclusion vectors. Gap is adjacent minus full-first recall in points. Rows below the line are the additional models.}
+{&\multicolumn{6}{c}{SCAM}&\multicolumn{6}{c}{RTA-100-Triplet}\\
+\cmidrule(lr){2-7}\cmidrule(l){8-13}
+Checkpoint & $c$ & $E$ & $\Delta$ & Q & R & Gap & $c$ & $E$ & $\Delta$ & Q & R & Gap}
+}
+\paragraph{Fixed pairs.}
+Ask everyone at $j$. Ask only the group straddling the quota at $l\ne j$, prioritizing word wins at both splits. Use $l=0$ to skip the second probe. This gives 1,024 rules. Source ties favor fewer calls, then larger $j$, then larger $l$.
+
+\paragraph{Checking the optimum.}
+Draw one pair for the whole pool. At allowance $B$, our chosen mixture has mean cost at most $B$ and $H$ hits in expectation. For each pool we supply $\lambda\ge0$ such that every rule satisfies $h\le H+\lambda(q-B)$ for hits $h$ and cost $q$. Averaging proves optimality among these mixtures.
+\newpage
+\paragraph{Why nearby probes work.}
+Collapse the full-first bins to three groups below, at or above $c$, the $K$-th bin. This preserves every review probability. Code them as $11,10,00$, prioritizing ones. On monotone paths these are exactly the bits at $(c,c-1)$, taking indices 0 and 33 as constant 0 and 1. At the endpoints one real query suffices.
+
+On arbitrary paths the code differs on at most $E\le V$ rows. With a shared tie order, only these rows change keys. At most $E$ slots change, so $\Delta\le E$ and the absolute recall change is at most $E/F$. Only this diagnostic receives the cutoff from the full grid.

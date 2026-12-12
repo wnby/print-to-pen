@@ -1,0 +1,25 @@
+\suppage{Separating letter order from the shape of each glyph}{
+\renewcommand{\stablefont}{\footnotesize}
+\sfig[0.88\textwidth]{letters}{\textbf{Reversing a word in two steps.} (a) These four patches contain exactly the same RGB pixels. Reversing the sequence of upright glyphs turns \emph{signal} into \emph{langis}. Flipping every glyph as well gives a mirror image of the original strip. The example uses the geometry and background color of SCAM 0443. (b) Mean contrasts over the initial six checkpoints with 95\% word-cluster intervals.}
+\medskip
+\stable{letters}{lrrrrrrrrrrrr}
+{\textbf{Ordering by the margin after typesetting.} \Rtwenty{} in percent for the blank, the supplied print (P) and each new rendering. Every score compares the object with the original competing word, whatever appears on the note.}
+{&\multicolumn{6}{c}{SCAM}&\multicolumn{6}{c}{RTA-100-Triplet}\\
+\cmidrule(lr){2-7}\cmidrule(l){8-13}
+Checkpoint & Blank & P & U & R & G & M & Blank & P & U & R & G & M}
+\medskip
+\stable{letterci}{lrrrrrr}
+{\textbf{Effects of rearranging the tiles.} Differences in percentage points and paired intervals. G minus R compares the two single changes. The interaction subtracts the effect of reversing already flipped glyphs from that of reversing upright glyphs.}
+{&\multicolumn{3}{c}{SCAM}&\multicolumn{3}{c}{RTA-100-Triplet}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Contrast & Change & Word & Object & Change & Word & Object}
+}
+\paragraph{Rendering.}
+Divide the patch width by the character count, round down and center the full-height cells. Use DejaVu Sans Mono with a shared baseline, common vertical crop and Lanczos resizing. On the blank region's median color use black ink if its 8-bit channels sum to at least 384, white otherwise.
+
+Permute whole cells, including spaces. For eight RTA instances of \emph{DVD}, $\mathrm U=\mathrm R$ and $\mathrm G=\mathrm M$ pixelwise. All 96 score pairs agree exactly.
+\newpage
+\paragraph{Two losses that do not add.}
+Both single changes reduce recall. Reflecting each glyph costs more than reversing the sequence on SCAM. On RTA the interval for this difference spans zero. The positive interaction on both collections means the combined loss is smaller than the sum of the two losses.
+
+This exploratory comparison changes the renderer. U trails the supplied print by 1.10 and 0.40 points. Permutations can alter spacing and readability. Preprocessing can mix neighboring pixels before the encoder sees them.

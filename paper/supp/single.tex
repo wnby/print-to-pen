@@ -1,0 +1,22 @@
+\suppage{Single settings, transfer and uncertainty}{
+\renewcommand{\stablefont}{\footnotesize}
+\sfig[.96\textwidth]{opacity-map}{\textbf{A single opacity can transfer poorly.} Darker cells show larger recall losses at 20\% review relative to the best single setting in each row, capped at 30 percentage points. Rings show the choice on the other collection. A line separates the additional models.}
+\medskip
+\stable{searchci}{llrrrrrr}
+{\textbf{Search minus each rule.} Differences in recall at 20\% review and 95\% paired bootstrap intervals in points. Quarter tests at 25\% opacity. First uses the first word win over the full grid. Margin uses $p$.}
+{&&\multicolumn{3}{c}{SCAM}&\multicolumn{3}{c}{RTA-100-Triplet}\\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+Panel & Rule & Gain & Word & Object & Gain & Word & Object}
+\medskip
+\stable{pilots}{lrrrrrrrrrrr}
+{\textbf{Varying the pilot size $a$.} R is mean recall (\%) and SD is the mean within-checkpoint standard deviation across 256 draws (points). Q counts additional decisions per eligible case. Gap and Bound are the mean absolute recall gap and mean upper bound from Eq.~\eqref{eq:bound}, in points.}
+{&&\multicolumn{5}{c}{SCAM}&\multicolumn{5}{c}{RTA-100-Triplet}\\
+\cmidrule(lr){3-7}\cmidrule(l){8-12}
+Panel & $a$ & R & SD & Q & Gap & Bound & R & SD & Q & Gap & Bound}
+}
+
+\paragraph{Source choice.}
+The source setting is fixed when resampling the target. Ties favor the higher opacity.
+\newpage
+\paragraph{What the bound measures.}
+Quota mismatch and bin disagreement count regardless of which cases actually fail, so the bound can be loose.

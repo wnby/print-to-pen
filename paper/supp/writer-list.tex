@@ -1,0 +1,33 @@
+\makeatletter
+\twocolumn[{\begin{@twocolumnfalse}
+\captionsetup{hypcap=false}
+\subsection{A list chosen before any word scans were retrieved}
+\label{app:O.1}
+\sfig{writer-rank}{\textbf{What can a fixed list find across 32 writers?} (a) The printed word \emph{paper} and the first four scans in Fig.~\ref{fig:paperword} after contrast adjustment, cropping and resizing. \href{https://zenodo.org/records/1492267}{CVL}, Kleber, Fiel, Diem and Sablatnig, \href{https://creativecommons.org/licenses/by-nc/4.0/}{CC BY-NC 4.0}. (b,c) Each dot shows one writer's recall difference. The vertical offset follows writer order. Diamonds pool hits and failures within each model. Positive values favor print.}
+\smallskip
+\renewcommand{\stablefont}{\footnotesize}
+\stable{writerlist}{lrrrrrrrrrr}
+{\textbf{Failure recall (\%) on unseen renderings.} $N$ counts eligible photographs and $K$ the number reviewed for each writer. $F$ counts failures across all $32N$ versions. F+B orders the two flag groups by blank margin. One uses one writer to rank for the others. Shared and Separate are upper bounds for one list and a different list for each writer. Bold marks print.}
+{&\multicolumn{3}{c}{Counts}&\multicolumn{4}{c}{Before handwriting}&\multicolumn{1}{c}{Reference}&\multicolumn{2}{c}{Hindsight}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-8}\cmidrule(lr){9-9}\cmidrule(l){10-11}
+Model & $N$ & $K$ & $F$ & Blank & Flag & F+B & Print & One & Shared & Separate}
+\smallskip
+\stable{writerrange}{lrrrrrrrrrr}
+{\textbf{Gains in points when one factor varies.} For each axis we draw groups with replacement 4,000 times, holding the other two axes fixed. Writer draws reuse the lists. Class and word draws recompute the quotas and ranks. Omit a draw if any model has no failures. The intervals are marginal sensitivity checks.}
+{&&\multicolumn{3}{c}{Writer}&\multicolumn{3}{c}{Object class}&\multicolumn{3}{c}{Word}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(l){9-11}
+Contrast & Gain & Groups & 95\% interval & Omit & Groups & 95\% interval & Omit & Groups & 95\% interval & Omit}
+\par\smallskip
+\end{@twocolumnfalse}}]
+\makeatother
+\paragraph{Order of access.}
+We \href{https://github.com/wnby/print-to-pen/commit/b5c913b}{specified the test} after the original studies. We read the archive index and published the \href{https://github.com/wnby/print-to-pen/releases/tag/writer-lists-v1}{four rankings} per model before fetching any scans. For 32 chosen classes take 36 distinct photos each in hashed path order. Cycle three times through 12 convenient CVL nouns (\href{\repo/blob/main/results/writer_scenes.csv}{exact assignments}).
+
+\paragraph{One card.}
+Center the photo on white ($512\times512$). Place a $256\times90$ card at $(128,352)$ as in Supplement~\suppref{Q}{cards}.
+\newpage
+\paragraph{One reference or hindsight.}
+Rank by increasing $h$ for one writer and score the remaining 31. Pool hits over all 32 choices and divide by $31F$. Let $f_i$ count word wins on photo $i$ and $F_j$ the failures for writer $j$. Shared takes the $K$ largest $f_i$. Separate can recover $\sum_j\min(K,F_j)$ failures.
+
+\paragraph{Ink.}
+For percentiles $a=P_1,b=P_{90}$ map $[a,(a+3b)/4]$ to $[0,255]$ and clip. Trim up to 0.25\% darkness per edge. Stretch to the print box. A \href{\repo/blob/main/results/writer_cpu_check.json}{CPU repeat} on B/32 matches all 76,032 signs. Two cases swap under blank and F+B. No review weight changes.

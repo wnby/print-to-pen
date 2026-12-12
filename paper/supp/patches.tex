@@ -1,0 +1,23 @@
+\suppage{Moving the exact printed pixels}{
+\sfig{move}{\textbf{The same pixels in two locations.}
+The last four images show edits to the blank. Background moves the blank crop. SCAM image 0076 from \scamcredit.}
+\medskip
+\renewcommand{\stablefont}{\footnotesize}
+\stable{patches}{lrrrrrrrrrrr}
+{\textbf{Recall at 20\% review (\%).} Diff. counts binary disagreements between rebuilt and paired print. BG moves the blank crop. We recompute ranks and quotas after removing all overlapping rectangles, leaving $N'$ eligible cases.}
+{&\multicolumn{7}{c}{All eligible cases}&\multicolumn{4}{c}{No overlap}\\
+\cmidrule(lr){2-8}\cmidrule(l){9-12}
+Checkpoint & Blank & Paired & Rebuilt & Mirror & Moved & BG & Diff. & $N'$ & Rebuilt & Moved & BG}
+\medskip
+\stable{patchci}{lrrrrrr}
+{\textbf{Mean differences in recall at 20\% review.} The last row subtracts the moved gain over its background from the rebuilt gain over the blank. Entries are in percentage points with paired 95\% intervals on all eligible cases.}
+{&\multicolumn{3}{c}{SCAM}&\multicolumn{3}{c}{RTA-100-Triplet}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Comparison & Gain & Word & Object & Gain & Word & Object}
+}
+
+\paragraph{Extracting a patch.}
+We bound all pixels where any 8-bit channel of $B$ and $P$ differs by at least 12, then add two pixels on each side within the image. The threshold was chosen for nonempty coverage before scoring. The resulting crops retain 99.44\% and 99.78\% of the total absolute channel change. Rebuilding on $B$ discards residual differences outside this box.
+\newpage
+\paragraph{Changing the location.}
+A crop ending at exclusive coordinates $(x_1,y_1)$ moves to origin $(512-x_1,512-y_1)$. Median displacements are 161 and 213 pixels. Boxes overlap in 157 and 118 scenes, including one unmoved case on SCAM. Moving the crop also changes local contrast, seams and object occlusion, even though the pasted pixel values are preserved.

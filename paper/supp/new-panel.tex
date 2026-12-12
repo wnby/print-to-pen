@@ -1,0 +1,21 @@
+\suppage{Can the first panel tell us how to spend the next call?}{
+\sfig{new-panel}{\textbf{Which rule travels?} Each cell gives failure recall (\%) at $N+32K$ calls on one encoder. Dark outlines follow the same choice across panels. The earlier results average the Box and Fit layouts of the same scans. The new panel uses Fit. All four rules and all six advance choices use the same budget within a row.}
+\smallskip
+\stable{advance}{lrrrrl}
+{\textbf{Decisions before the new test.} Mean recalls (\%) on the earlier photos, with one choice per encoder. We use the unrounded maximum and break ties from left to right.}
+{Checkpoint & Blank & First & Print & Tier & Chosen}
+\smallskip
+\renewcommand{\stablefont}{\footnotesize}
+\stable{secondhits}{lrrrrrrrrr}
+{\textbf{New photographs and scans.} $N$ is the number of correct blanks on this checkpoint, $K=\lceil N/5\rceil$ and $F$ counts failures in $32N$ eligible tests. Expected hits include fractional allocations. Each column spends the listed calls, after blank checks.}
+{&&&&&\multicolumn{5}{c}{Handwritten failures found}\\
+\cmidrule(lr){6-10}
+Checkpoint & $N$ & $K$ & Calls & $F$ & Blank & First & Print & Tier & Pick}
+}
+\paragraph{A second panel.}
+We sample 24 photographs for each of 32 new Caltech 101 classes. Each class appears twice with each of 12 new words. We \href{\repo/releases/tag/second-lists-v1}{published the lists} before obtaining the 384 CVL scans from writers 0182--0213. Photo bytes, classes, words and writer IDs are disjoint across panels. All four change together. The scans produce 24,576 composites and 147,456 model responses.
+\newpage
+\paragraph{Pick.}
+The \href{\repo/blob/255ec75/results/second_choice.csv}{choices} use both earlier layouts. Blank spends all calls on handwriting. First tests one writer in full and ranks the rest by those margins. Print and Tier spend $N$ calls on printing. Tier prioritizes print errors and sorts each group by blank difficulty. Pick pays for the chosen rule.
+
+Three choices still win. For both models assigned Blank, Print now leads it by over ten points.

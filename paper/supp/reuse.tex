@@ -1,0 +1,31 @@
+\makeatletter
+\twocolumn[{\begin{@twocolumnfalse}
+\captionsetup{hypcap=false}
+\subsection{Can we recover the cost of print by using the same list again?}
+\label{app:O.3}
+\sfig{reuse}{\textbf{One model call buys one score.} (a) With ten eligible photos, print costs ten calls and leaves eight for four writers. Blank can spend all 18 on handwriting. First writer spends ten on W1 and eight on W2--W4. Each bar has capacity ten. Extra slots go to a uniform subset. Share ties uniformly given these quotas. (b) Average recall over six models. Within a model we pool hits and failures across all ordered panels of the indicated size.}
+\smallskip
+\renewcommand{\stablefont}{\footnotesize}
+\stable{reusecurve}{lrrrrrr}
+{\textbf{Failure recall (\%) at a common allowance of $N+wK$ calls.} Each column varies how we spend the same allowance after eligibility is known. At $w=1$, both direct methods can afford to evaluate every handwritten version.}
+{Number of writers $w$ & 1 & 2 & 4 & 8 & 16 & 32}
+\smallskip
+\stable{reusefull}{lrrrrrrrrrrrrrr}
+{\textbf{All 32 writers.} Split the calls after ranking into a base per remaining writer $q$ and $e$ extra slots. For print, $q=K$ and $e=0$. First averages the 32 choices of first writer. At right we give the range and count print wins and ties. Bold marks print.}
+{&&&&\multicolumn{2}{c}{Blank}&\multicolumn{2}{c}{First}&\multicolumn{3}{c}{Recall (\%)}&\multicolumn{4}{c}{Vary the first writer}\\
+\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-11}\cmidrule(l){12-15}
+Model & $N$ & $K$ & Calls & $q$ & $e$ & $q$ & $e$ & Print & Blank & First & Low & High & Win & Tie}
+\smallskip
+\stable{reuseinterval}{lrrrrrr}
+{\textbf{Print gains in points at 32 writers.} For each axis recompute all allocations on the same 4,000 draws as in Supplement~\suppref{O.1}{writer-list}. Omit draws with any empty denominator. Wins count encoders favoring print.}
+{Contrast & Gain & Object 95\% & Omitted & Word 95\% & Omitted & Wins}
+\par\smallskip
+\end{@twocolumnfalse}}]
+\makeatother
+\paragraph{Where do the calls go?}
+We \href{https://github.com/wnby/print-to-pen/commit/7c0e926}{fixed these policies} before scoring the new photos. Print pays $N$ and ranks by $p$. Blank uses $b$ and pays nothing to rank. First scores all $N$ versions from a random writer, counts those failures and orders the rest by that writer's $h$. Unused calls expire. These are counts on fixed scores. We assign no cost to collecting the photos or scans.
+\newpage
+\paragraph{Averaging without simulation.}
+Sample $w$ writers without replacement. For First, each writer supplies the ranking with probability $1/32$. Each ordered pair contributes as first and other with probability $(w-1)/(32\cdot31)$. Divide expected hits by $wF/32$.
+
+Mean recall favors print at 16 and 32. At 32 both word intervals span zero.

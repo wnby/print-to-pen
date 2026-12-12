@@ -1,0 +1,31 @@
+\makeatletter
+\twocolumn[{\begin{@twocolumnfalse}
+\captionsetup{hypcap=false}
+\subsection{How many of the printed scores do we need?}
+\label{app:N.2}
+\renewcommand{\stablefont}{\footnotesize}
+\stable{coverage}{lrrrrrrrrrrrrrr}
+{\textbf{Keep the number of handwritten reviews fixed.} Start with $N$ correct blanks, $K$ review slots and $F$ failures. Request $m$ printed scores for the lowest blank margins. Round each coverage up. Review the $K$ lowest printed margins among those $m$. At zero coverage use the blank ranking. $D$ is the fewest extra blank-ranked reviews needed to match or exceed the expected hits. For $D>0$, print wins at equal spend if a review costs more than $m/D$ print calls.}
+{&&&&\multicolumn{5}{c}{Recall (\%) by print coverage}&\multicolumn{3}{c}{40\% printed}&\multicolumn{3}{c}{100\% printed}\\
+\cmidrule(lr){5-9}\cmidrule(lr){10-12}\cmidrule(l){13-15}
+Encoder & $N$ & $K$ & $F$ & 0 & 40 & 60 & 80 & 100 & $m$ & $D$ & $m/D$ & $m$ & $D$ & $m/D$}
+\smallskip
+\stable{reviewci}{llrrr}
+{\textbf{Differences in recall at the same $K$ (points).} The 40\% policy finds 58.14\% and 53.31\% of failures on average. For each of 4,000 draws per grouping, recompute $N$, $K$, $m$ and the denominator for each model. The same label counts apply across methods and models. The interval crossing zero on RTA does not establish equivalence to a full pass.}
+{Data & Comparison & Change & Word 95\% & Object 95\%}
+\smallskip
+\stable{matched}{lrrrrrrr}
+{\textbf{Give the blank ranking more reviews.} Mean recall of each printed rule minus blank recall at the same expense (points). Columns give the assumed price $c$ of a review in units of one print score. Each row has a different allowance, $m+cK$. The final column keeps $K$ fixed. Supplement~\suppref{N.3}{allowance} uses one allowance across rows.}
+{Print coverage (\%) & 1 & 2 & 5 & 10 & 20 & 50 & Limit}
+\par\smallskip
+\end{@twocolumnfalse}}]
+\makeatother
+\paragraph{Which scores matter?}
+We \href{https://github.com/wnby/print-to-pen/commit/65ccc3d}{added this test} after seeing the full scores. Order blank ties by ID and share the last print tie uniformly. No original gate splits a tie. Failures outside the gate count in $F$.
+
+In resampling, we sort stored print scores once and give excluded rows zero weight. Sorting only requested cases in each expanded draw gives identical recalls.
+\newpage
+\paragraph{Break-even price.}
+For $c>0$, blank can buy $\lfloor m/c\rfloor$ extra reviews, capped by the pool size. Its expected hits never decrease. When $D>0$, print wins exactly for $\lfloor m/c\rfloor<D$, or $c>m/D$. It cannot win if $D=0$.
+
+On SCAM, B/32 finds 162 failures with 454 prints and 227 reviews. Blank needs 274 reviews. Thus $D=47$ and $c$ must exceed $454/47$.

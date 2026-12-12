@@ -1,0 +1,20 @@
+\suppage{Cost and stability of the first split}{
+\renewcommand{\stablefont}{\footnotesize}
+\stable{split}{lrrrrrrrrrrrr}
+{\textbf{Choosing a first split, then refining to one bin.} The first six columns count decisions per eligible case beyond the blank. Source and Best start at the least costly setting on the other collection and target, respectively. Ties favor higher opacity. Bold marks the 32-case sample averaged over 256 draws. Save is the percentage reduction in calls relative to Full. Rounds count sequential requests before batching. Gap is the mean absolute recall change (points), bounded by $100V/F$.}
+{&\multicolumn{6}{c}{Queries per case}&\multicolumn{2}{c}{Sample cost}&\multicolumn{4}{c}{Failure recall (\%) and change (pp)}\\
+\cmidrule(lr){2-7}\cmidrule(lr){8-9}\cmidrule(l){10-13}
+Checkpoint & Full & 50\% & 25\% & Source & Best & Sample & Save & Rounds & Full & Sample & Gap & $100V/F$}
+\medskip
+\stable{splitcontrol}{llrrrrrrrrrr}
+{\textbf{Sample size and rank adjustment.} We report averages over 256 draws per checkpoint, then across checkpoints in each panel. Plain uses rank $\lceil aK/N\rceil$ in place of Eq.~\eqref{eq:tail}. Q is cost per case. Flag and Prefix give the percentage of draws starting below 32 with fewer than $K$ actual flags and fewer than $K$ cases in the full-first prefix, respectively.}
+{&&\multicolumn{5}{c}{SCAM}&\multicolumn{5}{c}{RTA-100-Triplet}\\
+\cmidrule(lr){3-7}\cmidrule(l){8-12}
+Panel & $a$ & Q & Save & Flag & Prefix & Gap & Q & Save & Flag & Prefix & Gap}
+}
+
+\paragraph{Replay.}
+We log the sampled indices, first split and number of distinct queries. A separate program reconstructs the paths from each case's bin to check the requested sets, costs and all recall differences.
+\newpage
+\paragraph{Where the guarantee ends.}
+The rank adjustment limits an event that can lead to many extra queries. It does not minimize cost. An extra round of queries can outweigh the benefit of a smaller batch on a high-latency interface.

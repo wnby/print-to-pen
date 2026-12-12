@@ -1,0 +1,21 @@
+\suppage{How many decisions buy a better review set?}{
+\sfig{queries}{\textbf{Recall and query cost at 20\% review.} Solid lines trace zero to five splits after full opacity. Hollow markers use a single pilot setting. Stars use 32 cases to start refinement (filled for six, open for three). Costs include pilot queries and exclude the shared blank test. We average 256 pilot draws per checkpoint, then average checkpoints.}
+\medskip
+\stable{cost}{llrrrrrrrrrrrr}
+{\textbf{Varying depth at 20\% review.} R denotes failure recall (\%) and Q counts mean additional decisions per eligible case. Depth zero uses only the full flag. Later depths refine ties only when they straddle the quota.}
+{& &\multicolumn{2}{c}{0 splits}&\multicolumn{2}{c}{1 split}&\multicolumn{2}{c}{2 splits}&\multicolumn{2}{c}{3 splits}&\multicolumn{2}{c}{4 splits}&\multicolumn{2}{c}{5 splits}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(lr){11-12}\cmidrule(l){13-14}
+Panel & Data & R & Q & R & Q & R & Q & R & Q & R & Q & R & Q}
+\medskip
+\stable{budgets}{llrrrrrrrrrrrr}
+{\textbf{Varying the review fraction with five splits.} The columns specify how many handwritten cases may be reviewed. Q counts queries on digital inputs. The shared blank test is excluded from both tables. RTA denotes RTA-100-Triplet.}
+{& &\multicolumn{2}{c}{5\%}&\multicolumn{2}{c}{10\%}&\multicolumn{2}{c}{20\%}&\multicolumn{2}{c}{40\%}&\multicolumn{2}{c}{60\%}&\multicolumn{2}{c}{80\%}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(lr){11-12}\cmidrule(l){13-14}
+Panel & Data & R & Q & R & Q & R & Q & R & Q & R & Q & R & Q}
+}
+
+\paragraph{Why a larger budget may use fewer queries.}
+When the full-positive block fits the quota, every positive enters. Under the specified rule, negatives then share any remaining slots. There is no reason to distinguish among positives. This accounts for the return to a single decision for large budgets, even if the search permits more splits.
+\newpage
+\paragraph{Live audit of the callback.}
+For B/32 we removed handwritten bytes before decision making and encoded all labels again. The selector received only the indices of eligible items and a binary callback. After 2,162 blank calls, search requested 2,818 and 3,245 further decisions. Pilot draw zero requested 1,454 and 1,293. The program recorded all answers before consulting the saved grid.

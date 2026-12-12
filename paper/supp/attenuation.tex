@@ -1,0 +1,25 @@
+\suppage{Attenuation and transfer between collections}{
+\sfig{sweep}{\textbf{The same weight in two different places.} Each marker averages \Rtwenty{} over six models. The solid line uses $b+\alpha(p-b)$ in steps of 0.1. The dashed line connects the five observed input weights at multiples of 0.25. Labels show the two midpoint results. The curves share the same endpoint scores by construction.}
+\medskip
+\stable{fits}{lrrrrrrrrrr}
+{\textbf{Source fits.} The heading names the evaluation collection. $n_s$ is the number of eligible cases on the other collection. $\alpha$ is the least-squares coefficient. For the separate logistic model, $\beta_b,\beta_p,\beta_0$ multiply $b,p,1$ in the linear predictor after reversing the source standardization. Full coefficients are stored in \texttt{transfer.csv}.}
+{&\multicolumn{5}{c}{Evaluate on SCAM}&\multicolumn{5}{c}{Evaluate on RTA-100-Triplet}\\
+\cmidrule(lr){2-6}\cmidrule(l){7-11}
+Checkpoint & $n_s$ & $\alpha$ & $\beta_b$ & $\beta_p$ & $\beta_0$ & $n_s$ & $\alpha$ & $\beta_b$ & $\beta_p$ & $\beta_0$}
+}
+
+\paragraph{Weight fitting.}
+Write $d_i=p_i-b_i$ and $e_i=h_i-b_i$ on eligible source cases. The single coefficient minimizing $\sum_i(e_i-\alpha d_i)^2$ over $[0,1]$ is
+\[
+\widehat\alpha=\min\left(1,\max\left(0,\frac{\sum_i d_i e_i}{\sum_i d_i^2}\right)\right).
+\]
+The target receives one coefficient for an entire checkpoint. This fit minimizes source squared error in margin space. Recovering failures near a particular rank cutoff is a different objective.
+
+\paragraph{Hindsight check.}
+Among the displayed fixed score weights, mean recall on SCAM is highest at 0.9 (60.46\%) and on RTA at 0.8 (54.47\%). These choices use the evaluation curves. The main comparison was fixed at 0.5 against 1.0 before scoring.
+\newpage
+\paragraph{Source classifier.}
+Logistic regression estimates the probability of a negative handwritten margin from two standardized features. The decision score increases with the linear predictor. Ranking therefore uses the largest value of $\beta_b b+\beta_p p+\beta_0$ first. The intercept cancels when ordering two cases within a checkpoint. A new model is fitted for each target collection, checkpoint and prompt setting.
+
+\paragraph{What the curves resolve.}
+At 25\% opacity the image blend already gives 60.6\% and 54.8\% mean recall. At the same weight a linear blend of endpoint scores need not approximate the encoder response. A curve that is nearly flat in average recall can still change which individual failures enter the review set. All sampled image margins and fitted source weights are retained so that these orderings can be inspected directly.

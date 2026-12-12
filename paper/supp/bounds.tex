@@ -1,0 +1,33 @@
+\suppage{Two ways to use an unlabeled sample}{
+\sfig[.95\textwidth]{first-split}{\textbf{Why the first question matters.} OpenAI B/32 at 20\% review. Each blue point fixes one starting opacity. Shading marks fewer than $K$ flags. Costs exclude the shared blank check. The diamond includes all sample queries in one direct run. Its height above the curve reflects queries that could not be reused.}
+}
+\paragraph{One opacity for all cases.}
+Draw $a$ cases uniformly without replacement. Probe all $a$ at full opacity and at five midpoints of $(0,32]$. At each split lower the upper endpoint if at least 20\% choose the word. Otherwise raise the lower endpoint. Choose the tested flag rate closest to 20\%, favoring higher opacity on ties. One query per remaining case brings the total to $N+5a$.
+
+\paragraph{When is one decision enough?}
+Let $W$ be the cases flagged at some fixed index $j$, $M_j=|W|$, and $T=\{i:z_i\le j\}$ the corresponding prefix of the full-first order. Define $E_j=|W\mathbin{\triangle}T|$. With uniform ties, single-setting recall $R_j$ satisfies
+\begin{equation}
+|R_j-R_{\rm search}|\le
+\min\left(1,\frac{|M_j-K|+E_j}{F}\right).
+\label{eq:bound}
+\end{equation}
+For the single-choice and search inclusion vectors $u,v$, both sums equal $K$. The difference in expected hits is at most $\|u-v\|_1/2$. Either all flags enter or all slots go to flags. Thus $\|u-\mathbf{1}_W\|_1=|K-M_j|$. Likewise $\|v-\mathbf{1}_T\|_1=|K-|T||$, since $T$ ends at a bin boundary. The indicator vectors differ on $E_j$ cases. The triangle inequality and $\big||T|-M_j\big|\le E_j$ give Eq.~\eqref{eq:bound}.
+
+\paragraph{The reversal bound can be tight.}
+With one slot, let case A choose the word only at index 1 and B at all indices from 2 onwards. Starting at 32 gives bins 33 and 2, selecting B. Starting at 1 selects A. If only A fails, recall changes by $V/F=1$.
+\newpage
+\paragraph{Choosing a starting point for refinement.}
+Sort by full-first bin with a fixed tie order. Draw $1\le a\le N$ cases uniformly without replacement. The count $X$ from the first $K-1$ is hypergeometric. Empty sums and out-of-range binomial terms are zero. Choose the smallest $r\in\{1,\ldots,a+1\}$ with
+\begin{equation}
+\Pr(X\ge r)=
+\frac{\sum_{s=r}^{a}\binom{K-1}{s}\binom{N-K+1}{a-s}}
+{\binom{N}{a}}\le 0.10.
+\label{eq:tail}
+\end{equation}
+For $a=32$ this gives $r=10$ in every tested pool. If $r=a+1$, use $j=32$. Otherwise take the $r$-th smallest sampled full-first bin, capped at 32. If $j<32$ and its population prefix contains fewer than $K$ cases, at least $r$ sampled cases are among the first $K-1$. This event has probability at most 0.10. Monotone paths give identical prefixes and flag sets. With reversals the counts can differ. We measure both. At 32, too few flags end the search directly.
+
+\paragraph{Implementation.}
+To find the sampled bin, keep the child containing rank $r$ until one bin remains. In particular, an exact fit still requires locating its last bin. To select cases from the entire pool, ask first at $j$, using cached answers where available. Continue with integer floor midpoints until an exact fit or a single bin remains. Index 33 is never queried.
+
+\paragraph{Direct check.}
+Starting at indices 19 and 2 in one OpenAI B/32 run, we used 2,369 and 1,298 decisions in addition to 2,162 blank checks. All 5,829 answers agreed with the dense grid. Recall was 55.62\% and 44.16\%, compared with 55.71\% and 44.16\% for the full-first search.

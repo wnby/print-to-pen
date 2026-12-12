@@ -1,0 +1,23 @@
+\suppage{How many answers must an exact selector know?}{
+\renewcommand{\stablefont}{\footnotesize}
+\stable{verified}{lrrrrrrrrrrrr}
+{\textbf{Costs of exact agreement.} Means over 256 draws with $a=32$. The first three columns count decisions per eligible case for full-first, a minimum certificate and the \textbf{exact filter}. Save is the percentage reduction from full-first. Rnds counts sequential requests. The next four columns give percentages of draws starting at 32, falling back, exceeding $Q$, and exceeding $Q+P_a+V$. The final columns show the original sampled split's cost, count of changed probabilities and total probability mass moved.}
+{&\multicolumn{5}{c}{Exact selection}&\multicolumn{4}{c}{Frequency (\%)}&\multicolumn{3}{c}{Sampled split}\\
+\cmidrule(lr){2-6}\cmidrule(lr){7-10}\cmidrule(l){11-13}
+Checkpoint & Full & Min. & Filter & Save & Rnds & At 32 & Back & Over & Tail & Cost & Changed & Mass}
+}
+\paragraph{A lower bound from the observed answers.}
+Fix a binary table. A certificate is a subset of entries forcing the same full-first inclusion vector for every completion. We adapt the Boolean certificate of Buhrman and de Wolf~\cite{buhrman} to procedures returning this vector exactly for every table and random seed. Fixing the seed makes each transcript a certificate. The bound need not apply to procedures that only draw a random review set. We compute the minimum in hindsight.
+
+\paragraph{One case.}
+To force its bin into a set $A$, charge zero at an allowed leaf and infinity at any other leaf. At a node with child costs $c_L,c_R$ and observed child $b\in\{L,R\}$, use
+\begin{equation}
+c=\min\{1+c_b,\ c_L+c_R\}.
+\label{eq:dp}
+\end{equation}
+Revealing the node's bit leaves only the observed child to certify. Without that bit, both children must work. Their opacity indices are disjoint, so their costs add. These alternatives exhaust the possibilities and each finite cost is attainable.
+\newpage
+\paragraph{Combining cases.}
+Case entries vary independently across completions. With a partial tie at bin $t$, every fractionally included case must stay tied with at least one other case. Varying a single row while fixing the others thus forces each such bin to equal $t$. Force every fully included case below $t$ and every excluded case above $t$. Sum the respective root costs. These conditions are also sufficient.
+
+For an integral cutoff with $K<N$, all selected bins must be strictly smaller than all excluded bins in every completion. Otherwise there is a different selection or a partial tie. Independence lets any selected row attain its largest possible bin together with any excluded row's smallest. Thus a single separating index exists. Minimize the summed costs of forcing the two sides over all gaps between the observed $K$-th and $(K+1)$-st bins. For $K=N$ the empty certificate suffices. This bound allows arbitrary unseen bits. The original sampled split can cost less because it permits different weights.

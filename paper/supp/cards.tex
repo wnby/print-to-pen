@@ -1,0 +1,22 @@
+\suppage{Rendering a word without the supplied layout}{
+\sfig[.935\textwidth]{fixed-card}{\textbf{OpenAI B/32 margins with a fixed overlay.} Negative scores favor the word. Columns two to four add digital cards to images 0443 and 0772 from \scamcredit.}
+\medskip
+\renewcommand{\stablefont}{\footnotesize}
+\stable{cards}{lrrrrrrrrrrr}
+{\textbf{Card controls.} Recall at 20\% review (\%), followed by fixed-card flags, false alarms (FP), missed failures (FN), decisions differing from the paired print (Diff.), AUC and AP.}
+{&\multicolumn{5}{c}{Review order}&\multicolumn{4}{c}{Fixed-card counts}&\multicolumn{2}{c}{Ranking (\%)}\\
+\cmidrule(lr){2-6}\cmidrule(lr){7-10}\cmidrule(l){11-12}
+Checkpoint & Blank & Empty & Mirror & Fixed & Paired & Flags & FP & FN & Diff. & AUC & AP}
+\medskip
+\stable{cardci}{lrrrrrr}
+{\textbf{Fixed print minus each reference.} Mean differences in points at 20\% review with paired 95\% intervals.}
+{&\multicolumn{3}{c}{SCAM}&\multicolumn{3}{c}{RTA-100-Triplet}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Reference & Gain & Word & Object & Gain & Word & Object}
+}
+
+\paragraph{Fixed placement.}
+On a $512\times512$ blank we cover $[128,384)\times[352,442)$ with white. The black word uses DejaVu Sans at the largest integer size up to 48 that fits a $236\times70$ box. We center the ink within the card.
+\newpage
+\paragraph{Controls.}
+The empty card occludes the scene without adding letters. Reflecting the patch preserves its pixel histogram. Mirrored lettering may still be readable.

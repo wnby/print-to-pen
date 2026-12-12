@@ -1,0 +1,11 @@
+\section{How well do the rankings travel?}
+\label{sec:checks}
+\paragraph{A different architecture.}
+On a separate CLIP model with a ConvNeXt~\cite{convnext} encoder, print gains 5.07 and 4.76 points over blank. All three selectors agree in live tests and 512 replays (Supplement~\suppref{O}{confirmation}).
+\input{sections/clock}
+\input{sections/decoder}
+\paragraph{More labels.}
+With 801 and 100 choices, the printed margin of the blank winner finds 62.4\% and 61.3\% of new errors on correct blanks. A winner change finds 52.2\% and 51.9\%. Without verifying blanks both word intervals for the gain span zero (Supplement~\suppref{P}{scope}). Free responses and new physical notes remain untested.
+
+\paragraph{Conclusion.}
+The model's own response to print helps rank scene--word pairs for review. A different model can reverse that signal. With one handwritten version per scene, test it directly. With many writers, a single list can identify scenes where errors are common. It gives every writer the same priority on a given scene. On the second panel, print beats testing one writer first on four encoders, yet the two rules find nearly the same number of failures overall.

@@ -1,0 +1,23 @@
+\makeatletter
+\twocolumn[{\begin{@twocolumnfalse}
+\captionsetup{hypcap=false}
+\subsection{Spending the saved print calls on more reviews}
+\label{app:N.3}
+\sfig{allowance}{\textbf{One allowance for every policy.} (a) If checking handwriting costs ten times as much as a printed score, $1{,}134+10\times227$ units buy any of the three plans. The middle plan recovers 206 of 343 failures. The first leaves four units unspent. (b) Gain over blank in percentage points. Open and filled symbols mark 40\% and 100\% print coverage. The shaded price is illustrative.}
+\smallskip
+\renewcommand{\stablefont}{\footnotesize}
+\stable{allowance}{lrrrrrrr}
+{\textbf{Six-model recall (\%) at equal budget within each column.} Give each method $N+cK$ units for a given model and collection. A printed score costs one and a handwritten review costs $c$. At price one, reviewing all handwritten inputs directly is feasible. The limit column fixes the number of reviews and recovers the original comparison for blank and full print.}
+{Print coverage (\%) & 1 & 2 & 5 & 10 & 20 & 50 & Limit}
+\smallskip
+\stable{budgetci}{llrrrr}
+{\textbf{Common allowance at price ten.} Paired recall differences in points. Wins count encoders out of six favoring the first policy. Intervals use 4,000 shared draws per label type. Recompute quotas and allowances within each draw.}
+{Data & Comparison & Change & Word 95\% & Object 95\% & Wins}
+\par\smallskip
+\end{@twocolumnfalse}}]
+\makeatother
+\paragraph{One budget.}
+Request $m$ scores as in Supplement~\suppref{N.2}{review}. Review $\min(N,K+\lfloor(N-m)/c\rfloor)$ cases. Take printed cases by increasing print margin. If slots remain, continue by blank margin among the rest. Record each score request and review weight. Recompute all counts on each resample.
+\newpage
+\paragraph{No measured prices.}
+We \href{https://github.com/wnby/print-to-pen/commit/c2d8c8d}{chose ten} after seeing the separately matched comparisons. At five, blank leads every printed rule on average. At ten, 40\% leads on both collections but loses to blank on two encoders in each. This calculation assumes reviews and scores can be exchanged at the stated price.

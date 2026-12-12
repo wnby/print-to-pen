@@ -1,0 +1,27 @@
+\begin{table}[t]
+\centering
+\caption{\textbf{Calls per case including handwriting.} Direct tests every $H$. Search, Filter and Sample include $K$ reviews. Filter matches Search exactly. Sample moves $\Delta=\tfrac12\sum_i|u_i^{\rm sample}-u_i^{\rm search}|$ slots. Means use 32 pilot cases for both rules.}
+\label{tab:certcost}
+\small
+\setlength{\tabcolsep}{2.1pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Panel, data & Direct & Search & Filter & Sample & $\Delta$\\
+\midrule
+\tablerows{certcost}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Can we keep every review probability?}
+Similar recall can hide changes to individual cases. Our \emph{Filter} exploits a property of the full-first tree. For $j\in\{1,2,4,8,16,32\}$, $z_i\le j$ exactly when the word wins at $j,2j,\ldots,32$. A zero at $j$ excludes the case from that prefix even if later responses reverse.
+
+Ask at $j$ first. Verify positives at $32,16,\ldots,2j$, dropping cases at the first loss. If more than $K$ survive, refine only these cases. As soon as at most $K$ remain, resume Search over all cases with cached answers. At $j=32$ run Search directly.
+
+To choose $j$, draw $1\le a\le N$ cases uniformly without replacement. Let $X$ count sampled cases among the first $K$ in a fixed tie order. Use the smallest positive rank $r$ with $\Pr(X\ge r)\le0.10$. Round the $r$-th sampled bin up to a power of two, capped at 32, to obtain $j$. For $r=a+1$, start at 32. The pilot uses $P_a\le6a$ queries (Supplement~\suppref{K}{exact}).
+
+\input{sections/guarantee}
+
+Filter queries each case at $j$ or has already paid for that answer during the pilot. Thus $Q_f+K\ge N+K$. Filter can save work when computing the Search allocation. Direct evaluation still costs less and recovers every failure.
+
+Table~\ref{tab:certcost} compares total calls. Across 18,432 replays no probability changed. With $a=32$, Filter uses fewer queries than Search on average in 14 of 18 pools. Table~\suptab{S17}{verified}{certificate} also gives the fewest answers that certify this allocation against all completions of the response table~\cite{buhrman}.

@@ -1,0 +1,12 @@
+\section{Related work}
+\paragraph{Objects and lettering.}
+CLIP compares images to class descriptions~\cite{clip}. A written class name can outweigh the pictured object~\cite{goh}. Proposed remedies include separating visual and written concepts by projection~\cite{mater}, comparing a view with its reflection~\cite{mirror}, learning a prompt prefix~\cite{defense} and ablating attention heads~\cite{hufeiclr}. We keep the model fixed and ask how to distinguish likely handwritten failures from the false alarms that printing produces.
+RIO-Bench~\cite{rio} pairs object and text questions on the same scene. We always ask for the object. A correct choice here need not imply that the model read the note.
+\paragraph{What transfers?}
+Westerhoff et al.~\cite{scam} report confusion matrices for synthetic and handwritten words on matched scenes (their Table~3). This pairing captures agreement on individual cases that aggregate accuracies can hide~\cite{geirhos}. Even identical confusion matrices permit opposite rankings within the flagged set. Wang et al.~\cite{multi} use visual class probability to prioritize images when assigning attack words. Our word and its placement are fixed by the photograph. We test how much print adds beyond initial difficulty, including within groups sharing a word.
+
+\paragraph{Which cases to test?}
+Simple confidence scores can be competitive in neural network test prioritization~\cite{weiss}. ViLU predicts failures from visual and textual features~\cite{vilu}. Here querying the handwritten input would reveal the outcome directly. We rank images using two edits of that input. For a new model, tinyBenchmarks~\cite{tinybench} uses past responses to select cases for estimating aggregate performance. A list rich in individual failures may be useful here even if it estimates average performance poorly.
+
+\paragraph{Graded probes.}
+Cheng et al.~\cite{eccvty} vary properties including text opacity. CNS-Bench~\cite{cns} locates failures under graded image changes. HopSkipJumpAttack~\cite{hsja} uses binary search to approach decision boundaries. We allocate queries across many fixed paths between edits. A case can leave the search once its review probability is known, even if its exact crossing point remains unresolved.

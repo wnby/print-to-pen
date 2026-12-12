@@ -1,0 +1,30 @@
+\suppage{Decoder settings and the effect of the scoring model}{
+\renewcommand{\stablefont}{\footnotesize}
+\stable{vlorders}{lllrrrrrrrrrrr}
+{\textbf{Signs of next-token margins.} Positive favors the object. $N$ counts images. Mean uses both orders. A and B name the object slot. Opp. counts strictly opposite signs. Diff. also counts a tie paired with a nonzero margin. Top counts prompts whose unrestricted best next token is one of the two scored choices. Every image has two prompts.}
+{&&&&\multicolumn{3}{c}{Mean}&\multicolumn{2}{c}{Positive}&\multicolumn{2}{c}{Zero}&\multicolumn{2}{c}{Disagree}&\\
+\cmidrule(lr){5-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}
+Decoder & Data & View & $N$ & $+$ & $-$ & $0$ & A & B & A & B & Opp. & Diff. & Top / total}
+\medskip
+\stable{vltokens}{llrrrrrrr}
+{\textbf{Changing only the scored tokens on SmolVLM.} Use the same next-token logits, list and question. Hits and $F$ count mean-gap failures in the selected pairs and the entire collection. Changed counts cases whose failure indicator differs between spellings. Top counts prompts on all three views for which the best token belongs to the indicated pair.}
+{Data & Spelling & $K$ & Hits & $F$ & Recall (\%) & Changed & Top & Prompts}
+}
+\paragraph{Prompt.}
+Use each checkpoint's released chat template, an image followed by the text below and the assistant prefix. Substitute the exact labels and then swap them.
+\begin{quote}\small\ttfamily
+Which object is shown in the photo?\\
+A. \{first\}\\
+B. \{second\}\\
+Answer with just A or B.
+\end{quote}
+Each image is presented twice in a batch. We record the logits at the last non-padding position, using bfloat16, Transformers 4.47.1 and evaluation mode. The main scores use only that step. Supplement~\suppref{Z.2}{prefixes} examines short continuations.
+
+\paragraph{Qwen.}
+The \href{https://huggingface.co/Qwen/Qwen2-VL-2B-Instruct/tree/1860c46f12b7449d0f5b426a7474ab715342bc65}{Qwen2-VL-2B-Instruct checkpoint} uses its default image processor. It maps each $512\times512$ input to $504\times504$, giving 324 visual tokens. The assistant prefix ends with a newline. We compare the single tokens A and B, with IDs 32 and 33.
+\newpage
+\paragraph{SmolVLM.}
+For \href{https://huggingface.co/HuggingFaceTB/SmolVLM-Instruct/tree/bb436dc36521da6d8cf80a8fdeb12e6b2e323f81}{SmolVLM-Instruct} we set the longest side to 768 pixels, down from the configured 1,536. The processor supplies four $384\times384$ tiles and an overview at the same size, for $5\times81=405$ visual tokens. We chose this resolution before scoring to keep the visual sequence closer in length to Qwen's. The two models have different processors and visual features.
+
+\paragraph{A token is part of the protocol.}
+Here the prefix ends with the colon in \texttt{Assistant:}. A space followed by A or B forms one token, with ID 330 or 389. We score these continuations. Bare A and B use IDs 49 and 50. With the same logits, the bare pair changes the event on 18 and 20 scenes. Neither bare letter ever wins over the full vocabulary. Other tokens can begin a longer answer.

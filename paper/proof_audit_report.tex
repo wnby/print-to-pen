@@ -1,0 +1,70 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,booktabs,tabularx,xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Print to Pen - Proof audit},pdfauthor={wu hao yang}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\aside}[3]{\par\begingroup\setlength{\fboxsep}{7pt}\colorbox{#1!9}{%
+  \parbox{\dimexpr\linewidth-14pt\relax}{\textcolor{#1!54!black}{\textbf{#2}}\quad #3}}\par\endgroup}
+\begin{document}
+{\small PRINT TO PEN\hfill TECHNICAL NOTE \ / \ ARIS PROOF CHECK}\\[7pt]
+{\LARGE\bfseries What if the sample is too small?}
+
+The sampled first split uses an upper order statistic. This note records a correction to its definition and the limits of the probability guarantee.
+
+\begin{tabularx}{\linewidth}{@{}llllX@{}}
+\toprule
+Obligation & Status & Severity & Issue & Resolution\\
+\midrule
+H & Unclear & Minor & Rank outside sample & Use full opacity at saturation\\
+D, F, T, S, B, V & Checked & --- & No open gap & Retain the finite-pool assumptions\\
+\bottomrule
+\end{tabularx}
+\aside{red}{Original definition}{Pick the smallest rank $r$ with $\Pr(X\ge r)\le 0.1$, then use the $r$-th sampled bin. This leaves open what to do when every available rank has tail probability exceeding 0.1.}
+\aside{orange}{Counterexample}{With $N=2$, $K=2$ and sample size $a=1$, exactly one population item belongs to the first $K-1$. Thus $\Pr(X\ge 1)=1/2$. The required rank is 2, yet only one case was sampled.}
+\aside{green}{Revised rule}{Use $1\le a\le N$ and ranks $1,\ldots,a+1$. For $r=a+1$ start at full opacity. Otherwise start at the $r$-th sampled full-first bin capped at 32. The released code already implemented this branch.}
+
+{\large\bfseries Why the bound holds}
+
+Fix a total order by full-first bin, including a deterministic order within ties. Sample $a$ items uniformly without replacement. Let $X$ count sampled items among the first $K-1$. Marking those $K-1$ items and counting possible samples gives
+\[
+ \Pr(X\ge r)=\binom{N}{a}^{-1}
+  \sum_{s=r}^a\binom{K-1}{s}\binom{N-K+1}{a-s}.
+\]
+Out-of-range terms and the empty sum are zero. A rank satisfying the criterion always exists because the tail vanishes at $a+1$.
+\aside{blue}{Key implication}{If the chosen split is below 32 and the population prefix through this bin has fewer than $K$ cases, it contains at least $r$ sampled items among the first $K-1$. This event implies $X\ge r$. Saturation chooses 32 and cannot trigger the event.}
+\aside{yellow}{Scope}{A prefix equals the observed flag set on monotone paths. The bound alone gives no guarantee for arbitrary reversals, prediction quality, query savings or elapsed time.}
+
+For all 18 measured checkpoint--collection pairs and $a=32$, the rule chooses rank 10. The clarification changes no measured result. A fresh second internal model review found no remaining proof gap in the stated scope. Semantic review remains provisional.
+\newpage
+{\small PRINT TO PEN\hfill TECHNICAL NOTE \ / \ ARIS PROOF CHECK}\\[7pt]
+{\LARGE\bfseries What exactly must an exact procedure return?}
+
+Suppose a reviewer has one slot for two cases. If both are tied, a fair coin can determine which case to inspect. Computing the inclusion probabilities and drawing a single case are different tasks. Each may require a different number of answers.
+
+\aside{red}{Ambiguity}{Saying that each always-exact procedure must reveal a certificate leaves the output unspecified. A sampler can sometimes preserve the correct distribution with a transcript that does not determine the full vector of probabilities.}
+\aside{orange}{Two-case example}{Ask case A at full opacity. If the word wins, use ordinary full-first selection. If it loses, A has the last bin, 33. Toss a fair coin. On tails, select B immediately. On heads, ask B at full opacity and select A if the word loses, B otherwise.}
+
+If A and B both have bin 33, each is selected with probability $1/2$. If only A has bin 33, B is always selected. In the tails branch, the single observation about A is consistent with two different target vectors,
+\[
+  (1/2,1/2) \qquad\text{and}\qquad (0,1).
+\]
+Returning B in that branch is valid for the sampler. Producing the vector on the two-negative input requires at least two answers. Either unknown full-opacity bit could alter the result.
+
+\aside{green}{Revised statement}{For every table and every fixed random seed, the procedure must output the full vector of inclusion probabilities exactly. Any completion of the unqueried entries that matches the transcript would induce the same output. The transcript is therefore a certificate for that vector.}
+
+{\large\bfseries Computing the bound}
+
+For one row, consider forcing its full-first bin into an allowed set. A leaf costs zero inside the set and infinity outside. At an internal node, either reveal its bit and certify the observed child, or certify both children without revealing the bit. The two subtrees use disjoint query indices. Take the less costly option.
+
+With a fractional tie, changing one tied row alone must preserve its fractional weight. It must stay at the same bin as the other tied rows. All included and excluded rows must stay on their respective sides. An integral cutoff requires a strictly separating gap. Independence of unseen entries permits combining the worst selected row and best excluded row, so a single gap must work simultaneously. Minimize the summed row costs over possible gaps. Reviewing everyone needs zero observations.
+
+\aside{blue}{Consequence}{For fixed answers, the exact filter preserves every full-first review probability. It can leave a positive gap to this hindsight lower bound. No part of the calculation promises a faster wall clock or identical random draws from a tied group.}
+
+Two additional internal reviews examined these arguments. The second found no open mathematical error after clarification. The clarification changes no measured cost or weight.
+\end{document}

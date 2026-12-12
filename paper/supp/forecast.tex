@@ -1,0 +1,21 @@
+\suppage{Can six encoders anticipate errors by a new decoder?}{
+\renewcommand{\stablefont}{\footnotesize}
+\stable{vlforecast}{lllrrrrrrrrr}
+{\textbf{Recall on all scenes (\%).} Lists were fixed before either test. Review $K$ of $N$ pairs. $F$ counts new errors across all $N$. Mean averages signed margins. A and B fix the object slot. Count uses the number of earlier models with a new error. Rank uses their mean rank. Uniform gives random review in expectation.}
+{&&&&&& \multicolumn{2}{c}{Baselines} & \multicolumn{2}{c}{Printed history} & \multicolumn{2}{c}{Handwritten history}\\
+\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(l){11-12}
+Decoder & Data & Slot & $N$ & $K$ & $F$ & Uniform & Blank rank & Count & Rank & Count & Rank}
+\smallskip
+\stable{vlforecastci}{llllrrrrr}
+{\textbf{Paired recall differences in points.} Subtract Control from Test for the mean-margin event. W and O count omitted draws with no failures among 4,000 word and 4,000 object resamples.}
+{Decoder & Data & Test & Control & Change & Word 95\% & Object 95\% & W & O}
+\smallskip
+\stable{vlpairs}{lllrrrrrr}
+{\textbf{Which errors survive a swap?} The four order-specific counts partition the pairs. Mean uses the signed margin averaged over orders. Selected denotes the published print list.}
+{Decoder & Data & Pool & Pairs & Both orders & Only A & Only B & Neither & Mean}
+}
+\paragraph{Same cost, different evidence.}
+Only print rank was tested first. We evaluate the others on the completed record. On SCAM the print ranking finds 16 fewer Qwen errors than blank but five more SmolVLM errors.
+\newpage
+\paragraph{What varies?}
+Keep the historical scores and tie order fixed. Resample labels as in Sec.~3, repeat cases by cluster multiplicity and recompute the quota. These intervals describe sensitivity to case mix on two fixed models.

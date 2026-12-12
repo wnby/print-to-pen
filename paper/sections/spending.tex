@@ -1,0 +1,8 @@
+\subsection{What does a print score buy?}
+Printing the 40\% with the lowest $b$ and checking the first $K$ by $p$ recovers 58.14\% and 53.31\% of failures. On B/32 SCAM, this finds 162 in 681 calls. Printing every case finds 165 in 1,361. Direct testing finds all 343 in 1,134. Median times on one RTX 5060 are 2.74, 5.45 and 4.56 seconds, including handwriting (Supplement~\suppref{AA}{live-cost}).
+Suppose a review costs $c$ print calls. With $N+cK$ to spend and $c=5$, using every call on reviews in blank order wins on average. At $c=10$, printing 40\% gains 2.01 and 3.77 points over blank, while printing all loses 3.72 and 4.45. These prices are hypothetical (Supplement~\suppref{N.3}{allowance}).
+
+\paragraph{One score for 32 writers.}
+Each policy gets $N+32K$ calls. Print ranks once and checks $K$ photos per writer. First tests one writer in full and ranks the rest by those scores. On stretched scans Print beats First in mean recall (74.07\% vs.\ 71.36\%). First wins when we pool failures (52.50\% vs.\ 47.37\%).
+
+We chose each model's best rule across both layouts and published new rankings before obtaining scans. On 768 new photos with 32 new writers, these choices recover 73.02\% on average. Print reaches 76.05\% and First 71.67\%. Pooling all 12,665 failures narrows Print's lead over First to 0.45 points (Supplements~\suppref{AB}{new-panel}--\suppref{AC}{new-recall}).

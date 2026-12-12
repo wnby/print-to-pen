@@ -1,0 +1,29 @@
+\suppage{An exact filter for the full-first order}{
+\sfig{filter}{\textbf{Changing the order of the questions while preserving the answer.} OpenAI B/16 on SCAM, first 32-case draw. (a) Bars count all distinct queries by index, including 128 pilot calls. (b) Of 342 word wins at index 2, six fail verification at a higher index. The columns follow the filter's order. The remaining 336 cases compete for 229 slots. Both rules take 184 cases outright and share 45 slots among 152 tied cases.}
+}
+\paragraph{Which cases can we rule out?}
+Hold the table of binary responses fixed, with arbitrary reversals. Let $1\le K\le N$. In the full-first tree, every index $j$ in $\mathcal J=\{1,2,4,8,16,32\}$ lies on the leftmost branch. Hence
+\begin{equation}
+z_i\le j\quad\Longleftrightarrow\quad
+D_i(s)=1\text{ for all }s\in\mathcal J,\ s\ge j.
+\label{eq:conjunction}
+\end{equation}
+Taking a negative branch at any such node puts the case strictly above bin $j$. Taking every positive branch confines it to bins $1$ through $j$. This identity explains why a negative at a faint setting can sometimes replace several tests at darker settings.
+
+\paragraph{Choosing a filter.}
+Sample $1\le a\le N$ cases as in Eq.~\eqref{eq:tail}, now with $K$ marked cases in place of $K-1$. Use the smallest rank with tail probability at most $0.10$, allowing $a+1$. Locate the sampled full-first bin at that rank. Round it up to the smallest member of $\mathcal J$ at least as large. Use 32 for bin 33 or rank $a+1$. The pilot uses $P_a\le6a$ distinct queries. We keep its answers throughout.
+
+\paragraph{Algorithm.}
+At 32 run full-first immediately. Otherwise ask all cases at $j$. Keep only word wins. Test these survivors successively at $32,16,\dots,2j$, retaining only word wins after each test. Whenever the group has at most $K$ members, fall back to the original full-first rule on all cases, reusing every available answer. If more than $K$ survive all tests, run the original refinement on just this group within $(0,j]$. For $j=1$, share the quota uniformly among survivors.
+
+\newpage
+\input{sections/guarantee}
+
+\paragraph{Proof.}
+On fallback or at 32, equality of outputs follows from using the original rule with fixed answers. Otherwise Eq.~\eqref{eq:conjunction} leaves exactly the prefix $z_i\le j$. Its size exceeds $K$, so full-first traverses the same positive branches to $j$ and then makes the same refinement, including any partial tie.
+
+For cost, first ignore the pilot, adding at most $P_a$ afterward. Before any ancestor check, more than $K$ cases have passed every preceding ancestor. Full-first must therefore reach this node and ask at least these cases. Even on fallback, only the initial screen at $j$ can add queries, proving the first bound.
+
+On success, a case negative at $j$ costs one query, at most its full-first cost. For a case positive at $j$, full-first either reaches $j$ or rejects the case at a higher ancestor. The first case costs the same. The second costs one extra query and entails a reversal. The additional cost is at most $V$ before the pilot. Starting at 32 also satisfies this bound.
+
+Fix a tie order before sampling. Fallback requires $j<32$ and at most $K$ cases with $z_i\le j$, since an early stop leaves a superset of that prefix. Rounding up ensures at least the chosen rank of sampled cases lie in that prefix, hence in the first $K$. The probability of drawing that many from these $K$ cases is at most $0.10$. This proves the probability bound. The guarantee limits overhead. Actual savings depend on the response table.

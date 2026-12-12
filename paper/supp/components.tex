@@ -1,0 +1,27 @@
+\makeatletter
+\twocolumn[{\begin{@twocolumnfalse}
+\captionsetup{hypcap=false}
+\subsection{Which part of the printed ranking survives a change of model?}
+\label{app:Z.3}
+\sfig{components}{\textbf{Switching the source of the ranking.} Keep the same target failures, blank-correct pool and review quota. B uses blank difficulty, T puts print errors first and orders both groups by blank difficulty, and P uses the print margin. (a,b) Points give differences in recall. For the initial six encoders we average over individual transfers. For the decoders we combine ranks before scoring. (c) In each panel define loss as own minus borrowed. Positive diamonds indicate a larger loss in (a). Lines show 95\% word intervals. Axis ranges differ.}
+\smallskip
+\renewcommand{\stablefont}{\footnotesize}
+\stable{components}{lllrrrrrrrrr}
+{\textbf{Two changes to the same blank ranking.} All gains and losses are in percentage points. Other borrows scores from another model. Pairs averages gains over 30 directed pairs for the six encoders or six individual transfers to a decoder. Ranks combines the six lists into one for each rule. The paired contrast $D$ subtracts the second loss from the first before rounding. Its 95\% intervals use 4,000 draws per axis with no omissions.}
+{&&&\multicolumn{3}{c}{Flag priority (T $-$ B)}&\multicolumn{3}{c}{Score order (P $-$ T)}&\multicolumn{3}{c}{Loss difference}\\
+\cmidrule(lr){4-6}\cmidrule(lr){7-9}\cmidrule(l){10-12}
+Target & Rule & Data & Own & Other & Loss & Own & Other & Loss & $D$ & Word & Object}
+\par\smallskip
+\end{@twocolumnfalse}}]
+\makeatother
+\paragraph{Separating two decisions.}
+For one source both T and P take the same number of flags. They can differ only within a decision group. Together the two steps give $(T-B)+(P-T)=P-B$. We \href{\repo/blob/f76f47c/workflow/components.md}{defined this split} after seeing Table~\ref{stab:crossed} and added $D$ after inspecting both terms.
+
+\paragraph{A borrowed list.}
+Keep the old B and P lists. For T, rank all scenes on each encoder, sum midranks and break ties as in Supplement~\suppref{W}{handoff}. Restrict each list to the target pool. Only T is new. Combining ranks can mix flag groups. The Pairs rows avoid this ambiguity.
+\newpage
+\paragraph{Where the loss occurs.}
+Changing encoders on SCAM costs 5.38 points in the first step and 0.38 in the second. On RTA both losses are positive but their difference is less certain. The second step still helps on average. Its object intervals with borrowed scores are $[0.23,3.01]$ and $[0.14,3.10]$.
+
+\paragraph{One target at a time.}
+For Qwen's 231 SCAM slots the combined ranks find 101, 95 and 86 failures with B, T and P. Qwen's own scores find 116.33, 173 and 175.09 in expectation. On SmolVLM with RTA the two losses for combined ranks are nearly equal. The split depends on the choice of T.

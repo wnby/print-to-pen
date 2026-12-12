@@ -1,0 +1,66 @@
+{
+  "status": "completed",
+  "rounds": 11,
+  "review_agent_ids": [
+    "proof_first",
+    "proof_recheck",
+    "exact_proof",
+    "proof_core_recheck",
+    "proof_bounds",
+    "proof_final",
+    "proof_release",
+    "proof_allocation",
+    "proof_allocation_check",
+    "proof_revision",
+    "proof_cost"
+  ],
+  "reviewer_model": "gpt-6-astra",
+  "reviewer_reasoning": "ultra",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "fatal_fixed": 0,
+  "critical_fixed": 0,
+  "major_fixed": 0,
+  "minor_fixed": 7,
+  "counterexamples_found": 2,
+  "acceptance_gate": "PASS",
+  "issues": [
+    {
+      "issue": "Rank saturation for a sample of size a",
+      "resolution": "Rank a+1 maps to the full-strength first split."
+    },
+    {
+      "issue": "A transcript lower bound can be read too broadly",
+      "resolution": "Require the full inclusion vector for every table and seed. A sampler of one random set can have a shorter transcript."
+    },
+    {
+      "issue": "A fixed pair could query an entire second group at K=N",
+      "resolution": "Retain only the fixed first probe at that endpoint. All actual comparisons have K<N."
+    },
+    {
+      "issue": "The cost allowance was underspecified",
+      "resolution": "Specify the empirical mean from 256 draws in each target pool."
+    },
+    {
+      "issue": "The probability movement was abbreviated",
+      "resolution": "Define it locally as half the L1 difference in inclusion weights."
+    },
+    {
+      "issue": "A zero cost threshold can be outside the positive price domain",
+      "resolution": "State the price equality case only when the print count and extra slot count are both positive."
+    },
+    {
+      "issue": "Marginal tie uniformity can hide dependence on the assigned review quota",
+      "resolution": "Share each boundary tie uniformly conditional on the panel, the reference and the quotas."
+    }
+  ],
+  "effect_on_measured_outputs": "none",
+  "final_obligations_checked": 21,
+  "unresolved": 0,
+  "scope_by_review": {
+    "proof_release": 16,
+    "proof_allocation_check": 5,
+    "proof_revision": 16,
+    "proof_cost": 16
+  }
+}

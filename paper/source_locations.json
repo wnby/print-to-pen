@@ -1,0 +1,1127 @@
+{
+  "sources": {
+    "buhrman": {
+      "work": "buhrman",
+      "format": "pdf",
+      "url": "https://homepages.cwi.nl/~rdewolf/publ/qc/dectree.pdf",
+      "sha256": "7002019660c498b652611acf5cdbe264ea9c4a139f8f4da6e82e12822e5d9122",
+      "bytes": 328683,
+      "pages": 27
+    },
+    "cal101": {
+      "work": "cal101",
+      "format": "json",
+      "url": "https://data.caltech.edu/api/records/mzrjq-6wc02",
+      "sha256": "97559e6c639d2748694a284f895e8f3f9662a310624482ba1fbcfb8f5beb3294",
+      "bytes": 6914
+    },
+    "cherti": {
+      "work": "cherti",
+      "format": "pdf",
+      "url": "https://openaccess.thecvf.com/content/CVPR2023/papers/Cherti_Reproducible_Scaling_Laws_for_Contrastive_Language-Image_Learning_CVPR_2023_paper.pdf",
+      "sha256": "fdc4db557505d563d24a34f6830ba2b3bbbc6e70e4635a3300ff05998bdf92eb",
+      "bytes": 542854,
+      "pages": 12
+    },
+    "clip": {
+      "work": "clip",
+      "format": "pdf",
+      "url": "https://proceedings.mlr.press/v139/radford21a/radford21a.pdf",
+      "sha256": "2a4952960f350e50a3a4a847371b80b8aaa09ba82d1c2a8f6b30450e392a1fe4",
+      "bytes": 3526772,
+      "pages": 16
+    },
+    "clip-code": {
+      "work": "clip",
+      "format": "py",
+      "url": "https://raw.githubusercontent.com/openai/CLIP/d05afc436d78f1c48dc0dbf8e5980a9d471f35f6/clip/clip.py",
+      "sha256": "9540f200fbf8145479fa655382a56dab048d238cc698b9cbd8df3b6d86d3f1b6",
+      "bytes": 9644
+    },
+    "cns": {
+      "work": "cns",
+      "format": "pdf",
+      "url": "https://openaccess.thecvf.com/content/ICCV2025/papers/Dunkel_CNS-Bench_Benchmarking_Image_Classifier_Robustness_Under_Continuous_Nuisance_Shifts_ICCV_2025_paper.pdf",
+      "sha256": "9067f347ede0fb885e5bdab0bc2b612a793b90935b7b94747dab867e9443bf1e",
+      "bytes": 5956201,
+      "pages": 11
+    },
+    "convnext": {
+      "work": "convnext",
+      "format": "pdf",
+      "url": "https://openaccess.thecvf.com/content/CVPR2022/papers/Liu_A_ConvNet_for_the_2020s_CVPR_2022_paper.pdf",
+      "sha256": "a44372dee86112a63133aece66be864116e8cdba89e1bdd9462a8e6c5a48d101",
+      "bytes": 803600,
+      "pages": 11
+    },
+    "cvl": {
+      "work": "cvl",
+      "format": "pdf",
+      "url": "https://cvl.tuwien.ac.at/wp-content/uploads/2014/12/kleber-icdar132.pdf",
+      "sha256": "e048ed2afc682aac8ec3c6040224a58cb97193895406c4356bbe68a839a00852",
+      "bytes": 1014549,
+      "pages": 5
+    },
+    "dcp": {
+      "work": "dcp",
+      "format": "pdf",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/56332d41d55ad7ad8024aac625881be7-Paper-Datasets_and_Benchmarks.pdf",
+      "sha256": "f6ccd68841573043408b931f9ec0d236270e555366e26c14976c05d6517e066e",
+      "bytes": 1053321,
+      "pages": 21
+    },
+    "dcp-card": {
+      "work": "dcp",
+      "format": "md",
+      "url": "https://huggingface.co/laion/CLIP-ViT-B-32-DataComp.XL-s13B-b90K/raw/f0e2ffa09cbadab3db6a261ec1ec56407ce42912/README.md",
+      "sha256": "10fb3b0c75833fa72f545fc7d6c2b759f65bfb47b9661da4076e03bf385ebc78",
+      "bytes": 7411
+    },
+    "defense": {
+      "work": "defense",
+      "format": "pdf",
+      "url": "https://openaccess.thecvf.com/content/ICCV2023W/AROW/papers/Azuma_Defense-Prefix_for_Preventing_Typographic_Attacks_on_CLIP_ICCVW_2023_paper.pdf",
+      "sha256": "d4648d1e3ec771f265ab9d3477176712c6cbe3604afa4a9db5e6cfcb08f76e4f",
+      "bytes": 1391828,
+      "pages": 10
+    },
+    "eccvty": {
+      "work": "eccvty",
+      "format": "pdf",
+      "url": "https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/07650.pdf",
+      "sha256": "c1b11a570397d4a30c7823a60589983e5783feed457ec03ec63fc47846393ac2",
+      "bytes": 6254440,
+      "pages": 18
+    },
+    "floyd": {
+      "work": "floyd",
+      "format": "pdf",
+      "url": "https://people.csail.mit.edu/rivest/pubs/FR75a.pdf",
+      "sha256": "f51bde53afc9f329ae09b7e7fc84ea2b71b8847e7eef9304910e72d3b6ae1ef3",
+      "bytes": 692102,
+      "pages": 8
+    },
+    "geirhos": {
+      "work": "geirhos",
+      "format": "pdf",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2020/file/9f6992966d4c363ea0162a056cb45fe5-Paper.pdf",
+      "sha256": "b9ab834e09729117964f1061dcd6742a58593d3230af703f2b6b2cf989ed7b7d",
+      "bytes": 10036015,
+      "pages": 13
+    },
+    "goh": {
+      "work": "goh",
+      "format": "html",
+      "url": "https://distill.pub/2021/multimodal-neurons/",
+      "sha256": "af50de6107b03309c700a2c8ea54b490c508e61eeb7d1507a7978d1723285090",
+      "bytes": 117004
+    },
+    "goh-text": {
+      "work": "goh",
+      "format": "js",
+      "url": "https://distill.pub/2021/multimodal-neurons/index.bundle.js",
+      "sha256": "eb68492b9247e4f848ded675f9b211697729b998304c56050d8d06b1fa3752f6",
+      "bytes": 10923138
+    },
+    "hsja": {
+      "work": "hsja",
+      "format": "pdf",
+      "url": "https://arxiv.org/pdf/1904.02144",
+      "sha256": "a23d826916619a8eb64d6af18e5f8d1ec7cd0361565a3003716dcc430d9513c3",
+      "bytes": 4563118,
+      "pages": 18
+    },
+    "hufeiclr": {
+      "work": "hufeiclr",
+      "format": "pdf",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/0629ca3c96530300d12feab8b8a332ad-Paper-Conference.pdf",
+      "sha256": "3fe166b47a5a88476310a0cbead58be422386ce63e642a42a0d8e9eb31505bbc",
+      "bytes": 5797907,
+      "pages": 24
+    },
+    "mater": {
+      "work": "mater",
+      "format": "pdf",
+      "url": "https://openaccess.thecvf.com/content/CVPR2022/papers/Materzynska_Disentangling_Visual_and_Written_Concepts_in_CLIP_CVPR_2022_paper.pdf",
+      "sha256": "72fa6e0cee07c3490b20a53481848a91ffe49b276273ba69e302619489d1e4a4",
+      "bytes": 6468391,
+      "pages": 10
+    },
+    "mirror": {
+      "work": "mirror",
+      "format": "pdf",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/2bda52aca6d214904eceffbce50f2e8c-Paper-Conference.pdf",
+      "sha256": "f3a4ca16d2de7105cdeae9fb99032c7c786dd743312103f08790b027486c0f89",
+      "bytes": 8514556,
+      "pages": 24
+    },
+    "mmbench": {
+      "work": "mmbench",
+      "format": "pdf",
+      "url": "https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/00959.pdf",
+      "sha256": "f3b0017218b373f675a2b99fa9a704e20bfefcfec8cffdf0b6899d2b04512a2b",
+      "bytes": 3152495,
+      "pages": 17
+    },
+    "multi": {
+      "work": "multi",
+      "format": "pdf",
+      "url": "https://aclanthology.org/2025.naacl-long.626.pdf",
+      "sha256": "10c68e87ccb560b223238672690d58579a401da3952d3228e6e4c70095ef2d2c",
+      "bytes": 1886516,
+      "pages": 11
+    },
+    "openclip": {
+      "work": "openclip",
+      "format": "md",
+      "url": "https://raw.githubusercontent.com/mlfoundations/open_clip/1bf5d6a2703d465a4e8d9ffcd12a12daadd254ad/README.md",
+      "sha256": "45d1f2e36f2a0815b479b728bb7451767e0e0920852182fd6b48ebb1048fc5f3",
+      "bytes": 29578
+    },
+    "owen": {
+      "work": "owen",
+      "format": "pdf",
+      "url": "https://artowen.su.domains/reports/pbs2.pdf",
+      "sha256": "bb3484c7567d95892e63b7c9af1dc60f1c4075e00f7312355056fee17fcf958f",
+      "bytes": 1880587,
+      "pages": 29
+    },
+    "qwen": {
+      "work": "qwen",
+      "format": "pdf",
+      "url": "https://arxiv.org/pdf/2409.12191",
+      "sha256": "30bb0f6c9babf910295d6b7cd34b6f54824236f68782664c3c93fbf4803275d0",
+      "bytes": 35936325,
+      "pages": 52
+    },
+    "qwen-card": {
+      "work": "qwen",
+      "format": "md",
+      "url": "https://huggingface.co/Qwen/Qwen2-VL-2B-Instruct/raw/1860c46f12b7449d0f5b426a7474ab715342bc65/README.md",
+      "sha256": "74a9e36341dfd645f6dc4260c07d0ee21c4cf6122ac17033fd6cdc552d097f3d",
+      "bytes": 17431
+    },
+    "radix": {
+      "work": "radix",
+      "format": "pdf",
+      "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/AC5B356ED9A5EB4B305E7624260C1514/S0001867800004973a.pdf/analysis_of_swaps_in_radix_selection.pdf",
+      "sha256": "eec6ee9e20106cf3176d8f4fa80396a0a821da9b0f4f32a701c5826618a835b9",
+      "bytes": 184611,
+      "pages": 21
+    },
+    "rio": {
+      "work": "rio",
+      "format": "pdf",
+      "url": "https://arxiv.org/pdf/2512.11899",
+      "sha256": "03e9043b55dc426db0b3e2a367a0a720719b0d94d84c94d5d044efad751bc460",
+      "bytes": 8596209,
+      "pages": 39
+    },
+    "rta": {
+      "work": "rta",
+      "format": "md",
+      "url": "https://huggingface.co/datasets/zer0int/RTA-100-Triplet/raw/b2604d3693276c0f520f06eb57ff4e9501cbbdc6/README.md",
+      "sha256": "7572bc80f42e9fa2b50f2591b6d41e2e3b8fc3614e58fefea4e50d2a6ed14928",
+      "bytes": 10432
+    },
+    "scam": {
+      "work": "scam",
+      "format": "pdf",
+      "url": "https://data.mlr.press/assets/pdf/v03-4.pdf",
+      "sha256": "f550043549f0bda5a87f04f84f8127537734efafaf4169338fd2d75719606d25",
+      "bytes": 5759876,
+      "pages": 30
+    },
+    "scam-code": {
+      "work": "scam",
+      "format": "py",
+      "url": "https://raw.githubusercontent.com/Bliss-e-V/SCAM/3766c42c762c0ab61a946f46f609facf7205a8cc/main_vlm_openclip.py",
+      "sha256": "fb97d4c4fa0ff99285d5f5e5e52c175f0d2c042899ec116d22d95d91591014ae",
+      "bytes": 9208
+    },
+    "siglip2": {
+      "work": "siglip2",
+      "format": "pdf",
+      "url": "https://arxiv.org/pdf/2502.14786",
+      "sha256": "b840240c075aad94d46f739712c594cb6848d0bf0e5b516da5d8da7586ad6bb9",
+      "bytes": 623539,
+      "pages": 20
+    },
+    "siglip2-card": {
+      "work": "siglip2",
+      "format": "md",
+      "url": "https://huggingface.co/google/siglip2-base-patch16-224/raw/75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2/README.md",
+      "sha256": "39ac3705d62af9ffa1a14675b8ccb220a75f2d81acd530e564a3b1e3dfe418d8",
+      "bytes": 3375
+    },
+    "smol": {
+      "work": "smol",
+      "format": "pdf",
+      "url": "https://arxiv.org/pdf/2504.05299",
+      "sha256": "f7ce27035593961fdd6bf6b41c371ef3dddb926d7e417cf275752df869ca8569",
+      "bytes": 5070922,
+      "pages": 20
+    },
+    "smol-card": {
+      "work": "smol",
+      "format": "md",
+      "url": "https://huggingface.co/HuggingFaceTB/SmolVLM-Instruct/raw/bb436dc36521da6d8cf80a8fdeb12e6b2e323f81/README.md",
+      "sha256": "0ee7107b8bc6b45e3f7e3cdc660bb58a45d144d622ea17820436bf164b9398e2",
+      "bytes": 8998
+    },
+    "tinybench": {
+      "work": "tinybench",
+      "format": "pdf",
+      "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/maia-polo24a/maia-polo24a.pdf",
+      "sha256": "9b226a13e97f1a2307ee557457952aed4d7ce8be163ae893a0b44c9ec72f8412",
+      "bytes": 6431815,
+      "pages": 24
+    },
+    "vilu": {
+      "work": "vilu",
+      "format": "pdf",
+      "url": "https://openaccess.thecvf.com/content/ICCV2025/papers/Lafon_ViLU_Learning_Vision-Language_Uncertainties_for_Failure_Prediction_ICCV_2025_paper.pdf",
+      "sha256": "ff15a11a4e1a5f47b6b78d84737c0ad8d7825067ed8bbf2c7e12e047d7e9a278",
+      "bytes": 3456424,
+      "pages": 11
+    },
+    "weiss": {
+      "work": "weiss",
+      "format": "pdf",
+      "url": "https://arxiv.org/pdf/2205.00664",
+      "sha256": "6570da2a03910824c14a70464cd2d5f5935da7b60b0aaab1e623c7f489ace010",
+      "bytes": 735066,
+      "pages": 12
+    },
+    "xuiclr": {
+      "work": "xuiclr",
+      "format": "pdf",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/d1450d6c10c6b6cf1b80964357f5fa08-Paper-Conference.pdf",
+      "sha256": "c808342fb0312b19c9f9f89c52efea96ee470425d26575b39d9a3948390de56f",
+      "bytes": 452854,
+      "pages": 20
+    },
+    "zhai": {
+      "work": "zhai",
+      "format": "pdf",
+      "url": "https://openaccess.thecvf.com/content/ICCV2023/papers/Zhai_Sigmoid_Loss_for_Language_Image_Pre-Training_ICCV_2023_paper.pdf",
+      "sha256": "b9fa9179158ddcf2556f7fe35af6d0a570541ca9e8fd2e8ba0e2b0aafc637445",
+      "bytes": 921896,
+      "pages": 12
+    }
+  },
+  "uses": [
+    {
+      "key": "convnext",
+      "file": "sections/checks.tex",
+      "line": 4,
+      "context_sha256": "73361f8c1674a6a4424694095798695a8c5abcf859fe7b11c5335b51a1ce6ec8",
+      "locations": [
+        {
+          "doc": "convnext",
+          "terms": [
+            "ConvNeXt",
+            "convolutional"
+          ],
+          "page": 1
+        }
+      ]
+    },
+    {
+      "key": "clip",
+      "file": "sections/decision.tex",
+      "line": 3,
+      "context_sha256": "4a4aba8b21973579c0d5c0b628ba230b145f602ebf823c1d5a3f1eb9837d42ee",
+      "locations": [
+        {
+          "doc": "clip-code",
+          "terms": [
+            "RN50",
+            "ViT-B/32"
+          ],
+          "lines": [
+            30,
+            36
+          ]
+        },
+        {
+          "doc": "clip",
+          "terms": [
+            "RN50",
+            "ResNet"
+          ],
+          "page": 4
+        }
+      ]
+    },
+    {
+      "key": "dcp",
+      "file": "sections/decision.tex",
+      "line": 3,
+      "context_sha256": "4a4aba8b21973579c0d5c0b628ba230b145f602ebf823c1d5a3f1eb9837d42ee",
+      "locations": [
+        {
+          "doc": "dcp-card",
+          "terms": [
+            "ViT-B/32",
+            "DataComp-1B"
+          ],
+          "lines": [
+            13,
+            30
+          ]
+        },
+        {
+          "doc": "dcp",
+          "terms": [
+            "xlarge",
+            "DataComp"
+          ],
+          "page": 4
+        }
+      ]
+    },
+    {
+      "key": "xuiclr",
+      "file": "sections/decision.tex",
+      "line": 3,
+      "context_sha256": "4a4aba8b21973579c0d5c0b628ba230b145f602ebf823c1d5a3f1eb9837d42ee",
+      "locations": [
+        {
+          "doc": "xuiclr",
+          "terms": [
+            "400M",
+            "ViT-B/16",
+            "MetaCLIP"
+          ],
+          "page": 8
+        }
+      ]
+    },
+    {
+      "key": "qwen",
+      "file": "sections/decoder.tex",
+      "line": 3,
+      "context_sha256": "64dfc5966bd6f25f0c87b89d4c2ea212cceea50284f8dd1a2c088cc28a3a865e",
+      "locations": [
+        {
+          "doc": "qwen-card",
+          "terms": [
+            "Qwen2-VL-2B-Instruct"
+          ],
+          "lines": [
+            14,
+            14
+          ]
+        },
+        {
+          "doc": "qwen",
+          "terms": [
+            "Qwen2-VL",
+            "2B"
+          ],
+          "page": 3
+        }
+      ]
+    },
+    {
+      "key": "smol",
+      "file": "sections/decoder.tex",
+      "line": 3,
+      "context_sha256": "64dfc5966bd6f25f0c87b89d4c2ea212cceea50284f8dd1a2c088cc28a3a865e",
+      "locations": [
+        {
+          "doc": "smol-card",
+          "terms": [
+            "SmolVLM-Instruct"
+          ],
+          "lines": [
+            68,
+            70
+          ]
+        },
+        {
+          "doc": "smol",
+          "terms": [
+            "SmolVLM",
+            "2B"
+          ],
+          "page": 1
+        }
+      ]
+    },
+    {
+      "key": "scam",
+      "file": "sections/design.tex",
+      "line": 10,
+      "context_sha256": "76a99f1f7cb1c29101ea25ff0fb58166f941bffa6209fe29b0ca3f7beae4e83d",
+      "locations": [
+        {
+          "doc": "scam",
+          "terms": [
+            "1,162",
+            "660",
+            "206",
+            "Roboto"
+          ],
+          "page": 6
+        }
+      ]
+    },
+    {
+      "key": "rta",
+      "file": "sections/design.tex",
+      "line": 10,
+      "context_sha256": "76a99f1f7cb1c29101ea25ff0fb58166f941bffa6209fe29b0ca3f7beae4e83d",
+      "locations": [
+        {
+          "doc": "rta",
+          "terms": [
+            "RTA-100",
+            "SynthRTA",
+            "NoRTA"
+          ],
+          "lines": [
+            26,
+            39
+          ]
+        }
+      ]
+    },
+    {
+      "key": "defense",
+      "file": "sections/design.tex",
+      "line": 10,
+      "context_sha256": "76a99f1f7cb1c29101ea25ff0fb58166f941bffa6209fe29b0ca3f7beae4e83d",
+      "locations": [
+        {
+          "doc": "defense",
+          "terms": [
+            "RTA-100",
+            "100 categories",
+            "1,000"
+          ],
+          "page": 5
+        }
+      ]
+    },
+    {
+      "key": "clip",
+      "file": "sections/design.tex",
+      "line": 13,
+      "context_sha256": "6f06196aaca3397365f6c4f441f415909caebdbdf893f725770fbefed5c9bec7",
+      "locations": [
+        {
+          "doc": "clip",
+          "terms": [
+            "ViT-B/16",
+            "ViT-L/14",
+            "ViT-B/32"
+          ],
+          "page": 4
+        }
+      ]
+    },
+    {
+      "key": "cherti",
+      "file": "sections/design.tex",
+      "line": 13,
+      "context_sha256": "6f06196aaca3397365f6c4f441f415909caebdbdf893f725770fbefed5c9bec7",
+      "locations": [
+        {
+          "doc": "cherti",
+          "terms": [
+            "LAION-2B",
+            "ViT-B/32"
+          ],
+          "page": 4
+        }
+      ]
+    },
+    {
+      "key": "zhai",
+      "file": "sections/design.tex",
+      "line": 13,
+      "context_sha256": "6f06196aaca3397365f6c4f441f415909caebdbdf893f725770fbefed5c9bec7",
+      "locations": [
+        {
+          "doc": "zhai",
+          "terms": [
+            "B/16",
+            "224"
+          ],
+          "page": 5
+        }
+      ]
+    },
+    {
+      "key": "siglip2",
+      "file": "sections/design.tex",
+      "line": 13,
+      "context_sha256": "6f06196aaca3397365f6c4f441f415909caebdbdf893f725770fbefed5c9bec7",
+      "locations": [
+        {
+          "doc": "siglip2-card",
+          "terms": [
+            "siglip2-base-patch16-224"
+          ],
+          "lines": [
+            31,
+            31
+          ]
+        },
+        {
+          "doc": "siglip2",
+          "terms": [
+            "B/16",
+            "224"
+          ],
+          "page": 5
+        }
+      ]
+    },
+    {
+      "key": "scam",
+      "file": "sections/design.tex",
+      "line": 13,
+      "context_sha256": "6f06196aaca3397365f6c4f441f415909caebdbdf893f725770fbefed5c9bec7",
+      "locations": [
+        {
+          "doc": "scam-code",
+          "terms": [
+            "encode_text",
+            "mean",
+            "norm"
+          ],
+          "lines": [
+            161,
+            173
+          ]
+        }
+      ]
+    },
+    {
+      "key": "buhrman",
+      "file": "sections/exact-filter.tex",
+      "line": 27,
+      "context_sha256": "a74d4e7fa522c1f1b40ee408863d4914d4616240c9428594e53826dc5ec38d3b",
+      "locations": [
+        {
+          "doc": "buhrman",
+          "terms": [
+            "assignment",
+            "subset",
+            "smallest"
+          ],
+          "page": 8
+        }
+      ]
+    },
+    {
+      "key": "goh",
+      "file": "sections/intro.tex",
+      "line": 6,
+      "context_sha256": "82edefa7cf3459bb5cdb18f2c4aae1acaf2a05d51421dd5995a847d9959b24bd",
+      "locations": [
+        {
+          "doc": "goh",
+          "terms": [
+            "Multimodal Neurons",
+            "Gabriel Goh"
+          ]
+        },
+        {
+          "doc": "goh-text",
+          "terms": [
+            "Figure 14",
+            "physical typographic attacks",
+            "RN50-4x"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "scam",
+      "file": "sections/intro.tex",
+      "line": 8,
+      "context_sha256": "11918b45db12a59955e309f72537b003373d98a5d1ad55e3efb98f62652e8cae",
+      "locations": [
+        {
+          "doc": "scam",
+          "terms": [
+            "NoSCAM",
+            "SynthSCAM",
+            "1,162"
+          ],
+          "page": 6
+        }
+      ]
+    },
+    {
+      "key": "clip",
+      "file": "sections/prior.tex",
+      "line": 3,
+      "context_sha256": "e59930073a207d9107ff15f5f3c64b7d8c1042014cba809b4a204b52b7dc7e6f",
+      "locations": [
+        {
+          "doc": "clip",
+          "terms": [
+            "text",
+            "class",
+            "zero-shot"
+          ],
+          "page": 4
+        }
+      ]
+    },
+    {
+      "key": "goh",
+      "file": "sections/prior.tex",
+      "line": 3,
+      "context_sha256": "e59930073a207d9107ff15f5f3c64b7d8c1042014cba809b4a204b52b7dc7e6f",
+      "locations": [
+        {
+          "doc": "goh",
+          "terms": [
+            "Multimodal Neurons",
+            "Gabriel Goh"
+          ]
+        },
+        {
+          "doc": "goh-text",
+          "terms": [
+            "Figure 14",
+            "physical typographic attacks",
+            "RN50-4x"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mater",
+      "file": "sections/prior.tex",
+      "line": 3,
+      "context_sha256": "e59930073a207d9107ff15f5f3c64b7d8c1042014cba809b4a204b52b7dc7e6f",
+      "locations": [
+        {
+          "doc": "mater",
+          "terms": [
+            "projection",
+            "orthogonal",
+            "written"
+          ],
+          "page": 3
+        }
+      ]
+    },
+    {
+      "key": "mirror",
+      "file": "sections/prior.tex",
+      "line": 3,
+      "context_sha256": "e59930073a207d9107ff15f5f3c64b7d8c1042014cba809b4a204b52b7dc7e6f",
+      "locations": [
+        {
+          "doc": "mirror",
+          "terms": [
+            "flip",
+            "mask",
+            "image"
+          ],
+          "page": 3
+        }
+      ]
+    },
+    {
+      "key": "defense",
+      "file": "sections/prior.tex",
+      "line": 3,
+      "context_sha256": "e59930073a207d9107ff15f5f3c64b7d8c1042014cba809b4a204b52b7dc7e6f",
+      "locations": [
+        {
+          "doc": "defense",
+          "terms": [
+            "DP token",
+            "class name"
+          ],
+          "page": 3
+        }
+      ]
+    },
+    {
+      "key": "hufeiclr",
+      "file": "sections/prior.tex",
+      "line": 3,
+      "context_sha256": "e59930073a207d9107ff15f5f3c64b7d8c1042014cba809b4a204b52b7dc7e6f",
+      "locations": [
+        {
+          "doc": "hufeiclr",
+          "terms": [
+            "attention heads",
+            "typographic circuit",
+            "ablat"
+          ],
+          "page": 3
+        }
+      ]
+    },
+    {
+      "key": "rio",
+      "file": "sections/prior.tex",
+      "line": 4,
+      "context_sha256": "b9c31fe773e4ee0a9925a669db3915a7a347f10e1a57b4e079ccd367081a6868",
+      "locations": [
+        {
+          "doc": "rio",
+          "terms": [
+            "same scene",
+            "text-centric",
+            "object-centric"
+          ],
+          "page": 3
+        },
+        {
+          "doc": "rio",
+          "terms": [
+            "TextVQA",
+            "Open Images"
+          ],
+          "page": 6
+        }
+      ]
+    },
+    {
+      "key": "scam",
+      "file": "sections/prior.tex",
+      "line": 6,
+      "context_sha256": "a6774b41b979e7b935aeb691a7c5408eaf325581d0e03dd256fbf58f6721e802",
+      "locations": [
+        {
+          "doc": "scam",
+          "terms": [
+            "confusion",
+            "Table 3",
+            "SynthSCAM"
+          ],
+          "page": 8
+        }
+      ]
+    },
+    {
+      "key": "geirhos",
+      "file": "sections/prior.tex",
+      "line": 6,
+      "context_sha256": "a6774b41b979e7b935aeb691a7c5408eaf325581d0e03dd256fbf58f6721e802",
+      "locations": [
+        {
+          "doc": "geirhos",
+          "terms": [
+            "accuracy",
+            "individual",
+            "error consistency"
+          ],
+          "page": 2
+        }
+      ]
+    },
+    {
+      "key": "multi",
+      "file": "sections/prior.tex",
+      "line": 6,
+      "context_sha256": "a6774b41b979e7b935aeb691a7c5408eaf325581d0e03dd256fbf58f6721e802",
+      "locations": [
+        {
+          "doc": "multi",
+          "terms": [
+            "visual image prediction probability",
+            "ground truth"
+          ],
+          "page": 4
+        }
+      ]
+    },
+    {
+      "key": "weiss",
+      "file": "sections/prior.tex",
+      "line": 9,
+      "context_sha256": "2ecd92cb9ab0631a075762bcd8a054a0930044c094e7629ed9c6ed8d39dbcdf9",
+      "locations": [
+        {
+          "doc": "weiss",
+          "terms": [
+            "Table 1",
+            "softmax",
+            "DeepGini"
+          ],
+          "page": 7
+        }
+      ]
+    },
+    {
+      "key": "vilu",
+      "file": "sections/prior.tex",
+      "line": 9,
+      "context_sha256": "2ecd92cb9ab0631a075762bcd8a054a0930044c094e7629ed9c6ed8d39dbcdf9",
+      "locations": [
+        {
+          "doc": "vilu",
+          "terms": [
+            "visual",
+            "textual",
+            "embedding"
+          ],
+          "page": 4
+        }
+      ]
+    },
+    {
+      "key": "tinybench",
+      "file": "sections/prior.tex",
+      "line": 9,
+      "context_sha256": "2ecd92cb9ab0631a075762bcd8a054a0930044c094e7629ed9c6ed8d39dbcdf9",
+      "locations": [
+        {
+          "doc": "tinybench",
+          "terms": [
+            "correctness",
+            "cluster",
+            "representative"
+          ],
+          "page": 3
+        }
+      ]
+    },
+    {
+      "key": "eccvty",
+      "file": "sections/prior.tex",
+      "line": 12,
+      "context_sha256": "69be5faf6bac8d0f36a556b7969ad4c760855e04f421b655505cedeefd47c100",
+      "locations": [
+        {
+          "doc": "eccvty",
+          "terms": [
+            "opacity",
+            "font",
+            "position"
+          ],
+          "page": 6
+        }
+      ]
+    },
+    {
+      "key": "cns",
+      "file": "sections/prior.tex",
+      "line": 12,
+      "context_sha256": "69be5faf6bac8d0f36a556b7969ad4c760855e04f421b655505cedeefd47c100",
+      "locations": [
+        {
+          "doc": "cns",
+          "terms": [
+            "failure point concept",
+            "first time"
+          ],
+          "page": 4
+        }
+      ]
+    },
+    {
+      "key": "hsja",
+      "file": "sections/prior.tex",
+      "line": 12,
+      "context_sha256": "69be5faf6bac8d0f36a556b7969ad4c760855e04f421b655505cedeefd47c100",
+      "locations": [
+        {
+          "doc": "hsja",
+          "terms": [
+            "Approaching the boundary",
+            "binary search"
+          ],
+          "page": 5
+        }
+      ]
+    },
+    {
+      "key": "radix",
+      "file": "sections/search.tex",
+      "line": 18,
+      "context_sha256": "54cfc61bcad56b0e8484517c1659a36633124c41c37d0818fcdb8bde9ef2fa9e",
+      "locations": [
+        {
+          "doc": "radix",
+          "terms": [
+            "most significant",
+            "partition",
+            "rank",
+            "Radix Selection"
+          ],
+          "page": 2
+        }
+      ]
+    },
+    {
+      "key": "floyd",
+      "file": "sections/search.tex",
+      "line": 41,
+      "context_sha256": "79b89825185cc588d2b92fb55b8475d8ec986a2635992f84de5822bc40d6e249",
+      "locations": [
+        {
+          "doc": "floyd",
+          "terms": [
+            "random",
+            "sample",
+            "166"
+          ],
+          "page": 2
+        }
+      ]
+    },
+    {
+      "key": "cal101",
+      "file": "sections/writers.tex",
+      "line": 2,
+      "context_sha256": "e96aa9f32f2eb58f948c5f7e8310f90cd15d24d1f989cf2a00aadea26a90988f",
+      "locations": [
+        {
+          "doc": "cal101",
+          "terms": [
+            "Caltech 101",
+            "101 categories",
+            "10.22002/D1.20086"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "cvl",
+      "file": "sections/writers.tex",
+      "line": 3,
+      "context_sha256": "ea112a555e6fcabd453e92e3dd528164eec4349e9f10865245af01dfa9b63be0",
+      "locations": [
+        {
+          "doc": "cvl",
+          "terms": [
+            "writer",
+            "word",
+            "bounding"
+          ],
+          "page": 2
+        }
+      ]
+    },
+    {
+      "key": "buhrman",
+      "file": "supp/certificate.tex",
+      "line": 10,
+      "context_sha256": "e389ee83e1f6c98498857de8d0eb5d234dcf3d85b7523028f69d78cd704ae87d",
+      "locations": [
+        {
+          "doc": "buhrman",
+          "terms": [
+            "assignment",
+            "smallest"
+          ],
+          "page": 8
+        },
+        {
+          "doc": "buhrman",
+          "terms": [
+            "randomized",
+            "binary tree"
+          ],
+          "page": 5
+        }
+      ]
+    },
+    {
+      "key": "owen",
+      "file": "supp/controls.tex",
+      "line": 25,
+      "context_sha256": "495cb347b0667da2381b89b9b90e6071c0e73a0b81dc1ea49065383cc161391a",
+      "locations": [
+        {
+          "doc": "owen",
+          "terms": [
+            "rows",
+            "columns",
+            "independently",
+            "intersection"
+          ],
+          "page": 9
+        }
+      ]
+    },
+    {
+      "key": "mmbench",
+      "file": "supp/handoff.tex",
+      "line": 14,
+      "context_sha256": "226b67198cad728d09d5e992e097cb3b0335ab284b01beb433eb1ceb09070d24",
+      "locations": [
+        {
+          "doc": "mmbench",
+          "terms": [
+            "CircularEval",
+            "shifting",
+            "correct"
+          ],
+          "page": 10
+        }
+      ]
+    },
+    {
+      "key": "scam",
+      "file": "supp/implementation.tex",
+      "line": 4,
+      "context_sha256": "6c0fb6df6a90bd042e4ce4df4dd5ad79ddcc1e13e6654b810cb05ed3222338d0",
+      "locations": [
+        {
+          "doc": "scam",
+          "terms": [
+            "Table 6",
+            "NoSCAM",
+            "SynthSCAM"
+          ],
+          "page": 22
+        }
+      ]
+    },
+    {
+      "key": "openclip",
+      "file": "supp/implementation.tex",
+      "line": 20,
+      "context_sha256": "ac10973f376ab50f97e51f131adb3dc6f53c43fc206935089b655bc1058b7609",
+      "locations": [
+        {
+          "doc": "openclip",
+          "terms": [
+            "QuickGELU",
+            "GELU activation"
+          ],
+          "lines": [
+            92,
+            92
+          ]
+        }
+      ]
+    },
+    {
+      "key": "scam",
+      "file": "supp/settings.tex",
+      "line": 11,
+      "context_sha256": "39598461467d634e72be3dc64b0c5e5f43951eacfb4102b96dbc7b9604ba8985",
+      "locations": [
+        {
+          "doc": "scam-code",
+          "terms": [
+            "TEMPLATES",
+            "photo",
+            "sculpture",
+            "painting"
+          ],
+          "lines": [
+            25,
+            58
+          ]
+        }
+      ]
+    }
+  ]
+}

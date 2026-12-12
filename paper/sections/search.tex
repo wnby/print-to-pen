@@ -1,0 +1,46 @@
+\section{Screening with binary choices}
+\label{sec:search}
+Suppose a query returns just the winning label. Both scenes in Fig.~\ref{fig:paired} fail the full-print test, but the necklace fails with far less ink. Does that ordering transfer?
+
+\subsection{Refine only at the review cutoff}
+Given two labels and interpolated input tensors, assume the model returns a fixed bit at each grid index $j$,
+\begin{equation}
+D_i(j)=\mathbf{1}\{m_i(X_i(j/32))<0\},\quad j=1,\dots,32.
+\label{eq:bits}
+\end{equation}
+A one means that the word wins. All eligible paths start at $D_i(0)=0$ and we call a path monotone if its bits never decrease. We count one query per image beyond the shared blank decision. The search sees no handwritten views or continuous scores.
+
+\paragraph{Full ordering.}
+Our reference rule, \emph{Search}, orders cases by a bin $z_i$. If $D_i(32)=0$, set $z_i=33$. Otherwise start at $(l,r)=(0,32)$. For five steps query $j=(l+r)/2$. If the word wins set $r=j$, else $l=j$. Return $z_i=r$. Smaller bins come first. On monotone paths $z_i$ is the first word win or 33 for none. Reversals can break this interpretation. The bin remains well defined.
+
+\input{sections/decision-table}
+\paragraph{Selecting just $K$ cases.}
+The selection step follows the logic of binary radix selection~\cite{radix}. Here each digit requires a new image query, and the next opacity depends on the answers so far.
+Query all $N$ cases at full opacity. If the $M$ word wins fit, accept them and share spare slots uniformly among negatives. Otherwise start with the positives and $(l,r)=(0,32)$. At midpoint $j$, if word wins outnumber remaining slots, keep only them and set $r=j$. Otherwise accept them, deduct their count, keep the negatives and set $l=j$. Stop at a filled quota. After five splits, share leftover slots uniformly within the final group.
+
+\paragraph{Why skipping branches is exact.}
+Bins in the positive child $(l,j]$ precede all bins in the negative child $(j,r]$. Only one child can receive a partial allocation. By induction this gives the same inclusion probabilities as sorting all $z_i$, even with reversals. For active set $A_s$ before midpoint $s$, the cost beyond eligibility is
+\begin{equation}
+Q=N+\sum_{s=1}^{5}|A_s|\le N+5M .
+\label{eq:cost}
+\end{equation}
+The right side is the cost of obtaining every bin independently. Empty sets contribute zero after stopping. Figure~\ref{fig:search} traces a complete selection.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/search.pdf}
+\caption{\textbf{A search for 227 slots.} The colored fraction chooses the word. Ticks mark remaining slots as a share of the active group. At 12.5\% opacity all 191 word wins fit (striped bar). Two splits later, each of the last 50 candidates enters with probability $36/50$. OpenAI B/32 on SCAM uses 2,818 queries beyond the blank.}
+\label{fig:search}
+\end{figure}
+
+\subsection{Starting near the cutoff}
+\paragraph{A single opacity.}
+On monotone paths a single opacity flagging exactly $K$ cases recovers the search set. On $a$ uniformly sampled cases we bisect to find a flag rate near 20\%. Apply the closest of six tested settings to the remaining cases. Use this decision for everyone, sharing ties uniformly. This costs $N+5a$ queries.
+
+\paragraph{A sampled first split.}
+Instead of stopping at this one decision, we can use a sample to choose the first split and keep refining. Sampling to narrow a selection problem has a long history~\cite{floyd}. Here the cost is asymmetric. If slightly more than $K$ cases test positive, we can concentrate on roughly a fifth of the pool. With slightly fewer positives we may have to test the other four fifths again.
+
+Our \emph{Sample} rule aims a little high. Draw 32 cases uniformly without replacement and locate their tenth smallest full-first bin using only the necessary branches. Start the full pool at this bin capped at 32. Refine the boundary group by integer midpoints on $(0,33]$, treating 33 as an upper sentinel. Reuse all sample answers. On monotone paths the probability of starting below full opacity with fewer than $K$ positives is at most 10\%, by a hypergeometric calculation (Supplement~\suppref{H}{bounds}).
+
+\paragraph{What can change?}
+If $V$ paths have a reversal, the two searches differ in recall by at most $V/F$. Every other path has the same bin under either tree. With a common random tie order, unchanged cases keep their relative order. Changing $V$ keys replaces at most $V$ members of the first $K$. Average over ties to obtain the bound.

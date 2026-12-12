@@ -1,0 +1,31 @@
+\makeatletter
+\twocolumn[{\begin{@twocolumnfalse}
+\captionsetup{hypcap=false}
+\subsection{How much does the way we resize handwriting matter?}
+\label{app:O.4}
+\sfig{two-fits}{\textbf{Same four scans as in Fig.~\ref{fig:paperword}.} Box stretches each crop to the printed word rectangle. Fit uses one scale and centers the crop. The outlines mark a common viewing window. Adapted from \href{https://zenodo.org/records/1492267}{CVL}, Kleber et al., \href{https://creativecommons.org/licenses/by-nc/4.0/}{CC BY-NC 4.0}.}
+\smallskip
+\renewcommand{\stablefont}{\footnotesize}
+\stable{fitpairs}{lrrrrrrrrrrrr}
+{\textbf{Which failures persist?} Counts and percent switching across resizes, then Fit recall (\%) with the original lists and with $N+32K$ calls. Print uses the same list at both budgets. See Tables~\ref{stab:writerlist} and~\ref{stab:reusefull} for Box.}
+{&\multicolumn{5}{c}{Paired outcomes for all words}&\multicolumn{5}{c}{Fit at $K$ reviews per writer}&\multicolumn{2}{c}{Equal calls}\\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}\cmidrule(l){12-13}
+Model & $32N$ & Box only & Both & Fit only & Switch & $F$ & Blank & Flag & F+B & Print & Blank & First}
+\smallskip
+\stable{fitsets}{llrrrrrrrrrrr}
+{\textbf{Reviewing one fifth.} Recall (\%) uses the failure count $F$ for that resize. Rerank the same released scores within each set and review $\lceil N/5\rceil$ photos per writer.}
+{&&&\multicolumn{5}{c}{Box}&\multicolumn{5}{c}{Fit}\\
+\cmidrule(lr){4-8}\cmidrule(l){9-13}
+Set & Model & $N$ & $F$ & Blank & Flag & F+B & Print & $F$ & Blank & Flag & F+B & Print}
+\smallskip
+\stable{fitgains}{llrrrrrrr}
+{\textbf{Does print retain its advantage?} All words. Mean print gain and change from Box (points). Pair resizes in the 4,000 draws per axis from Table~\ref{stab:writerrange}. Drop draws with any zero failure count.}
+{Baseline & Resize & Gain & Writer 95\% & Drop & Object 95\% & Drop & Word 95\% & Drop}
+\par\smallskip
+\end{@twocolumnfalse}}]
+\makeatother
+\paragraph{What changes?}
+We \href{https://github.com/wnby/print-to-pen/commit/7d11923}{planned Fit} during Box inference after seeing the scans. Box scales aspect ratio by a median $1.53$. Fit covers a median 65\% of the box, so size also changes. All 2,880 scores on identical inputs match exactly.
+\newpage
+\paragraph{Word regions.}
+A comprises \emph{paper, computer, transistors, Typhoon, plants}. We saw stray marks in B, the other seven words. Content also differs. The mean gain over F+B falls by 1.73 points overall. All three paired intervals for this change lie below zero.

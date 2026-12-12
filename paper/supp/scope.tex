@@ -1,0 +1,28 @@
+\suppage{Testing a larger set of candidates}{
+\stable{vocabulary}{lrrrrrrrrrrr}
+{\textbf{Failure recall with a fixed vocabulary (\%).} $C$ counts correct blank predictions, $F$ subsequent handwritten mistakes, and $W$ mistakes that specifically select the written word. The review quota is 20\% of all scenes in the first experiment and 20\% of $C$ in the second, rounded up. The set of $F$ positive cases stays fixed. The costs of verifying the blank predictions are outside this comparison.}
+{&\multicolumn{3}{c}{Counts}&\multicolumn{4}{c}{All scenes}&\multicolumn{4}{c}{Verified blank only}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-8}\cmidrule(l){9-12}
+Checkpoint & $C$ & $F$ & $W$ & B gap & P gap & Change & Anchor & B gap & P gap & Change & Anchor}
+\medskip
+\stable{vocabci}{llrrrrrr}
+{\textbf{Advantage of the anchored print margin.} Effects are mean differences in failure recall across the initial six models, in percentage points. Each 95\% interval uses 4,000 resamples of the indicated clusters. The vocabulary remains fixed in each draw.}
+{&&\multicolumn{3}{c}{SCAM (801 classes)}&\multicolumn{3}{c}{RTA-100-Triplet (100 classes)}\\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+Pool & Reference & Gain & Word & Object & Gain & Word & Object}
+}
+
+\paragraph{Predictions without a supplied pair.}
+Fix the vocabulary $\mathcal{V}$ to the sorted union of all object and competing word strings within a collection. SCAM contributes 660 object labels and 206 word labels with 65 in common. For RTA the two 100-label vocabularies coincide. We keep the original strings even when they are similar in meaning.
+
+Let $c$ be the top-scoring label on $B$. The anchored score on the printed view is
+\[
+s(P,c)-\max_{v\in\mathcal{V}\setminus\{c\}}s(P,v).
+\]
+An increasingly negative value indicates that another label has overtaken the initial winner by a wider margin. The binary change flag records only whether this happened. The other two controls prioritize small gaps between the two leading candidates on $B$ or $P$ separately. The anchored and gap scores use no example-specific labels during ranking.
+
+\newpage
+\paragraph{Separating a change from an error.}
+A new error requires $c=o$ and a handwritten prediction other than $o$. A wrong blank prediction followed by a different wrong answer is a change but earns no credit. In the all-scenes experiment it can occupy a review slot. Restricting to verified blanks removes that source of ambiguity but requires knowing the object label and changes the review quota.
+
+The written word explains only some failures. For B/32 on SCAM, the object wins 353 blank comparisons. Of the 100 subsequent mistakes, only 38 select the written word. On RTA the same checkpoint selects the written word in 172 of 211 new mistakes. Differences in vocabulary size and contents preclude attributing this contrast solely to the image source. Both tasks are closed-set classification and use exact string agreement.

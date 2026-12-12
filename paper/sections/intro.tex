@@ -1,0 +1,16 @@
+\begin{abstract}
+Can a printed label tell us which scenes to check first for errors on handwriting? Six encoders choose between an object and a word for 2,162 scene--word pairs from SCAM and RTA-100-Triplet. Among scenes recognized with a blank note, reviewing the 20\% that most favor the printed word recovers 60\% and 54\% of handwritten failures on average. Prioritizing print errors adds 8.09 and 6.53 percentage points over ranking by blank difficulty. Sorting within groups by print score adds 1.97 and 3.71 more. With one handwritten image per scene, direct testing finds every failure in fewer calls than screening all prints first. On 768 photos with scans from 32 writers, a shared print ranking beats one based on the first writer by 4.38 points on average but only 0.45 when pooling failures. With labels alone, our filter preserves an opacity search's review probabilities at lower mean cost in 14 of 18 pools.
+\end{abstract}
+
+\section{Introduction}
+A handwritten label can change what a vision--language model appears to see~\cite{goh}. In Fig.~\ref{fig:paired}, a necklace and a plant bear the same misleading word. A digital rendering fools the model twice. Reviewing the necklace first would expose a failure on handwriting. Reviewing the plant first would find a false alarm. How should a reviewer choose?
+
+Consider our two-choice test with OpenAI B/32 on SCAM~\cite{scam}. The model recognizes the object in 1,134 scenes with blank notes. Handwriting fools it in 343. Print flags 328 of those failures, along with 278 false alarms. Do the failures cluster near the top of the list? We measure how many fall in the first fifth, here 227 cases. Even a full confusion matrix leaves that question open.
+
+Low confidence on a blank note already signals trouble. What does print add? We move print errors to the front, preserving the blank order within groups. We then sort each group by the model's preference for the printed word.
+
+Prioritizing errors accounts for most of the gain. It also loses more on SCAM when we switch the scoring model.
+
+Each photographed pair has one handwritten example. To ask how well a ranking serves many writers, we publish two sets of scene priorities before obtaining the corresponding word scans.
+
+With label access alone, we vary print opacity and refine the order near the cutoff. This preserves review probabilities and saves calls on most pools.

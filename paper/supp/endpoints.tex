@@ -1,0 +1,19 @@
+\suppage{From full accuracy to the review pool}{
+\stable{endpoints}{lrrrrrrrrrrr}
+{\textbf{Full and conditional results (\%).} The first three columns measure two-choice accuracy on all scenes. The middle four measure the frequency and overlap of failures among blank-correct cases. For the print ranking, Prec. is precision at 20\% review and Cap is the attainable recall ceiling. AUC and AP use the entire eligible ranking.}
+{&\multicolumn{3}{c}{All scenes}&\multicolumn{4}{c}{Eligible cases}&\multicolumn{4}{c}{Print ranking}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-8}\cmidrule(l){9-12}
+Checkpoint & Blank & Print & Hand & $F/N$ & $M/N$ & $J/F$ & $J/M$ & Prec. & Cap & AUC & AP}
+\medskip
+\stable{prompts}{lrrrrrrrrrrrr}
+{\textbf{Eligibility and prompt sensitivity.} $N$ counts eligible cases and $F$ handwritten failures. Columns $b$ and $p$ show recall (\%) at the same review fraction under the blank and print rankings. Shared pools retain cases that all six checkpoints classify correctly on the blank under the indicated prompt setting.}
+{&\multicolumn{4}{c}{32 prompts, shared pool}&\multicolumn{4}{c}{One prompt, own pool}&\multicolumn{4}{c}{One prompt, shared pool}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(l){10-13}
+Checkpoint & $N$ & $F$ & $b$ & $p$ & $N$ & $F$ & $b$ & $p$ & $N$ & $F$ & $b$ & $p$}
+}
+
+\paragraph{Shared cases.}
+Requiring all six models to answer the blank correctly leaves 1,117 and 953 cases. On these shared pools mean recall for print versus blank is 61.0\% versus 49.6\% and 55.5\% versus 44.0\%. Each model still has its own set of failures.
+\newpage
+\paragraph{Prompt changes.}
+Both eligibility and failure counts can change. With one template and model-specific eligibility the mean print and blank recalls are 61.3\% versus 52.4\% and 57.9\% versus 46.1\%. An intersection across models fixes the cases only within a prompt setting.

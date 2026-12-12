@@ -4,6 +4,8 @@
 *.gz binary
 *.npz binary
 *.sty -text
+# The unmodified CVPR 2026 bibliography style contains a space at the end of line 2.
 *.bst -text
+/paper/ieeenat_fullname.bst whitespace=-blank-at-eol
 # Preserve the measured Windows manifest byte for byte, including its CRLFs.
 /inputs.json -text -eol whitespace=cr-at-eol

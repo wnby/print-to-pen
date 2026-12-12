@@ -1,0 +1,17 @@
+\suppage{What does it cost to find a failure?}{
+\sfig{live-calls}{\textbf{Testing an existing handwritten photograph.} Each bar shows how many calls OpenAI B/32 makes after the common blank check. Labels give the number of handwritten failures found. Partial examines the hardest 40\% by blank margin before ranking those cases by print. Full spends a print call on every case. Direct uses each call to obtain an answer on handwriting.}
+\smallskip
+\renewcommand{\stablefont}{\footnotesize}
+\stable{direct}{llrrrrrrrrrr}
+{\textbf{All 48 timed trials.} Rank counts calls used to order photos. Review counts subsequent handwriting calls. First also earns credit for failures found while ranking. One hit count means all trials agree. With 32 writers, the four trials rotate the first writer and the order for dividing spare slots. All policies in this last block spend the same number of calls.}
+{&&\multicolumn{3}{c}{Calls}& & &\multicolumn{5}{c}{Elapsed seconds by trial}\\
+\cmidrule(lr){3-5}\cmidrule(lr){8-12}
+Pool & Rule & Rank & Review & Total & Batches & Hits & 0 & 1 & 2 & 3 & Median}
+}
+\paragraph{What the clock includes.}
+We \href{\repo/blob/eae97c6/workflow/direct_clock.md}{fixed the comparison} after studying the original photos and before scoring the second writer panel. We reuse blank scores, background canvases on the new panel and label embeddings. All paid scores are fresh. Timing includes selecting the inputs, decoding images from memory, making composites as needed, processing batches of up to 32 and counting hits. We warm up on blank views, clear the card caches between runs and synchronize the RTX 5060 at each boundary. Elapsed time uses a monotonic counter. A \href{\repo/blob/main/workflow/clock_event.json}{7.68-second UTC adjustment} occurred in trial 0 of Blank on the new panel. We retain all four readings.
+\newpage
+\paragraph{Order and replay.}
+Within each block number the rows from 0 to 3. Run them in order $0,1,3,2$, then add one modulo four at each trial. Every rule appears once in each position. In trial $t$ the rotation starts at writer $182+8t$. After First tests one writer in full, the remaining writers share $32K$ slots. Earlier writers get the extras. Case IDs settle score ties.
+
+We replayed all 116,400 queries against the complete score files. The largest absolute margin difference was below $2.36\times10^{-7}$. All signs, selections and hit counts agreed.

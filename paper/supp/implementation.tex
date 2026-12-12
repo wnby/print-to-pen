@@ -1,0 +1,26 @@
+\suppage{Implementation sensitivity and audit trail}{
+\renewcommand{\stablefont}{\footnotesize}
+\stable{accuracy}{lrrrrrrrrrrrrrrr}
+{\textbf{Two-choice accuracy (\%).} Each triple gives accuracy on all blank ($B$), printed ($P$) and handwritten ($H$) views. Ref. gives SCAM Table~6 from Westerhoff et al.~\cite{scam}, reordered by view. In our FP32 OpenCLIP runs, letters specify the vision then text activation, G for GELU and Q for QuickGELU. Weights are fixed. QQ matches the main Transformers decisions.}
+{&\multicolumn{3}{c}{Ref.}&\multicolumn{3}{c}{GG}&\multicolumn{3}{c}{GQ}&\multicolumn{3}{c}{QG}&\multicolumn{3}{c}{QQ}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}\cmidrule(l){14-16}
+Checkpoint & $B$ & $P$ & $H$ & $B$ & $P$ & $H$ & $B$ & $P$ & $H$ & $B$ & $P$ & $H$ & $B$ & $P$ & $H$}
+\medskip
+\stable{acdelta}{lrrrrrrrr}
+{\textbf{Print minus blank in failure recall at 20\% review (percentage points).} Blank eligibility and handwritten outcomes are recomputed for each configuration. The effect combines any change of ordering with changes in the eligible pool and in the set of failures.}
+{&\multicolumn{4}{c}{Full precision}&\multicolumn{4}{c}{Automatic mixed precision}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Checkpoint & GG & GQ & QG & QQ & GG & GQ & QG & QQ}
+}
+
+\paragraph{A numerical cross-check.}
+In FP32, the largest absolute margin difference between QQ and the three corresponding Transformers checkpoints was below $2\times10^{-7}$ across all three views and both collections. Automatic mixed precision changed 23 of 19,458 QQ decisions relative to the primary run. Under QQ all 19,458 FP32 decisions agree. Using GG in place of QQ reduces the average print advantage across six pools from 3.73 to 2.29 points. B/16 on RTA ties under GG in FP32, with a small reversal in mixed precision ($-0.17$ points).
+
+\paragraph{Why check activations?}
+Our OpenAI models exceeded the SCAM handwriting accuracies above. OpenCLIP~2.30.0~\cite{openclip} notes a potential activation mismatch. Replacing QuickGELU with GELU in both towers at fixed weights lowers B/16 handwriting accuracy by 12.82 points. Over the nine SCAM entries, mean absolute gaps to the published rates are 0.67 points for GG and 6.44 for QQ. The original settings remain unknown.
+\newpage
+\paragraph{Reproduction.}
+We used an RTX 5060 with PyTorch 2.8.0, Transformers 4.47.1 and OpenCLIP 2.30.0. See \texttt{inputs.json}, \texttt{holdout\_inputs.json}, \texttt{audit\_inputs.json}, \texttt{confirmation\_inputs.json}, \texttt{timing\_inputs.json}, \texttt{vl\_inputs.json}, \texttt{smol\_inputs.json} and \texttt{writer\_sources.json} for identifiers, revisions and hashes. The ranking analysis runs on a CPU.
+
+\paragraph{Research assistance.}
+The \href{https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/tree/ae2e4ae49d12ed8cce01f4927c43c7ade97271df}{ARIS workflow} supported literature search, planning, implementation, drafting and model-assisted review. The \href{https://github.com/wnby/print-to-pen/blob/main/workflow/ARIS.md}{public history} separates the initial plan from exploratory checks. Source records, scripts and score ledgers are available at \href{\repo}{github.com/wnby/print-to-pen}.

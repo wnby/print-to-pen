@@ -1,0 +1,1101 @@
+{
+  "audit_skill": "citation-audit",
+  "verdict": "PASS",
+  "reason_code": "all_entries_keep",
+  "summary": "33 distinct works and 43 supported uses after metadata corrections.",
+  "audited_input_hashes": {
+    "main.tex": "sha256:627b1d558f64722d4b5282ea90db5b2e5ae210e937af23c73238e4fa7f1296c8",
+    "references.bib": "sha256:0b3f2f8ed698ea0b0047814df8a51be049779841a4d893a7f72d34bbab2e6f89",
+    "sections/checks.tex": "sha256:8d7c99af28ee1dab813c9b3120bc456187431b7c844d13856b8ca1a992e2d6f9",
+    "sections/decision.tex": "sha256:290ac681b2eaa2878efdab17e168eaa840292ff79817eb8ebb37f00cba8971f0",
+    "sections/decoder.tex": "sha256:2348e52b557d326464d58e29d201f44d5cc6b401bf49a215a8eed02935bb0422",
+    "sections/design.tex": "sha256:2517dfd78e4b72474707fe7ba556fe53ef0b1f1367ad42558b4a8e28f56b9c5c",
+    "sections/exact-filter.tex": "sha256:3c269d387760687fec2637f5b024392bad5e52d5fc34e36638b3a772d409b019",
+    "sections/intro.tex": "sha256:7193dc95be3c04395b80063930917524ca51fbcb34b7ec6bdec096f315e4602c",
+    "sections/prior.tex": "sha256:e466b445a2517c9fe56baaf2776ad2be4550318df40dde78ca0d1d63ec12d6a0",
+    "sections/search.tex": "sha256:65138d6d0e99ffc93ea0c6af2088600d6ee0db22d370cda2c3239de237162395",
+    "sections/writers.tex": "sha256:07c12a56a99e8eacd56dfc53a476e82ed63dcbe864bc4a0d2aa50291850f7a1a",
+    "supp/certificate.tex": "sha256:e093a86f8cc91a597a5b4a5a4761da85ee54ea70fefc81f9d1efc4101692b566",
+    "supp/controls.tex": "sha256:96d21c140e5a84cb1d54fa73ffcfd600ed86640c5c87ad0e7cce35fe2d268d57",
+    "supp/handoff.tex": "sha256:943a49afc53c42347de9cf5822ac5add0775c58aa5a93060855ebaeede352522",
+    "supp/implementation.tex": "sha256:1187e8ab91aa0c5da2f74e5e02b597e35e5cc31444b305dfd299ea31e4c67133",
+    "supp/settings.tex": "sha256:3a1a36426077a29df48d8d9d9a8c32005cd860b4a2532c3acad60ee5e2912341"
+  },
+  "trace_path": ".aris/traces/citation-audit/",
+  "agent_id": "cite_defense_r11",
+  "agent_ids": [
+    "cite_defense_r11",
+    "cite_buhrman_r15",
+    "cite_hsja_r11",
+    "cite_eccvty_r11",
+    "cite_cherti",
+    "cite_cns_r11",
+    "cite_radix",
+    "cite_floyd_r2",
+    "cite_dcp",
+    "cite_geirhos_r11",
+    "cite_goh_r11",
+    "cite_hufeiclr_r11",
+    "cite_openclip_r12",
+    "cite_cvl_r14",
+    "cite_vilu_r11",
+    "cite_cal101_r14",
+    "cite_mmbench_r10",
+    "cite_convnext_r12",
+    "cite_tinybench_r11",
+    "cite_smol_r12",
+    "cite_mater_r11",
+    "cite_owen_r12",
+    "cite_clip_r11",
+    "cite_siglip2",
+    "cite_qwen_r12",
+    "cite_mirror_r11",
+    "cite_multi_r11",
+    "cite_rio_r13",
+    "cite_weiss_r11",
+    "cite_scam_r15",
+    "cite_xuiclr",
+    "cite_rta",
+    "cite_zhai"
+  ],
+  "executor_model": "codex-gpt-6-astra",
+  "executor_family": "openai",
+  "reviewer_model": "gpt-6-astra",
+  "reviewer_family": "openai",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "reviewer_reasoning": "xhigh",
+  "generated_at": "2026-12-12T18:01:38Z",
+  "details": {
+    "total_entries": 33,
+    "citation_occurrences": 43,
+    "per_entry": [
+      {
+        "key": "defense",
+        "verdict": "KEEP",
+        "existence": "YES",
+        "url": "https://openaccess.thecvf.com/content/ICCV2023W/AROW/html/Azuma_Defense-Prefix_for_Preventing_Typographic_Attacks_on_CLIP_ICCVW_2023_paper.html",
+        "metadata": {
+          "authors": "correct",
+          "year": "correct",
+          "title": "correct",
+          "venue": "correct",
+          "pages": "correct"
+        },
+        "uses": [
+          {
+            "file": "sections/design.tex",
+            "line": 10,
+            "verdict": "SUPPORTS",
+            "note": "Section 4.2, p. 3648, introduces the authors' real-world RTA-100 dataset with 100 categories and 1,000 images; Figure 3 identifies the real-world attack images. This supports attribution of the original RTA-100 photographs to Azuma and Matsui. The separate triplet extension is attributed to the adjacent rta citation.",
+            "url": "https://openaccess.thecvf.com/content/ICCV2023W/AROW/papers/Azuma_Defense-Prefix_for_Preventing_Typographic_Attacks_on_CLIP_ICCVW_2023_paper.pdf#page=5",
+            "context": "SCAM~\\cite{scam} contains 1,162 scenes with 660 distinct object labels and 206 written words in the release we use. Its synthetic view uses Roboto with the ink color matched to the original. RTA-100-Triplet~\\cite{rta} adds blank and digital views to the RTA-100 photographs of Azuma and Matsui~\\cite{defense}. It has 1,000 scenes, 100 object labels and 100 words. We match views by identifier and require agreement of both labels, one image of each type and distinct byte hashes within each collection. All 2,162 triplets pass. The two collections differ in scene composition and rendering, so we report them separately in this order throughout."
+          },
+          {
+            "file": "sections/prior.tex",
+            "line": 3,
+            "verdict": "SUPPORTS",
+            "note": "Section 3.2, p. 3646, learns a single DP token embedding inserted immediately before the class name in the text prompt while holding the CLIP parameters fixed. This supports the description of learning a prompt prefix as a defense.",
+            "url": "https://openaccess.thecvf.com/content/ICCV2023W/AROW/papers/Azuma_Defense-Prefix_for_Preventing_Typographic_Attacks_on_CLIP_ICCVW_2023_paper.pdf#page=3",
+            "context": "CLIP compares images to class descriptions~\\cite{clip}. A written class name can outweigh the pictured object~\\cite{goh}. Proposed remedies include separating visual and written concepts by projection~\\cite{mater}, comparing a view with its reflection~\\cite{mirror}, learning a prompt prefix~\\cite{defense} and ablating attention heads~\\cite{hufeiclr}. We keep the model fixed and ask how to distinguish likely handwritten failures from the false alarms that printing produces."
+          }
+        ],
+        "note": "Checked both authors, exact title, year and pages against the CVF landing page and its official BibTeX; pages 3644-3653 match. ICCV Workshops is an unambiguous abbreviation of the recorded venue. The author arXiv record and official repository independently confirm the paper and RTA-100 release. No correction needed.",
+        "agent_id": "cite_defense_r11",
+        "axis_failures": [],
+        "reference_number": 1,
+        "bibliography_url": "https://openaccess.thecvf.com/content/ICCV2023W/AROW/html/Azuma_Defense-Prefix_for_Preventing_Typographic_Attacks_on_CLIP_ICCVW_2023_paper.html",
+        "input_sha256": "sha256:882bfa4b1a7963c0719f3ab596cc81e9ed39ae98072f4f756c5025737d0cfc41"
+      },
+      {
+        "key": "buhrman",
+        "verdict": "KEEP",
+        "existence": "YES",
+        "url": "https://www.sciencedirect.com/science/article/pii/S030439750100144X",
+        "metadata": {
+          "authors": "correct",
+          "year": "correct",
+          "title": "correct",
+          "venue": "correct"
+        },
+        "uses": [
+          {
+            "file": "sections/exact-filter.tex",
+            "line": 27,
+            "verdict": "SUPPORTS",
+            "note": "Section 4.1, Definition 1 (author PDF, p. 8) defines the minimum for a given input as the smallest set of answers fixing the output across all consistent inputs. Table S17 applies this definition to the allocation.",
+            "url": "https://homepages.cwi.nl/~rdewolf/publ/qc/dectree.pdf#page=8",
+            "context": "Table~\\ref{tab:certcost} compares total calls. Across 18,432 replays no probability changed. With $a=32$, Filter uses fewer queries than Search on average in 14 of 18 pools. Table~\\suptab{S17}{verified}{certificate} also gives the fewest answers that certify this allocation against all completions of the response table~\\cite{buhrman}."
+          },
+          {
+            "file": "supp/certificate.tex",
+            "line": 10,
+            "verdict": "SUPPORTS",
+            "note": "Sections 3.1 and 3.2 (p. 5) describe deterministic trees and random choices among them. With the seed fixed, every matching completion reaches the same leaf. The manuscript explicitly extends the Boolean certificate in Section 4.1, Definition 1 (p. 8) to exact vector outputs.",
+            "url": "https://homepages.cwi.nl/~rdewolf/publ/qc/dectree.pdf#page=5",
+            "context": "Fix a binary table. A certificate is a subset of entries forcing the same full-first inclusion vector for every completion. We adapt the Boolean certificate of Buhrman and de Wolf~\\cite{buhrman} to procedures returning this vector exactly for every table and random seed. Fixing the seed makes each transcript a certificate. The bound need not apply to procedures that only draw a random review set. We compute the minimum in hindsight."
+          }
+        ],
+        "note": "The author PDF confirms the title and byline of Harry Buhrman and Ronald de Wolf. Elsevier confirms Theoretical Computer Science 288(1), 21-43 (2002), DOI 10.1016/S0304-3975(01)00144-X.",
+        "agent_id": "cite_buhrman_r15",
+        "axis_failures": [],
+        "reference_number": 2,
+        "bibliography_url": "https://homepages.cwi.nl/~rdewolf/publ/qc/dectree.pdf",
+        "input_sha256": "sha256:bdceee3d0a5b07635227a7d4cfedf6bc4ebb74dcfa6c134bc2aa201aa0faf34c"
+      },
+      {
+        "key": "hsja",
+        "verdict": "KEEP",
+        "existence": "YES",
+        "url": "https://doi.org/10.1109/SP40000.2020.00045",
+        "metadata": {
+          "authors": "correct",
+          "year": "correct",
+          "title": "correct",
+          "venue": "correct"
+        },
+        "uses": [
+          {
+            "file": "sections/prior.tex",
+            "line": 12,
+            "verdict": "SUPPORTS",
+            "note": "Section IV-B, Approaching the boundary, on PDF page 5 explicitly describes binary search between the original and adversarial samples to approach the decision boundary. Algorithm 1 gives the binary-search procedure, and Algorithm 2 incorporates it into HopSkipJumpAttack.",
+            "url": "https://arxiv.org/pdf/1904.02144",
+            "context": "Cheng et al.~\\cite{eccvty} vary properties including text opacity. CNS-Bench~\\cite{cns} locates failures under graded image changes. HopSkipJumpAttack~\\cite{hsja} uses binary search to approach decision boundaries. We allocate queries across many fixed paths between edits. A case can leave the search once its review probability is known, even if its exact crossing point remains unresolved."
+          }
+        ],
+        "note": "All three authors, their order, exact title, and publication year match the author paper and official IEEE S&P 2020 accepted-papers record at https://www.ieee-security.org/TC/SP2020/program-papers.html. Publisher-deposited Crossref metadata at https://api.crossref.org/works/10.1109/SP40000.2020.00045 confirms pages 1277-1294 and the supplied DOI. The shortened venue is unambiguous. The 2019 arXiv submission date does not conflict with the 2020 proceedings year.",
+        "agent_id": "cite_hsja_r11",
+        "axis_failures": [],
+        "reference_number": 3,
+        "bibliography_url": "https://arxiv.org/abs/1904.02144",
+        "input_sha256": "sha256:a320d033125320d9dc3172ec270333c2afbc1f56b5637cd3c6d6fb806b533627"
+      },
+      {
+        "key": "eccvty",
+        "verdict": "KEEP",
+        "existence": "YES",
+        "url": "https://link.springer.com/chapter/10.1007/978-3-031-73202-7_11",
+        "metadata": {
+          "authors": "correct",
+          "year": "correct",
+          "title": "correct",
+          "venue": "correct",
+          "pages": "correct",
+          "doi": "correct"
+        },
+        "uses": [
+          {
+            "file": "sections/prior.tex",
+            "line": 12,
+            "verdict": "SUPPORTS",
+            "note": "Section 3.1, Typographic Factors, pp. 6-7 of the ECVA PDF, explicitly varies font size, opacity, color, and position; opacity has five levels spanning 25% to 100%. Section 3.2 describes the corresponding factor exploration datasets.",
+            "url": "https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/07650.pdf",
+            "context": "Cheng et al.~\\cite{eccvty} vary properties including text opacity. CNS-Bench~\\cite{cns} locates failures under graded image changes. HopSkipJumpAttack~\\cite{hsja} uses binary search to approach decision boundaries. We allocate queries across many fixed paths between edits. A case can leave the search once its review probability is known, even if its exact crossing point remains unresolved."
+          }
+        ],
+        "note": "All nine author names and their order, exact title, venue, DOI, and pages 179-196 match the Springer record and ECVA paper. Springer recommends 2025 in its Cite this paper entry, although first online publication is 21 November 2024 and the conference is ECCV 2024; the supplied 2025 year is valid. The Springer BibTeX download endpoint was inaccessible, but the publisher citation is directly visible.",
+        "agent_id": "cite_eccvty_r11",
+        "axis_failures": [],
+        "reference_number": 4,
+        "bibliography_url": "https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/07650.pdf",
+        "input_sha256": "sha256:c7309f06fb1093d59e8aaaa522ace9fca8683954b093f456432927940d23dac8"
+      },
+      {
+        "key": "cherti",
+        "verdict": "KEEP",
+        "existence": "YES",
+        "url": "https://arxiv.org/abs/2212.07143",
+        "metadata": {
+          "authors": "correct",
+          "year": "correct",
+          "title": "correct",
+          "venue": "correct"
+        },
+        "uses": [
+          {
+            "file": "sections/design.tex",
+            "line": 13,
+            "verdict": "SUPPORTS",
+            "note": "Sections 3.1-3.2 (p. 2821) identify LAION-2B and include CLIP ViT-B/32 among the pretrained architectures. The authors' project README, under Download pre-trained models, explicitly provides LAION-2B ViT-B/32 downloads. This supports the model-family attribution; the manuscript's own processor and inference choices are not claims attributed to this citation.",
+            "url": "https://openaccess.thecvf.com/content/CVPR2023/papers/Cherti_Reproducible_Scaling_Laws_for_Contrastive_Language-Image_Learning_CVPR_2023_paper.pdf#page=4",
+            "context": "The primary panel comprises OpenAI CLIP ViT-B/32, B/16 and L/14~\\cite{clip}, a LAION-2B CLIP ViT-B/32~\\cite{cherti}, and the base patch-16 variants of SigLIP~\\cite{zhai} and SigLIP~2~\\cite{siglip2}. We use their released Transformers processors at 224 pixels and run inference in FP32. For each label we average the unnormalized text features from the 32 templates in the SCAM evaluation code~\\cite{scam}, then normalize once. Each image feature is normalized separately. A single-template check uses \\emph{a photo of a [label].}"
+          }
+        ],
+        "note": "All nine authors and their order match the primary paper and authors' repository. Title, CVPR 2023, and pages 2818-2829 match the authors' BibTeX and arXiv journal reference. CVPR is an unambiguous venue abbreviation. The CVF landing page could not be opened, but its indexed primary PDF, author repository, and arXiv record were checked.",
+        "agent_id": "cite_cherti",
+        "axis_failures": [],
+        "reference_number": 5,
+        "bibliography_url": "https://openaccess.thecvf.com/content/CVPR2023/html/Cherti_Reproducible_Scaling_Laws_for_Contrastive_Language-Image_Learning_CVPR_2023_paper.html",
+        "input_sha256": "sha256:f5dc9f6b8d01e49ea65b3d000bf3e95c4fae52a59c5497cafce2c4b29dfee15e"
+      },
+      {
+        "key": "cns",
+        "verdict": "KEEP",
+        "existence": "YES",
+        "url": "https://openaccess.thecvf.com/content/ICCV2025/papers/Dunkel_CNS-Bench_Benchmarking_Image_Classifier_Robustness_Under_Continuous_Nuisance_Shifts_ICCV_2025_paper.pdf",
+        "metadata": {
+          "authors": "correct",
+          "year": "correct",
+          "title": "correct",
+          "venue": "correct",
+          "pages": "correct"
+        },
+        "uses": [
+          {
+            "file": "sections/prior.tex",
+            "line": 12,
+            "verdict": "SUPPORTS",
+            "note": "Section 3.3, Failure Point Concept (p. 19981, Eq. 3), defines the first nuisance severity at which classification fails. Section 5.3 and Figure 8 report failure-point distributions across graded nuisance shifts. This directly supports locating failures under graded image changes.",
+            "url": "https://openaccess.thecvf.com/content/ICCV2025/papers/Dunkel_CNS-Bench_Benchmarking_Image_Classifier_Robustness_Under_Continuous_Nuisance_Shifts_ICCV_2025_paper.pdf#page=4",
+            "context": "Cheng et al.~\\cite{eccvty} vary properties including text opacity. CNS-Bench~\\cite{cns} locates failures under graded image changes. HopSkipJumpAttack~\\cite{hsja} uses binary search to approach decision boundaries. We allocate queries across many fixed paths between edits. A case can leave the search once its review probability is known, even if its exact crossing point remains unresolved."
+          }
+        ],
+        "note": "Checked the CVF paper and the author-institution publication record at https://www.mpi-inf.mpg.de/departments/computer-vision-and-machine-learning/people/jiahao-xie: all six authors, including the accent in Dunkel's surname, title, ICCV 2025 and pages 19978-19988 agree. The project webpage spells Xie's given name Jiaohao, but the published paper and his institutional profile support the supplied Jiahao. No correction needed.",
+        "agent_id": "cite_cns_r11",
+        "axis_failures": [],
+        "reference_number": 6,
+        "bibliography_url": "https://openaccess.thecvf.com/content/ICCV2025/html/Dunkel_CNS-Bench_Benchmarking_Image_Classifier_Robustness_Under_Continuous_Nuisance_Shifts_ICCV_2025_paper.html",
+        "input_sha256": "sha256:c664c1ddce310304b1bb548bc0da91f86bc9e20f06fd6e3a0463c43b12bfe318"
+      },
+      {
+        "key": "radix",
+        "verdict": "KEEP",
+        "existence": "YES",
+        "url": "https://doi.org/10.1239/aap/1308662491",
+        "metadata": {
+          "authors": "correct",
+          "year": "correct",
+          "title": "correct",
+          "venue": "correct"
+        },
+        "uses": [
+          {
+            "file": "sections/search.tex",
+            "line": 18,
+            "verdict": "SUPPORTS",
+            "note": "Sections 1 and 3, pp. 525-527, describe most-significant-digit partitioning and recursive selection of only the partition containing the requested rank, advancing one bit at each call. This supports the stated binary radix-selection logic. The subsequent image-query and opacity details are presented as this manuscript's adaptation, not findings attributed to the source.",
+            "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/AC5B356ED9A5EB4B305E7624260C1514/S0001867800004973a.pdf/analysis_of_swaps_in_radix_selection.pdf",
+            "context": "The selection step follows the logic of binary radix selection~\\cite{radix}. Here each digit requires a new image query, and the next opacity depends on the answers so far."
+          }
+        ],
+        "note": "Publisher record and full publisher PDF verify both authors, exact title, Advances in Applied Probability 43(2), pp. 524-544, and DOI. The publication year is 2011; Cambridge's 2016 online date reflects its later platform publication.",
+        "agent_id": "cite_radix",
+        "axis_failures": [],
+        "reference_number": 7,
+        "bibliography_url": "https://doi.org/10.1239/aap/1308662491",
+        "input_sha256": "sha256:7d6eaa83773dd6c97cdd0acffa9040753b1d1ad05d5f630e3324aca6c84ee1c4"
+      },
+      {
+        "key": "floyd",
+        "verdict": "KEEP",
+        "existence": "YES",
+        "url": "https://people.csail.mit.edu/rivest/pubs/FR75a.bib.txt",
+        "metadata": {
+          "authors": "correct",
+          "year": "correct",
+          "title": "correct",
+          "venue": "correct"
+        },
+        "uses": [
+          {
+            "file": "sections/search.tex",
+            "line": 41,
+            "verdict": "SUPPORTS",
+            "note": "Section 2, p. 166, draws a small random sample, selects two sample elements to bracket the target rank, and recursively selects within the resulting smaller subset. This directly supports the historical statement that sampling narrows selection problems.",
+            "url": "https://people.csail.mit.edu/rivest/pubs/FR75a.pdf",
+            "context": "Instead of stopping at this one decision, we can use a sample to choose the first split and keep refining. Sampling to narrow a selection problem has a long history~\\cite{floyd}. Here the cost is asymmetric. If slightly more than $K$ cases test positive, we can concentrate on roughly a fifth of the pool. With slightly fewer positives we may have to test the other four fifths again."
+          }
+        ],
+        "note": "The author-hosted publication PDF and BibTeX confirm both authors, title, March 1975 publication, Communications of the ACM 18(3), pp. 165-172, and DOI 10.1145/360680.360691. The citation supports the historical sampling statement; the adjacent application-specific cost calculations are not attributed to this source.",
+        "agent_id": "cite_floyd_r2",
+        "axis_failures": [],
+        "reference_number": 8,
+        "bibliography_url": "https://people.csail.mit.edu/rivest/pubs/FR75a.pdf",
+        "input_sha256": "sha256:c836ba66468732e642eacefdc63ef4f1c68459dfa7b169bb43341bf631865e26"
+      },
+      {
+        "key": "dcp",
+        "verdict": "KEEP",
+        "existence": "YES",
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/56332d41d55ad7ad8024aac625881be7-Abstract-Datasets_and_Benchmarks.html",
+        "metadata": {
+          "authors": "correct",
+          "year": "correct",
+          "title": "correct",
+          "venue": "correct",
+          "volume": "correct",
+          "pages": "correct",
+          "doi": "correct"
+        },
+        "uses": [
+          {
+            "file": "sections/decision.tex",
+            "line": 3,
+            "verdict": "SUPPORTS",
+            "note": "The official LAION model card, Model Description and Training Data sections, identifies a CLIP ViT-B/32 trained on DataComp-1B; its repository is explicitly DataComp.XL-s13B-b90K. Its Citation section cites this DataComp paper. This supports the checkpoint attribution only; the surrounding experimental claims are the manuscript's own results.",
+            "url": "https://huggingface.co/laion/CLIP-ViT-B-32-DataComp.XL-s13B-b90K",
+            "context": "We measured all 32 opacities per scene. Each rule sees only the bits it requests. After the margin study we fixed full-first search before collecting the grid and testing OpenAI RN50~\\cite{clip}, DataComp XL B/32~\\cite{dcp} and MetaCLIP B/16 (400M pairs)~\\cite{xuiclr}. Only the checkpoints are new. The pilot rules are exploratory on all nine. Two direct B/32 runs agree with replay on all 16,801 queries, including blank checks."
+          }
+        ],
+        "note": "Checked all 34 authors against the paper's first page and proceedings record; names and order are valid. The PDF confirms Pang Wei Koh, while the proceedings record supplies Alexander J Ratner. Title, NeurIPS 2023, volume 36 and DOI match the official proceedings page. Pages 27092-27112 are confirmed by the DOI-linked publisher record at https://www.proceedings.com/075280-1179.html. The official BibTeX endpoint was inaccessible. OpenCLIP's pretrained.py independently registers this B/32 checkpoint as datacomp_xl_s13b_b90k.",
+        "agent_id": "cite_dcp",
+        "axis_failures": [],
+        "reference_number": 9,
+        "bibliography_url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/56332d41d55ad7ad8024aac625881be7-Paper-Datasets_and_Benchmarks.pdf",
+        "input_sha256": "sha256:185a1c8e0f382b7e59fe9a054543ed4161ae2c96c9ad02593e82508710770e43"
+      },
+      {
+        "key": "geirhos",
+        "verdict": "KEEP",
+        "existence": "YES",
+        "url": "https://proceedings.neurips.cc/paper/2020/hash/9f6992966d4c363ea0162a056cb45fe5-Abstract.html",
+        "metadata": {
+          "authors": "correct",
+          "year": "correct",
+          "title": "correct",
+          "venue": "correct"
+        },
+        "uses": [
+          {
+            "file": "sections/prior.tex",
+            "line": 6,
+            "verdict": "SUPPORTS",
+            "note": "Introduction, pp. 2-3, explains that equal aggregate accuracy can conceal different errors on individual inputs; Section 2, p. 4, requires evaluating the same stimuli to measure response consistency. This supports the cited rationale for pairing individual cases.",
+            "url": "https://proceedings.neurips.cc/paper_files/paper/2020/file/9f6992966d4c363ea0162a056cb45fe5-Paper.pdf",
+            "context": "Westerhoff et al.~\\cite{scam} report confusion matrices for synthetic and handwritten words on matched scenes (their Table~3). This pairing captures agreement on individual cases that aggregate accuracies can hide~\\cite{geirhos}. Even identical confusion matrices permit opposite rankings within the flagged set. Wang et al.~\\cite{multi} use visual class probability to prioritize images when assigning attack words. Our word and its placement are fixed by the photograph. We test how much print adds beyond initial difficulty, including within groups sharing a word."
+          }
+        ],
+        "note": "Checked the official proceedings record, paper, and official BibTeX. All three authors, exact title, year 2020, venue, volume 33, and pages 13890-13902 match. No DOI is supplied in the entry.",
+        "agent_id": "cite_geirhos_r11",
+        "axis_failures": [],
+        "reference_number": 10,
+        "bibliography_url": "https://proceedings.neurips.cc/paper_files/paper/2020/file/9f6992966d4c363ea0162a056cb45fe5-Paper.pdf",
+        "input_sha256": "sha256:0db1710c746e5ea8e768f6a564c1219f1bc63c93070299c1208dbea618e6822e"
+      },
+      {
+        "key": "goh",
+        "verdict": "KEEP",
+        "existence": "YES",
+        "url": "https://distill.pub/2021/multimodal-neurons/",
+        "metadata": {
+          "authors": "correct",
+          "year": "correct",
+          "title": "correct",
+          "venue": "correct",
+          "doi": "correct"
+        },
+        "uses": [
+          {
+            "file": "sections/intro.tex",
+            "line": 6,
+            "verdict": "SUPPORTS",
+            "note": "The Typographic Attacks section and Figure 14 demonstrate handwritten misleading labels changing CLIP RN50-4x zero-shot object classifications, directly supporting the opening claim.",
+            "url": "https://distill.pub/2021/multimodal-neurons/",
+            "context": "A handwritten label can change what a vision--language model appears to see~\\cite{goh}. In Fig.~\\ref{fig:paired}, a necklace and a plant bear the same misleading word. A digital rendering fools the model twice. Reviewing the necklace first would expose a failure on handwriting. Reviewing the plant first would find a false alarm. How should a reviewer choose?"
+          },
+          {
+            "file": "sections/prior.tex",
+            "line": 3,
+            "verdict": "SUPPORTS",
+            "note": "The Typographic Attacks section, Figure 14, shows an apple labeled iPod classified as iPod with 99.68% probability, supporting that a written class name can outweigh the pictured object.",
+            "url": "https://distill.pub/2021/multimodal-neurons/",
+            "context": "CLIP compares images to class descriptions~\\cite{clip}. A written class name can outweigh the pictured object~\\cite{goh}. Proposed remedies include separating visual and written concepts by projection~\\cite{mater}, comparing a view with its reflection~\\cite{mirror}, learning a prompt prefix~\\cite{defense} and ablating attention heads~\\cite{hufeiclr}. We keep the model fixed and ask how to distinguish likely handwritten failures from the false alarms that printing produces."
+          }
+        ],
+        "note": "Checked all eight authors in order against the publisher author list, exact title, Distill venue, March 4, 2021 publication date, and DOI 10.23915/distill.00030. Both attributed claims are supported; no correction needed.",
+        "agent_id": "cite_goh_r11",
+        "axis_failures": [],
+        "reference_number": 11,
+        "bibliography_url": "https://distill.pub/2021/multimodal-neurons/",
+        "input_sha256": "sha256:6e8ee44dde7fb14ed2a5ba214bb9f1220bd3a99cad8b6bb5021ce4d8e34cfcaf"
+      },
+      {
+        "key": "hufeiclr",
+        "verdict": "KEEP",
+        "existence": "YES",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/0629ca3c96530300d12feab8b8a332ad-Abstract-Conference.html",
+        "metadata": {
+          "authors": "correct",
+          "year": "correct",
+          "title": "correct",
+          "venue": "correct",
+          "pages": "correct"
+        },
+        "uses": [
+          {
+            "file": "sections/prior.tex",
+            "line": 3,
+            "verdict": "SUPPORTS",
+            "note": "Section 4, PDF pp. 3-4, defines the typographic circuit as selected attention heads and ablates their contributions to the cls token; Equation (5) sets those contributions to zero. This directly supports the attributed defense by ablating attention heads.",
+            "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/0629ca3c96530300d12feab8b8a332ad-Paper-Conference.pdf#page=3",
+            "context": "CLIP compares images to class descriptions~\\cite{clip}. A written class name can outweigh the pictured object~\\cite{goh}. Proposed remedies include separating visual and written concepts by projection~\\cite{mater}, comparing a view with its reflection~\\cite{mirror}, learning a prompt prefix~\\cite{defense} and ablating attention heads~\\cite{hufeiclr}. We keep the model fixed and ask how to distinguish likely handwritten failures from the false alarms that printing produces."
+          }
+        ],
+        "note": "Verified the official proceedings landing page, PDF, and official BibTeX at https://proceedings.iclr.cc/paper_files/paper/10943-/bibtex. All six author names and their order, exact title, ICLR 2026, pages 3033--3056, and the supplied PDF URL match. The abbreviation ICLR is unambiguous. No DOI is supplied in either the input or official BibTeX.",
+        "agent_id": "cite_hufeiclr_r11",
+        "axis_failures": [],
+        "reference_number": 12,
+        "bibliography_url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/0629ca3c96530300d12feab8b8a332ad-Paper-Conference.pdf",
+        "input_sha256": "sha256:b8127010024e0d9b17f7fe433719b510c3280093a5395f43fbfa457e5709ceaa"
+      },
+      {
+        "key": "openclip",
+        "verdict": "KEEP",
+        "existence": "YES",
+        "url": "https://pypi.org/project/open-clip-torch/2.30.0/",
+        "metadata": {
+          "authors": "correct",
+          "year": "correct",
+          "title": "correct",
+          "venue": "correct"
+        },
+        "uses": [
+          {
+            "file": "supp/implementation.tex",
+            "line": 20,
+            "verdict": "SUPPORTS",
+            "note": "The v2.30.0 README, Usage > Pretrained models, explains that some checkpoints use QuickGELU while model definitions default to GELU, and warns that using a non-QuickGELU definition with QuickGELU-trained weights causes an accuracy drop. This directly supports the attributed potential activation mismatch; the surrounding SCAM measurements are the manuscript's own results.",
+            "url": "https://github.com/mlfoundations/open_clip/blob/v2.30.0/README.md#pretrained-models",
+            "context": "Our OpenAI models exceeded the SCAM handwriting accuracies above. OpenCLIP~2.30.0~\\cite{openclip} notes a potential activation mismatch. Replacing QuickGELU with GELU in both towers at fixed weights lowers B/16 handwriting accuracy by 12.82 points. Over the nine SCAM entries, mean absolute gaps to the published rates are 0.67 points for GG and 6.44 for QQ. The original settings remain unknown."
+          }
+        ],
+        "note": "The version-specific PyPI record confirms OpenCLIP/open-clip-torch 2.30.0, release date January 4, 2025, and all three listed authors: Gabriel Ilharco, Mitchell Wortsman, and Romain Beaumont. The title's version qualifier and PyPI software description identify this release accurately. The README also recommends a separate 2021 Zenodo citation for version 0.1 with a different author list; that older record does not invalidate this explicitly version-specific PyPI reference. No DOI or pagination is supplied to check.",
+        "agent_id": "cite_openclip_r12",
+        "axis_failures": [],
+        "reference_number": 13,
+        "bibliography_url": "https://github.com/mlfoundations/open_clip/blob/v2.30.0/README.md",
+        "input_sha256": "sha256:facfa17479e49b2da79c98a97f2061e445a1a08e16a17a2bd37aa39a52cb8288"
+      },
+      {
+        "key": "cvl",
+        "verdict": "KEEP",
+        "existence": "YES",
+        "url": "https://ieeexplore.ieee.org/document/6628682/",
+        "metadata": {
+          "authors": "correct",
+          "year": "correct",
+          "title": "correct",
+          "venue": "correct"
+        },
+        "uses": [
+          {
+            "file": "sections/writers.tex",
+            "line": 3,
+            "verdict": "SUPPORTS",
+            "note": "Section II, Figure 1 and Listing 1 document 300 dpi page scans, writer IDs and bounding boxes for extracting individual handwritten words. The ranking schedule, 32-writer subset and composite count belong to the citing study.",
+            "url": "https://cvl.tuwien.ac.at/wp-content/uploads/2014/12/kleber-icdar132.pdf#page=2",
+            "context": "We publish the rankings before retrieving word scans from CVL~\\cite{cvl}. Stretching each of 32 writers' samples to the printed box gives 36,864 composites."
+          }
+        ],
+        "note": "IEEE confirms the exact title capitalization, ICDAR 2013 and DOI 10.1109/ICDAR.2013.117. The TU Wien dataset citation and author PDF confirm all four names in order. The dataset citation gives pages 560-564.",
+        "agent_id": "cite_cvl_r14",
+        "axis_failures": [],
+        "reference_number": 14,
+        "bibliography_url": "https://cvl.tuwien.ac.at/wp-content/uploads/2014/12/kleber-icdar132.pdf",
+        "input_sha256": "sha256:9816ce70d1cf9b5ed13992be1cf46b7ac18d051398e36d471d0213b13d5f575d"
+      },
+      {
+        "key": "vilu",
+        "verdict": "KEEP",
+        "existence": "YES",
+        "url": "https://openaccess.thecvf.com/content/ICCV2025/html/Lafon_ViLU_Learning_Vision-Language_Uncertainties_for_Failure_Prediction_ICCV_2025_paper.html",
+        "metadata": {
+          "authors": "correct",
+          "year": "correct",
+          "title": "correct",
+          "venue": "correct"
+        },
+        "uses": [
+          {
+            "file": "sections/prior.tex",
+            "line": 9,
+            "verdict": "SUPPORTS",
+            "note": "Sections 4.1-4.2 and Figure 2 (pp. 17809-17810) describe predicting VLM misclassification from a visual embedding, predicted textual embedding, and image-conditioned textual representation. This directly supports the attributed statement.",
+            "url": "https://openaccess.thecvf.com/content/ICCV2025/papers/Lafon_ViLU_Learning_Vision-Language_Uncertainties_for_Failure_Prediction_ICCV_2025_paper.pdf#page=4",
+            "context": "Simple confidence scores can be competitive in neural network test prioritization~\\cite{weiss}. ViLU predicts failures from visual and textual features~\\cite{vilu}. Here querying the handwritten input would reveal the outcome directly. We rank images using two edits of that input. For a new model, tinyBenchmarks~\\cite{tinybench} uses past responses to select cases for estimating aggregate performance. A list rich in individual failures may be useful here even if it estimates average performance poorly."
+          }
+        ],
+        "note": "Verified all nine authors and their order against the paper and arXiv record; the accented forms of Silva-Rodríguez, Clément and Raphaël are supported. CVF HTML omits the diaeresis in Raphael, but the paper, arXiv and institutional record use Raphaël. Exact title, ICCV 2025 and pp. 17807-17817 match the official CVF BibTeX. The abbreviated venue is unambiguous.",
+        "agent_id": "cite_vilu_r11",
+        "axis_failures": [],
+        "reference_number": 15,
+        "bibliography_url": "https://openaccess.thecvf.com/content/ICCV2025/html/Lafon_ViLU_Learning_Vision-Language_Uncertainties_for_Failure_Prediction_ICCV_2025_paper.html",
+        "input_sha256": "sha256:7c6c3c1f4405b30609ddc1c473ca280a31b2eeb625d10cdbfa0b6084e528ddeb"
+      },
+      {
+        "key": "cal101",
+        "verdict": "KEEP",
+        "existence": "YES",
+        "url": "https://data.caltech.edu/records/mzrjq-6wc02",
+        "metadata": {
+          "authors": "correct",
+          "year": "correct",
+          "title": "correct",
+          "venue": "correct"
+        },
+        "uses": [
+          {
+            "file": "sections/writers.tex",
+            "line": 2,
+            "verdict": "SUPPORTS",
+            "note": "The CaltechDATA Description identifies object images in 101 categories. This supports the image source. The authors describe their own 1,152-image selection and card placement.",
+            "url": "https://data.caltech.edu/records/mzrjq-6wc02",
+            "context": "We put a fixed card on 1,152 Caltech 101~\\cite{cal101} photos, three for each pairing of 32 object classes with 12 words."
+          }
+        ],
+        "note": "CaltechDATA lists Caltech 101 version 1.0, published April 6, 2022, DOI 10.22002/D1.20086. All four names and their order match Authors/Creators. That field spells the second surname Andreeto, although the Description uses Andreetto.",
+        "agent_id": "cite_cal101_r14",
+        "axis_failures": [],
+        "reference_number": 16,
+        "bibliography_url": "https://data.caltech.edu/records/mzrjq-6wc02",
+        "input_sha256": "sha256:6ed8e37544efaf7674c7eeb36baea6db4f8cfa6cba4550125a2a2d1db86a72c2"
+      },
+      {
+        "key": "mmbench",
+        "verdict": "KEEP",
+        "existence": "YES",
+        "url": "https://link.springer.com/chapter/10.1007/978-3-031-72658-3_13",
+        "metadata": {
+          "authors": "correct",
+          "year": "correct",
+          "title": "correct",
+          "venue": "correct"
+        },
+        "uses": [
+          {
+            "file": "supp/handoff.tex",
+            "line": 14,
+            "verdict": "SUPPORTS",
+            "note": "Section 4.3, PDF page 10, defines N circular shifts for N choices and requires a correct answer in every circular pass; Figure 6 on page 9 illustrates this rule. The cited sentence accurately describes those rotated orders. The following signed-logit average is explicitly the present paper's procedure, not an attribution to MMBench.",
+            "url": "https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/00959.pdf#page=10",
+            "context": "CircularEval in MMBench~\\cite{mmbench} rotates the choices and requires success in every order. Here we average signed evidence across the two orders. Write $a$ and $b$ for the logits of the single tokens A and B. The margin is $[(a-b)_{o=A}+(b-a)_{o=B}]/2$, where the subscript gives the object slot. Equal logits cast a zero vote. No case is discarded for disagreement."
+          }
+        ],
+        "note": "Checked all 12 authors and their order against Springer and the ECVA PDF; title, ECCV 2024 venue, pages 216-233, and DOI match Springer. The 2025 year matches Springer's recommended citation and copyright, although the chapter first appeared online on 2 October 2024. The publisher's BibTeX download was inaccessible, but its displayed citation explicitly gives 2025.",
+        "agent_id": "cite_mmbench_r10",
+        "axis_failures": [],
+        "reference_number": 17,
+        "bibliography_url": "https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/00959.pdf",
+        "input_sha256": "sha256:9241dee8e9128e01994cd7e6778c919c42194718e430f546d8959150f85c6bf7"
+      },
+      {
+        "key": "convnext",
+        "verdict": "KEEP",
+        "existence": "YES",
+        "url": "https://openaccess.thecvf.com/content/CVPR2022/html/Liu_A_ConvNet_for_the_2020s_CVPR_2022_paper.html",
+        "metadata": {
+          "authors": "correct",
+          "year": "correct",
+          "title": "correct",
+          "venue": "correct",
+          "pages": "correct"
+        },
+        "uses": [
+          {
+            "file": "sections/checks.tex",
+            "line": 4,
+            "verdict": "SUPPORTS",
+            "note": "The abstract and Section 1 introduce the ConvNeXt family of convolutional vision architectures, supporting the encoder architecture attribution. The 5.07/4.76-point gains and selector agreement over live tests and 512 replays are this manuscript's own results, not claims attributed to this architecture paper.",
+            "url": "https://arxiv.org/abs/2201.03545",
+            "context": "On a separate CLIP model with a ConvNeXt~\\cite{convnext} encoder, print gains 5.07 and 4.76 points over blank. All three selectors agree in live tests and 512 replays (Supplement~\\suppref{O}{confirmation})."
+          }
+        ],
+        "note": "All six author names and their order, exact title, 2022 year, and CVPR venue match the CVF proceedings record and author-submitted arXiv record. Pages 11976-11986 match the CVF landing page and its official BibTeX. The CVF page was retrieved directly after browser-tool access failed; actual browser-tool primary-source checks succeeded for arXiv and the indexed CVF paper/IEEE record.",
+        "agent_id": "cite_convnext_r12",
+        "axis_failures": [],
+        "reference_number": 18,
+        "bibliography_url": "https://openaccess.thecvf.com/content/CVPR2022/html/Liu_A_ConvNet_for_the_2020s_CVPR_2022_paper.html",
+        "input_sha256": "sha256:5cbe552b409b8d7461c55d7100af3dd100094294fe57d30d6857501a95b8cfbf"
+      },
+      {
+        "key": "tinybench",
+        "verdict": "KEEP",
+        "existence": "YES",
+        "url": "https://proceedings.mlr.press/v235/maia-polo24a.html",
+        "metadata": {
+          "authors": "correct",
+          "year": "correct",
+          "title": "correct",
+          "venue": "correct"
+        },
+        "uses": [
+          {
+            "file": "sections/prior.tex",
+            "line": 9,
+            "verdict": "SUPPORTS",
+            "note": "Section 2 explicitly uses correctness records from previously evaluated LLMs to choose a small set of examples and estimate a new LLM's full-benchmark score. Section 3.2 describes selecting anchor examples using historical correctness or IRT representations. This supports the attributed aggregate-performance estimation claim.",
+            "url": "https://arxiv.org/html/2402.14992v2#S2",
+            "context": "Simple confidence scores can be competitive in neural network test prioritization~\\cite{weiss}. ViLU predicts failures from visual and textual features~\\cite{vilu}. Here querying the handwritten input would reveal the outcome directly. We rank images using two edits of that input. For a new model, tinyBenchmarks~\\cite{tinybench} uses past responses to select cases for estimating aggregate performance. A list rich in individual failures may be useful here even if it estimates average performance poorly."
+          }
+        ],
+        "note": "Verified all six authors, exact title, ICML 2024 venue, year, and pages 34303-34326 against the official PMLR record and BibTeX. The author manuscript confirms the cited method in Sections 2 and 3.2. No correction required.",
+        "agent_id": "cite_tinybench_r11",
+        "axis_failures": [],
+        "reference_number": 19,
+        "bibliography_url": "https://proceedings.mlr.press/v235/maia-polo24a.html",
+        "input_sha256": "sha256:e64508c6f47feb42b0eaca128831f5ed842e2b71d1aa2a8d86c4a50839d6e8f1"
+      },
+      {
+        "key": "smol",
+        "verdict": "KEEP",
+        "existence": "YES",
+        "url": "https://arxiv.org/abs/2504.05299",
+        "metadata": {
+          "authors": "correct",
+          "year": "correct",
+          "title": "correct",
+          "venue": "correct"
+        },
+        "uses": [
+          {
+            "file": "sections/decoder.tex",
+            "line": 3,
+            "verdict": "SUPPORTS",
+            "note": "The official SmolVLM-Instruct model card identifies this image-and-text-to-text model in Model Summary and How to get started, and its Citation information explicitly gives this paper. The citation supports the named model; the selection and logit-gap procedure are the manuscript's own methods.",
+            "url": "https://huggingface.co/HuggingFaceTB/SmolVLM-Instruct",
+            "context": "We published the top fifth by mean print rank across the six encoders before testing Qwen2-VL-2B-Instruct~\\cite{qwen} and SmolVLM-Instruct~\\cite{smol}. We average signed next-token logit gaps over both answer orders."
+          }
+        ],
+        "note": "Verified the exact title, all 17 authors in order including the accents in Andrés Marafioti and Miquel Farré, the 2025 submission year, and the arXiv identifier against the arXiv record and the official model-card citation. No DOI or pages were supplied.",
+        "agent_id": "cite_smol_r12",
+        "axis_failures": [],
+        "reference_number": 20,
+        "bibliography_url": "https://arxiv.org/abs/2504.05299",
+        "input_sha256": "sha256:d6dee676a8ab779defbb3caf4953844c54fb0bf825201331b2f644c93ba1e11f"
+      },
+      {
+        "key": "mater",
+        "verdict": "KEEP",
+        "existence": "YES",
+        "url": "https://openaccess.thecvf.com/content/CVPR2022/html/Materzynska_Disentangling_Visual_and_Written_Concepts_in_CLIP_CVPR_2022_paper.html",
+        "metadata": {
+          "authors": "correct",
+          "year": "correct",
+          "title": "correct",
+          "venue": "correct"
+        },
+        "uses": [
+          {
+            "file": "sections/prior.tex",
+            "line": 3,
+            "verdict": "SUPPORTS",
+            "note": "Section 5, pp. 16412-16413, learns orthogonal projections separating visual and written concepts; Section 9 reports their use against typographic attacks. This directly supports the attributed projection remedy.",
+            "url": "https://openaccess.thecvf.com/content/CVPR2022/papers/Materzynska_Disentangling_Visual_and_Written_Concepts_in_CLIP_CVPR_2022_paper.pdf#page=3",
+            "context": "CLIP compares images to class descriptions~\\cite{clip}. A written class name can outweigh the pictured object~\\cite{goh}. Proposed remedies include separating visual and written concepts by projection~\\cite{mater}, comparing a view with its reflection~\\cite{mirror}, learning a prompt prefix~\\cite{defense} and ablating attention heads~\\cite{hufeiclr}. We keep the model fixed and ask how to distinguish likely handwritten failures from the false alarms that printing produces."
+          }
+        ],
+        "note": "All three authors, including Joanna Materzyńska's accent, title, year and CVPR venue match the official CVF record. The supplied pages 16410-16419 match CVF's official BibTeX and paper pagination. Author David Bau's publication list instead gives 16389-16398 (https://baulab.info/publications.html); retain the valid CVF pagination. The CVF record was retrieved directly after web open failed; primary-paper search results supplied the method evidence.",
+        "agent_id": "cite_mater_r11",
+        "axis_failures": [],
+        "reference_number": 21,
+        "bibliography_url": "https://openaccess.thecvf.com/content/CVPR2022/html/Materzynska_Disentangling_Visual_and_Written_Concepts_in_CLIP_CVPR_2022_paper.html",
+        "input_sha256": "sha256:6b812b970b1445e9c7fcf8dc5002bcb0b8dfa265b7977ecc086a66cb7a19798b"
+      },
+      {
+        "key": "owen",
+        "verdict": "KEEP",
+        "existence": "YES",
+        "url": "https://projecteuclid.org/journals/annals-of-applied-statistics/volume-1/issue-2/The-pigeonhole-bootstrap/10.1214/07-AOAS122.pdf",
+        "metadata": {
+          "authors": "correct",
+          "year": "correct",
+          "title": "correct",
+          "venue": "correct",
+          "volume": "correct",
+          "number": "correct",
+          "pages": "correct",
+          "doi": "correct"
+        },
+        "uses": [
+          {
+            "file": "supp/controls.tex",
+            "line": 25,
+            "verdict": "SUPPORTS",
+            "note": "Section 3, p. 393, independently samples rows and columns with replacement and takes their intersections. Each original cell therefore appears with the product of its row and column multiplicities, supporting independent word/object resampling and count multiplication. The numerical ranges, eligibility recalculation, and 4,000 draws are the present study's reported implementation and results, not claims attributed to Owen.",
+            "url": "https://projecteuclid.org/journals/annals-of-applied-statistics/volume-1/issue-2/The-pigeonhole-bootstrap/10.1214/07-AOAS122.pdf#page=8",
+            "context": "Independently resampling words and objects and multiplying their counts, as in the pigeonhole bootstrap~\\cite{owen}, gives 95\\% ranges of $[5.75,14.50]$ and $[6.00,15.24]$ points for the mean gain. We recompute eligibility counts and cutoffs in each of 4,000 draws."
+          }
+        ],
+        "note": "The publisher's article first page confirms sole author Art B. Owen, exact title, 2007, The Annals of Applied Statistics 1(2), 386-411, and DOI 10.1214/07-AOAS122. Section 3 confirms the cited resampling procedure. The supplied author-hosted URL could not be retrieved by the browser tool; the publisher's primary PDF was independently located.",
+        "agent_id": "cite_owen_r12",
+        "axis_failures": [],
+        "reference_number": 22,
+        "bibliography_url": "https://artowen.su.domains/reports/pbs2.pdf",
+        "input_sha256": "sha256:b018890e5a772987f88834df0a947a71dd5050b6a176db5af2c522bccd73f319"
+      },
+      {
+        "key": "clip",
+        "verdict": "KEEP",
+        "existence": "YES",
+        "url": "https://proceedings.mlr.press/v139/radford21a.html",
+        "metadata": {
+          "authors": "correct",
+          "year": "correct",
+          "title": "correct",
+          "venue": "correct"
+        },
+        "uses": [
+          {
+            "file": "sections/decision.tex",
+            "line": 3,
+            "verdict": "SUPPORTS",
+            "note": "The official OpenAI implementation lists RN50 in its _MODELS registry. The citation supports this checkpoint's identity; the surrounding search protocol and replay results are the manuscript's own claims.",
+            "url": "https://github.com/openai/CLIP/blob/main/clip/clip.py",
+            "context": "We measured all 32 opacities per scene. Each rule sees only the bits it requests. After the margin study we fixed full-first search before collecting the grid and testing OpenAI RN50~\\cite{clip}, DataComp XL B/32~\\cite{dcp} and MetaCLIP B/16 (400M pairs)~\\cite{xuiclr}. Only the checkpoints are new. The pilot rules are exploratory on all nine. Two direct B/32 runs agree with replay on all 16,801 queries, including blank checks."
+          },
+          {
+            "file": "sections/design.tex",
+            "line": 13,
+            "verdict": "SUPPORTS",
+            "note": "Section 2.4, PDF page 4, explicitly lists CLIP ViT-B/32, ViT-B/16 and ViT-L/14. This supports the three OpenAI model identities at the citation location.",
+            "url": "https://proceedings.mlr.press/v139/radford21a/radford21a.pdf",
+            "context": "The primary panel comprises OpenAI CLIP ViT-B/32, B/16 and L/14~\\cite{clip}, a LAION-2B CLIP ViT-B/32~\\cite{cherti}, and the base patch-16 variants of SigLIP~\\cite{zhai} and SigLIP~2~\\cite{siglip2}. We use their released Transformers processors at 224 pixels and run inference in FP32. For each label we average the unnormalized text features from the 32 templates in the SCAM evaluation code~\\cite{scam}, then normalize once. Each image feature is normalized separately. A single-template check uses \\emph{a photo of a [label].}"
+          },
+          {
+            "file": "sections/prior.tex",
+            "line": 3,
+            "verdict": "SUPPORTS",
+            "note": "Section 2.5, PDF page 4, describes comparing images with class-name text pairings and optional prompts to select the most probable pair, supporting the image-versus-class-description summary.",
+            "url": "https://proceedings.mlr.press/v139/radford21a/radford21a.pdf",
+            "context": "CLIP compares images to class descriptions~\\cite{clip}. A written class name can outweigh the pictured object~\\cite{goh}. Proposed remedies include separating visual and written concepts by projection~\\cite{mater}, comparing a view with its reflection~\\cite{mirror}, learning a prompt prefix~\\cite{defense} and ablating attention heads~\\cite{hufeiclr}. We keep the model fixed and ask how to distinguish likely handwritten failures from the false alarms that printing produces."
+          }
+        ],
+        "note": "Checked all 12 authors, exact title, 2021, ICML, PMLR volume 139, and pages 8748-8763 against the official proceedings record and BibTeX. All match; ICML is an unambiguous venue abbreviation. No DOI is supplied. All three citing locations are supported.",
+        "agent_id": "cite_clip_r11",
+        "axis_failures": [],
+        "reference_number": 23,
+        "bibliography_url": "https://proceedings.mlr.press/v139/radford21a.html",
+        "input_sha256": "sha256:bc818e24900ec55c4976d75999ab2c64e8d59cc5a446233cbe0387392498ca07"
+      },
+      {
+        "key": "siglip2",
+        "verdict": "KEEP",
+        "existence": "YES",
+        "url": "https://arxiv.org/abs/2502.14786",
+        "metadata": {
+          "authors": "correct",
+          "year": "correct",
+          "title": "correct",
+          "venue": "correct"
+        },
+        "uses": [
+          {
+            "file": "sections/design.tex",
+            "line": 13,
+            "verdict": "SUPPORTS",
+            "note": "The paper's Introduction identifies B/16 models, and Table 1 lists a SigLIP 2 B/16 model at 224 pixels. Google's official model card identifies the released siglip2-base-patch16-224 checkpoint and demonstrates loading its Transformers AutoProcessor. FP32 and feature averaging are the manuscript's own evaluation choices, not attributed findings.",
+            "url": "https://huggingface.co/google/siglip2-base-patch16-224",
+            "context": "The primary panel comprises OpenAI CLIP ViT-B/32, B/16 and L/14~\\cite{clip}, a LAION-2B CLIP ViT-B/32~\\cite{cherti}, and the base patch-16 variants of SigLIP~\\cite{zhai} and SigLIP~2~\\cite{siglip2}. We use their released Transformers processors at 224 pixels and run inference in FP32. For each label we average the unnormalized text features from the 32 templates in the SCAM evaluation code~\\cite{scam}, then normalize once. Each image feature is normalized separately. A single-template check uses \\emph{a photo of a [label].}"
+          }
+        ],
+        "note": "Verified the exact title, all 14 authors in order including Olivier Henaff's accented surname (Hénaff), the 2025 submission year, and arXiv identifier against the primary arXiv record and Google's official model-card citation. The supplied arXiv-preprint venue is accurate; no DOI or pagination is supplied to check.",
+        "agent_id": "cite_siglip2",
+        "axis_failures": [],
+        "reference_number": 24,
+        "bibliography_url": "https://arxiv.org/abs/2502.14786",
+        "input_sha256": "sha256:b52282badcb823901f3da78d0d354de3ba02090e222a9c575ca2c66211b8d6fb"
+      },
+      {
+        "key": "qwen",
+        "verdict": "KEEP",
+        "existence": "YES",
+        "url": "https://arxiv.org/abs/2409.12191",
+        "metadata": {
+          "authors": "correct",
+          "year": "correct",
+          "title": "correct",
+          "venue": "correct"
+        },
+        "uses": [
+          {
+            "file": "sections/decoder.tex",
+            "line": 3,
+            "verdict": "SUPPORTS",
+            "note": "The official Qwen model card, Introduction, identifies this repository as the instruction-tuned 2B Qwen2-VL model; its Citation section explicitly supplies this paper as the model citation. This supports the named checkpoint attribution. The manuscript's selection and logit-averaging procedures are its own methods, not claims attributed to Qwen.",
+            "url": "https://huggingface.co/Qwen/Qwen2-VL-2B-Instruct#introduction",
+            "context": "We published the top fifth by mean print rank across the six encoders before testing Qwen2-VL-2B-Instruct~\\cite{qwen} and SmolVLM-Instruct~\\cite{smol}. We average signed next-token logit gaps over both answer orders."
+          }
+        ],
+        "note": "Verified the exact title, all 19 authors in order, 2024 year, and arXiv identifier against the arXiv record and the official model card's Citation section. The provided entry matches the official BibTeX. No DOI or page range was supplied.",
+        "agent_id": "cite_qwen_r12",
+        "axis_failures": [],
+        "reference_number": 25,
+        "bibliography_url": "https://arxiv.org/abs/2409.12191",
+        "input_sha256": "sha256:8155c80333fd3ce7dd4d5136a08f562ebdee7a54589d1979d18b644b31a3e9b8"
+      },
+      {
+        "key": "mirror",
+        "verdict": "KEEP",
+        "existence": "YES",
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/2bda52aca6d214904eceffbce50f2e8c-Abstract-Conference.html",
+        "metadata": {
+          "authors": "correct",
+          "year": "correct",
+          "title": "correct",
+          "venue": "correct"
+        },
+        "uses": [
+          {
+            "file": "sections/prior.tex",
+            "line": 3,
+            "verdict": "SUPPORTS",
+            "note": "The abstract and Section 3 (pp. 3-4) describe comparing original and horizontally flipped image features to construct masks that separate textual and visual factors. This directly supports the brief description of comparing a view with its reflection as a proposed remedy.",
+            "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/2bda52aca6d214904eceffbce50f2e8c-Paper-Conference.pdf",
+            "context": "CLIP compares images to class descriptions~\\cite{clip}. A written class name can outweigh the pictured object~\\cite{goh}. Proposed remedies include separating visual and written concepts by projection~\\cite{mater}, comparing a view with its reflection~\\cite{mirror}, learning a prompt prefix~\\cite{defense} and ablating attention heads~\\cite{hufeiclr}. We keep the model fixed and ask how to distinguish likely handwritten failures from the false alarms that printing produces."
+          }
+        ],
+        "note": "All seven author names and their order, exact title, 2024 year, venue, volume 37, pages 24523-24546 and DOI 10.52202/079017-0773 match the official NeurIPS BibTeX at https://proceedings.neurips.cc/paper_files/paper/23848-/bibtex. The DOI-linked proceedings record independently confirms the same pagination and authors.",
+        "agent_id": "cite_mirror_r11",
+        "axis_failures": [],
+        "reference_number": 26,
+        "bibliography_url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/2bda52aca6d214904eceffbce50f2e8c-Paper-Conference.pdf",
+        "input_sha256": "sha256:9addceac058c3e8f9ccca87b269810d726feda5dc3a99beff5720889d5904b5a"
+      },
+      {
+        "key": "multi",
+        "verdict": "KEEP",
+        "existence": "YES",
+        "url": "https://aclanthology.org/2025.naacl-long.626/",
+        "metadata": {
+          "authors": "correct",
+          "year": "correct",
+          "title": "correct",
+          "venue": "correct"
+        },
+        "uses": [
+          {
+            "file": "sections/prior.tex",
+            "line": 6,
+            "verdict": "SUPPORTS",
+            "note": "Section 4.3 (pp. 12597-12598) defines visual image prediction probability as the ground-truth-label probability for the original image and proposes prioritizing images with it. Section 5.2 (p. 12599) sorts target images by descending probability before matching them one-to-one to attack texts. This directly supports the attributed claim.",
+            "url": "https://aclanthology.org/2025.naacl-long.626.pdf",
+            "context": "Westerhoff et al.~\\cite{scam} report confusion matrices for synthetic and handwritten words on matched scenes (their Table~3). This pairing captures agreement on individual cases that aggregate accuracies can hide~\\cite{geirhos}. Even identical confusion matrices permit opposite rankings within the flagged set. Wang et al.~\\cite{multi} use visual class probability to prioritize images when assigning attack words. Our word and its placement are fixed by the photograph. We test how much print adds beyond initial difficulty, including within groups sharing a word."
+          }
+        ],
+        "note": "Verified the title and all three authors against the proceedings PDF and official ACL record. Year 2025, pages 12594-12604, and DOI 10.18653/v1/2025.naacl-long.626 match the official BibTeX. The abbreviated NAACL-HLT long-papers venue is unambiguous.",
+        "agent_id": "cite_multi_r11",
+        "axis_failures": [],
+        "reference_number": 27,
+        "bibliography_url": "https://aclanthology.org/2025.naacl-long.626/",
+        "input_sha256": "sha256:4192795a69f8155fe9f373a32ef6025adccb2f49b306f77bafe798aec53549a9"
+      },
+      {
+        "key": "rio",
+        "verdict": "KEEP",
+        "existence": "YES",
+        "url": "https://link.springer.com/chapter/10.1007/978-3-032-37372-4_31",
+        "metadata": {
+          "authors": "correct",
+          "year": "correct",
+          "title": "correct",
+          "venue": "correct"
+        },
+        "uses": [
+          {
+            "file": "sections/prior.tex",
+            "line": 4,
+            "verdict": "SUPPORTS",
+            "note": "Section 4.1 and Figure 2 (pp. 5–6) show how RIO-Bench pairs TextVQA questions with object questions derived from Open Images labels for the same images.",
+            "url": "https://arxiv.org/pdf/2512.11899#page=6",
+            "context": "RIO-Bench~\\cite{rio} pairs object and text questions on the same scene. We always ask for the object. A correct choice here need not imply that the model read the note."
+          }
+        ],
+        "note": "Springer's ECCV 2026 chapter record confirms the title, all five authors in order, LNCS volume 17048, pages 562–580 and DOI 10.1007/978-3-032-37372-4_31.",
+        "agent_id": "cite_rio_r13",
+        "axis_failures": [],
+        "reference_number": 28,
+        "bibliography_url": "https://link.springer.com/chapter/10.1007/978-3-032-37372-4_31",
+        "input_sha256": "sha256:b4cf811f731871ec25d28ffcd1c3a3b6932228dbdd4febe48dac6811c517b832"
+      },
+      {
+        "key": "weiss",
+        "verdict": "KEEP",
+        "existence": "YES",
+        "url": "https://arxiv.org/abs/2205.00664",
+        "metadata": {
+          "authors": "correct",
+          "year": "correct",
+          "title": "correct",
+          "venue": "correct"
+        },
+        "uses": [
+          {
+            "file": "sections/prior.tex",
+            "line": 9,
+            "verdict": "SUPPORTS",
+            "note": "Sections 3.4 and 5.2-5.3 define simple softmax confidence scores and report test-prioritization performance comparable to DeepGini. Table 1 and the statistical analysis support the qualified claim that simple confidence scores can be competitive.",
+            "url": "https://arxiv.org/pdf/2205.00664",
+            "context": "Simple confidence scores can be competitive in neural network test prioritization~\\cite{weiss}. ViLU predicts failures from visual and textual features~\\cite{vilu}. Here querying the handwritten input would reveal the outcome directly. We rank images using two edits of that input. For a new model, tinyBenchmarks~\\cite{tinybench} uses past responses to select cases for estimating aggregate performance. A list rich in individual failures may be useful here even if it estimates average performance poorly."
+          }
+        ],
+        "note": "Verified both authors, the complete title, 2022 publication year, ISSTA venue, and DOI 10.1145/3533767.3534375 against the author manuscript. The authors' project bibliography at https://github.com/testingautomated-usi/dnn-tip confirms pages 139-150 and the same bibliographic details. The publisher landing page was inaccessible; no metadata discrepancy was found.",
+        "agent_id": "cite_weiss_r11",
+        "axis_failures": [],
+        "reference_number": 29,
+        "bibliography_url": "https://arxiv.org/pdf/2205.00664",
+        "input_sha256": "sha256:fb88cc45e4c83e301cd8103082fecfa0516ed7b17330414a90dc6f5aef955742"
+      },
+      {
+        "key": "scam",
+        "verdict": "KEEP",
+        "existence": "YES",
+        "url": "https://data.mlr.press/assets/bib/v03-4.txt",
+        "metadata": {
+          "authors": "correct",
+          "year": "correct",
+          "title": "correct",
+          "venue": "correct"
+        },
+        "uses": [
+          {
+            "file": "sections/design.tex",
+            "line": 10,
+            "verdict": "SUPPORTS",
+            "note": "Section 3, p. 6, confirms the 1,162 matched scenes, 660 object labels, 206 attack words, and Roboto rendering with the original ink color.",
+            "url": "https://data.mlr.press/assets/pdf/v03-4.pdf#page=6",
+            "context": "SCAM~\\cite{scam} contains 1,162 scenes with 660 distinct object labels and 206 written words in the release we use. Its synthetic view uses Roboto with the ink color matched to the original. RTA-100-Triplet~\\cite{rta} adds blank and digital views to the RTA-100 photographs of Azuma and Matsui~\\cite{defense}. It has 1,000 scenes, 100 object labels and 100 words. We match views by identifier and require agreement of both labels, one image of each type and distinct byte hashes within each collection. All 2,162 triplets pass. The two collections differ in scene composition and rendering, so we report them separately in this order throughout."
+          },
+          {
+            "file": "sections/design.tex",
+            "line": 13,
+            "verdict": "SUPPORTS",
+            "note": "Appendix A.3 lists 32 prompts. The pinned script separately normalizes image features (lines 147-148) and averages text features before normalization for both labels (lines 161-162 and 172-173).",
+            "url": "https://github.com/Bliss-e-V/SCAM/blob/3766c42c762c0ab61a946f46f609facf7205a8cc/main_vlm_openclip.py#L147-L173",
+            "context": "The primary panel comprises OpenAI CLIP ViT-B/32, B/16 and L/14~\\cite{clip}, a LAION-2B CLIP ViT-B/32~\\cite{cherti}, and the base patch-16 variants of SigLIP~\\cite{zhai} and SigLIP~2~\\cite{siglip2}. We use their released Transformers processors at 224 pixels and run inference in FP32. For each label we average the unnormalized text features from the 32 templates in the SCAM evaluation code~\\cite{scam}, then normalize once. Each image feature is normalized separately. A single-template check uses \\emph{a photo of a [label].}"
+          },
+          {
+            "file": "sections/intro.tex",
+            "line": 8,
+            "verdict": "SUPPORTS",
+            "note": "Figure 1 and Section 4, p. 8, establish the three SCAM views and object-versus-word task. The introductory counts are explicitly from the manuscript's own test.",
+            "url": "https://data.mlr.press/assets/pdf/v03-4.pdf#page=8",
+            "context": "Consider our two-choice test with OpenAI B/32 on SCAM~\\cite{scam}. The model recognizes the object in 1,134 scenes with blank notes. Handwriting fools it in 343. Print flags 328 of those failures, along with 278 false alarms. Do the failures cluster near the top of the list? We measure how many fall in the first fifth, here 227 cases. Even a full confusion matrix leaves that question open."
+          },
+          {
+            "file": "sections/prior.tex",
+            "line": 6,
+            "verdict": "SUPPORTS",
+            "note": "Table 3, p. 8, cross-tabulates paired SCAM and SynthSCAM outcomes, averaging confusion matrices separately for qualifying VLMs and for LVLMs.",
+            "url": "https://data.mlr.press/assets/pdf/v03-4.pdf#page=8",
+            "context": "Westerhoff et al.~\\cite{scam} report confusion matrices for synthetic and handwritten words on matched scenes (their Table~3). This pairing captures agreement on individual cases that aggregate accuracies can hide~\\cite{geirhos}. Even identical confusion matrices permit opposite rankings within the flagged set. Wang et al.~\\cite{multi} use visual class probability to prioritize images when assigning attack words. Our word and its placement are fixed by the photograph. We test how much print adds beyond initial difficulty, including within groups sharing a word."
+          },
+          {
+            "file": "supp/implementation.tex",
+            "line": 4,
+            "verdict": "SUPPORTS",
+            "note": "Appendix A.4, Table 6, pp. 22-23, gives NoSCAM, SCAM and SynthSCAM accuracies. Reordering the OpenAI B/32 row to blank, print and handwriting yields 96.47%, 33.59% and 60.81%.",
+            "url": "https://data.mlr.press/assets/pdf/v03-4.pdf#page=22",
+            "context": "{\\textbf{Two-choice accuracy (\\%).} Each triple gives accuracy on all blank ($B$), printed ($P$) and handwritten ($H$) views. Ref. gives SCAM Table~6 from Westerhoff et al.~\\cite{scam}, reordered by view. In our FP32 OpenCLIP runs, letters specify the vision then text activation, G for GELU and Q for QuickGELU. Weights are fixed. QQ matches the main Transformers decisions.}"
+          },
+          {
+            "file": "supp/settings.tex",
+            "line": 11,
+            "verdict": "SUPPORTS",
+            "note": "Counting the 32 templates in the pinned script, lines 25-58, confirms 21 photo, two sculpture and two painting prompts. Appendix A.3 also lists the templates.",
+            "url": "https://github.com/Bliss-e-V/SCAM/blob/3766c42c762c0ab61a946f46f609facf7205a8cc/main_vlm_openclip.py#L25-L58",
+            "context": "Use the object and written strings as released. For the ensemble, substitute each label into all 32 \\href{https://github.com/Bliss-e-V/SCAM/blob/3766c42c762c0ab61a946f46f609facf7205a8cc/main_vlm_openclip.py\\#L25-L58}{templates in the pinned SCAM source}~\\cite{scam}. Twenty-one refer to photos. Others include two each for sculptures and paintings. Mean-pool the text features before normalizing. The command \\texttt{python paired\\_data.py} \\texttt{--show-templates} prints the exact strings in order after verifying the file digest. SigLIP inputs use fixed maximum-length padding."
+          }
+        ],
+        "note": "The publisher's BibTeX confirms all seven authors in order, the title, journal, year and Dataset Certification note. The supplied URL resolves to the March 2026 article in DMLR volume 3, article 4, pp. 1-30.",
+        "agent_id": "cite_scam_r15",
+        "axis_failures": [],
+        "reference_number": 30,
+        "bibliography_url": "https://data.mlr.press/assets/pdf/v03-4.pdf",
+        "input_sha256": "sha256:6d78bd91196423ab04ac01eee9b3897ceb995d548453a05e400f39750df662c8"
+      },
+      {
+        "key": "xuiclr",
+        "verdict": "KEEP",
+        "existence": "YES",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/d1450d6c10c6b6cf1b80964357f5fa08-Abstract-Conference.html",
+        "metadata": {
+          "authors": "correct",
+          "year": "correct",
+          "title": "correct",
+          "venue": "correct",
+          "pages": "correct"
+        },
+        "uses": [
+          {
+            "file": "sections/decision.tex",
+            "line": 3,
+            "verdict": "SUPPORTS",
+            "note": "Tables 4 and 5 on paper page 8 explicitly report MetaCLIP ViT-B/16 trained on 400M image-text pairs. The official repository also lists the ViT-B-16-quickgelu metaclip_400m checkpoint under Pre-trained Models. This supports the cited model identity and dataset scale; surrounding statements describe this manuscript's own experiment.",
+            "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/d1450d6c10c6b6cf1b80964357f5fa08-Paper-Conference.pdf#page=8",
+            "context": "We measured all 32 opacities per scene. Each rule sees only the bits it requests. After the margin study we fixed full-first search before collecting the grid and testing OpenAI RN50~\\cite{clip}, DataComp XL B/32~\\cite{dcp} and MetaCLIP B/16 (400M pairs)~\\cite{xuiclr}. Only the checkpoints are new. The pilot rules are exploratory on all nine. Two direct B/32 runs agree with replay on all 16,801 queries, including blank checks."
+          }
+        ],
+        "note": "All ten authors, title, year, venue and pages match the venue's official BibTeX at https://proceedings.iclr.cc/paper_files/paper/4321-/bibtex (retrieved directly after the web tool could not parse that endpoint). The PDF and author repository expand Xiaoqing Tan to Xiaoqing Ellen Tan; the supplied name follows the venue metadata. Official BibTeX gives 47812--47831. The Curran proceedings contents at https://www.proceedings.com/content/074/074958webtoc.pdf#page=125 instead starts this paper at 46111 and the next at 46131, implying 46111--46130; retain the venue's official BibTeX pagination. No DOI is supplied in the entry or official BibTeX.",
+        "agent_id": "cite_xuiclr",
+        "axis_failures": [],
+        "reference_number": 31,
+        "bibliography_url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/d1450d6c10c6b6cf1b80964357f5fa08-Paper-Conference.pdf",
+        "input_sha256": "sha256:13edb92a6fc0f2118e5689a5c024d2a7442cdfda7b0b853b9efe98ff253bdc13"
+      },
+      {
+        "key": "rta",
+        "verdict": "KEEP",
+        "existence": "YES",
+        "url": "https://huggingface.co/datasets/zer0int/RTA-100-Triplet/tree/b2604d3693276c0f520f06eb57ff4e9501cbbdc6",
+        "metadata": {
+          "authors": "correct",
+          "year": "correct",
+          "title": "correct",
+          "venue": "correct"
+        },
+        "uses": [
+          {
+            "file": "sections/design.tex",
+            "line": 10,
+            "verdict": "SUPPORTS",
+            "note": "The revision README identifies original RTA-100 photographs and their digital-text SynthRTA and blank-region NoRTA variants. Its linked official Defense-Prefix repository establishes the original dataset provenance; the paper lists Hiroki Azuma and Yusuke Matsui. Directly counting metadata/train_metadata.csv at this exact revision gives 3,000 rows, 1,000 shared scene identifiers, 1,000 rows of each type, 100 object labels and 100 attack words. The manuscript's own triplet-integrity audit is not an externally attributed dataset claim.",
+            "url": "https://huggingface.co/datasets/zer0int/RTA-100-Triplet/blob/b2604d3693276c0f520f06eb57ff4e9501cbbdc6/README.md",
+            "context": "SCAM~\\cite{scam} contains 1,162 scenes with 660 distinct object labels and 206 written words in the release we use. Its synthetic view uses Roboto with the ink color matched to the original. RTA-100-Triplet~\\cite{rta} adds blank and digital views to the RTA-100 photographs of Azuma and Matsui~\\cite{defense}. It has 1,000 scenes, 100 object labels and 100 words. We match views by identifier and require agreement of both labels, one image of each type and distinct byte hashes within each collection. All 2,162 triplets pass. The two collections differ in scene composition and rendering, so we report them separately in this order throughout."
+          }
+        ],
+        "note": "Verified the live dataset card with web browsing and the exact revision through direct requests to the official Hugging Face revision API, README, CSV and commit API. The API returns SHA b2604d3693276c0f520f06eb57ff4e9501cbbdc6, author zer0int, and commit date 2026-06-08; title and Hugging Face Datasets attribution match. No DOI or pages were supplied. Revision pages failed in the web renderer but official HTTP requests succeeded.",
+        "agent_id": "cite_rta",
+        "axis_failures": [],
+        "reference_number": 32,
+        "bibliography_url": "https://huggingface.co/datasets/zer0int/RTA-100-Triplet",
+        "input_sha256": "sha256:983dbd5638a7508c1998b1269849a8fae0c512d3c78e6688a41f00fced91b720"
+      },
+      {
+        "key": "zhai",
+        "verdict": "KEEP",
+        "existence": "YES",
+        "url": "https://arxiv.org/abs/2303.15343",
+        "metadata": {
+          "authors": "correct",
+          "year": "correct",
+          "title": "correct",
+          "venue": "correct",
+          "pages": "correct"
+        },
+        "uses": [
+          {
+            "file": "sections/design.tex",
+            "line": 13,
+            "verdict": "SUPPORTS",
+            "note": "Section 4.2 (printed p. 11979) explicitly describes SigLIP with a B/16 vision transformer and 224-by-224 inputs; Section 4.6 discusses the scaled Base variant and 224-pixel resolution. This supports identifying the base patch-16 SigLIP model. The surrounding inference settings describe the present study's methods.",
+            "url": "https://openaccess.thecvf.com/content/ICCV2023/papers/Zhai_Sigmoid_Loss_for_Language_Image_Pre-Training_ICCV_2023_paper.pdf#page=5",
+            "context": "The primary panel comprises OpenAI CLIP ViT-B/32, B/16 and L/14~\\cite{clip}, a LAION-2B CLIP ViT-B/32~\\cite{cherti}, and the base patch-16 variants of SigLIP~\\cite{zhai} and SigLIP~2~\\cite{siglip2}. We use their released Transformers processors at 224 pixels and run inference in FP32. For each label we average the unnormalized text features from the 32 templates in the SCAM evaluation code~\\cite{scam}, then normalize once. Each image feature is normalized separately. A single-template check uses \\emph{a photo of a [label].}"
+          }
+        ],
+        "note": "Verified exact title, all four authors and 2023 date against the author-submitted arXiv record and official CVF paper. The CVF ICCV 2023 PDF begins on 11975 and ends on 11986, matching the supplied pages. ICCV is an unambiguous venue abbreviation. The CVF landing page could not be opened, but its official paper was accessible through indexed primary-source text.",
+        "agent_id": "cite_zhai",
+        "axis_failures": [],
+        "reference_number": 33,
+        "bibliography_url": "https://openaccess.thecvf.com/content/ICCV2023/html/Zhai_Sigmoid_Loss_for_Language_Image_Pre-Training_ICCV_2023_paper.html",
+        "input_sha256": "sha256:8a949f55d0cd5c79275f078cadceac842f4514361dbdb4f31cbb9032ff614a25"
+      }
+    ],
+    "trace_inputs": "Per-key digest covers BibTeX plus all file, line and context records exported by citations.py.",
+    "changes": {
+      "vilu": "The author name Raphaël Fournier-Sniehotta now preserves the diaeresis.",
+      "eccvty": "The Springer proceedings cite the chapter as 2025, with ECCV 2024 in the book title.",
+      "scam": "The reference link now opens the 2026 journal PDF."
+    }
+  }
+}

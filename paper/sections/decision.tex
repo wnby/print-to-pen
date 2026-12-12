@@ -1,0 +1,24 @@
+\subsection{Testing the search}
+\paragraph{Protocol.}
+We measured all 32 opacities per scene. Each rule sees only the bits it requests. After the margin study we fixed full-first search before collecting the grid and testing OpenAI RN50~\cite{clip}, DataComp XL B/32~\cite{dcp} and MetaCLIP B/16 (400M pairs)~\cite{xuiclr}. Only the checkpoints are new. The pilot rules are exploratory on all nine. Two direct B/32 runs agree with replay on all 16,801 queries, including blank checks.
+
+\paragraph{Full opacity first.}
+Search recovers 62.47\% and 53.26\% on the initial six (Table~\ref{tab:decision}). At 2.30 and 2.99 calls per case, it gains 2.85 points $[2.07,3.83]$ and 6.05 points $[4.85,7.24]$ over four fixed probes. Against the print margin the differences are $+2.18$ and $-0.79$ points. Even an exact first crossing can miss a failure (Fig.~\ref{fig:failure}). Reversals occur in 92 of 6,883 and 118 of 5,911 paths.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/failure.pdf}
+\caption{\textbf{An earlier flip can be misleading.} OpenAI B/32 switches to \emph{honey} earlier for the brush. Both choices persist. The brush flips at 12.5\% and the safe at 25\%. Search picks the brush. The safe ends farther across the boundary ($p=-0.082$ vs.\ $-0.012$). The print margin picks the safe, the only failure in handwriting. Crops of 0660 and 0076 from \scamcredit.}
+\label{fig:failure}
+\end{figure}
+
+\paragraph{Sampling.}
+Using 128 pilot cases to choose a single opacity recovers 59.33\% and 50.82\% at 1.56 and 1.65 calls on the initial six. Sample with 32 pilot cases reaches 62.35\% and 53.07\% at 1.52 and 1.62 calls. Relative to Search, mean absolute recall changes are 0.13 and 0.20 points. Sample needs more rounds on average and more queries on both SigLIPs on SCAM.
+
+\paragraph{Could two questions suffice?}
+On monotone paths, probing the true cutoff $c$ and $c-1$ suffices (Table~\suptab{S16}{adjacent}{two}). Transferring the best pair gives 51.23\% and 49.00\%. Mixtures chosen using target errors in hindsight give 62.43\% and 52.98\% at 1.28 and 1.31 calls (Table~\suptab{S15}{tworounds}{two}).
+
+\emph{Adjacent} replaces the unknown cutoff by the seventh smallest bin in Sample's 32 cases. It asks at this level and then one level lower in the unresolved group. Sample gains 3.90 and 2.24 points over this rule. If we instead keep Sample's first two post-pilot splits, continuing adds 1.12 and 2.53 points at 0.19 and 0.28 extra calls. On SigLIP with SCAM stopping early wins by 0.15 points (Supplement~\suppref{V}{pilot-pair}).
+
+\paragraph{Timing.}
+Sample trades fewer queries on average for more sequential rounds. On one RTX 5060, Sample used less total time than Search across 12 paired trials in 16 of 18 pools. Three median ratios lay within 0.001 of parity. On a separate MetaCLIP B/32, Sample took 4\% and 9\% longer overall even with fresh pilot ranks. We exclude eligibility (Supplement~\suppref{N}{timing}).

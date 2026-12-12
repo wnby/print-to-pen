@@ -1,0 +1,15 @@
+\suppage{The cost of screening and the price of review}{
+\renewcommand{\stablefont}{\footnotesize}
+\sfig[.94\textwidth]{wall-time}{\textbf{Paired trials on one RTX 5060.} The 12 gray dots per row have small vertical offsets. Ratios below one favor Sample. Lines separate the initial six, additional three and timing-only MetaCLIP B/32. The figure uses cached pilot ranks.}
+\smallskip
+\stable{timed}{lrrrrrrrrrrrrrr}
+{\textbf{Selection on demand.} A is Search. B is Sample with 32 pilot cases. We report mean queries per eligible case (Q), sequential rounds, recall and absolute recall gap in points. Seconds are medians. B/A ratios use the median of paired ratios or the sum of times. Wins count pairs favoring B.}
+{&&&\multicolumn{2}{c}{Q}&\multicolumn{2}{c}{Rounds}&\multicolumn{3}{c}{Recall (\%)}&\multicolumn{2}{c}{Seconds}&\multicolumn{2}{c}{Time ratio}&\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-10}\cmidrule(lr){11-12}\cmidrule(lr){13-14}
+Checkpoint & $N$ & $F$ & A & B & A & B & A & B & Gap & A & B & Med. & Sum & Wins}
+}
+\paragraph{Measurement.}
+After one warm-up pair we alternate order. We synchronize CUDA before selection and after computing review weights. Batches hold up to 32 images. We exclude input preparation, eligibility, handwriting and disk writes.
+\newpage
+\paragraph{Fresh arithmetic.}
+Warm-up cached one integer rank. We repeated MetaCLIP B/32 with fresh ranks as originally planned. Both runs used the same seeds and recomputed all decisions. Both times, B took 4\% and 9\% longer overall.
