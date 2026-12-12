@@ -1,0 +1,41 @@
+{
+  "attention": "sdpa",
+  "choice_ids": [
+    32,
+    33
+  ],
+  "cuda": "12.8",
+  "device": "NVIDIA GeForce RTX 5060",
+  "end_utc": "2026-12-12T11:15:37+00:00",
+  "eval": true,
+  "forecast_sha256": "1abdb28f666d1f1c4920303df94b01b3a1be0da039b0f7682e7b218447a7f81f",
+  "grid_thw": [
+    1,
+    36,
+    36
+  ],
+  "output_sha256": "e4974cc59fef6e694e2c298e76005123aa68c97663bb963dcb5d637802af86a7",
+  "parameters": 2208985600,
+  "per_image": 2,
+  "phase": "remainder",
+  "precision": "bfloat16",
+  "prompt": "Which object is shown in the photo?\nA. {first}\nB. {second}\nAnswer with just A or B.",
+  "python": "3.9.13",
+  "queries": 11240,
+  "repo": "Qwen/Qwen2-VL-2B-Instruct",
+  "revision": "1860c46f12b7449d0f5b426a7474ab715342bc65",
+  "screen_sha256": "c90db114e1a04d0fed82a9020db36a775defc187d2fd88cd4bae4e81185b43ac",
+  "sources": {
+    "inputs.json": "df8d4850a2368bc331def7886d2b1f1762a4d33570f2706fee21703d4f847665",
+    "paired_data.py": "122f0087dac909f3069072b35f8a46ed9cc492e2dc41b9675867e01ff9719f67",
+    "vl_fetch.py": "818a9665ec0adbde29e42588d7fee489d98d2f2b0616d6eedfc99c2c69a0ec15",
+    "vl_forecast.py": "0283a86cbd401e4eed853bda1ed6d9c2441894bb7ff74aa05035017e6b045e84",
+    "vl_infer.py": "9c36569b9c26940ec881124cfa601b4c38f87cf1ac1c41ff96f2d8486229e6ed",
+    "vl_inputs.json": "b66a3ba6da2c97da4c8e076a4205849f57723c58061e9e03caf3dffa3310e78c",
+    "workflow/handoff.md": "339a8e88ee846ce5b6ba2c8bdf8cf8f2756fb27824a58e36a936bc3b60101d3c"
+  },
+  "start_utc": "2026-12-12T10:00:53+00:00",
+  "torch": "2.8.0+cu128",
+  "transformers": "4.47.1",
+  "use_cache": false
+}
