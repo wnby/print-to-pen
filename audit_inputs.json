@@ -1,0 +1,32 @@
+{
+  "oc_b32": {
+    "repo": "timm/vit_base_patch32_clip_224.openai",
+    "revision": "a6f597a30f7b82c51704746581f9a4e41421e878",
+    "files": {
+      "open_clip_model.safetensors": {
+        "bytes": 605143284,
+        "sha256": "e6d1bd7789aa45192b3bf90570a789b478bae1b74ebcce7eddd908e83a2b7c31"
+      }
+    }
+  },
+  "oc_b16": {
+    "repo": "timm/vit_base_patch16_clip_224.openai",
+    "revision": "977e3dd0ec55ab8da155f2fbeb6b5f54948b6e3d",
+    "files": {
+      "open_clip_model.safetensors": {
+        "bytes": 598516980,
+        "sha256": "4b8699299b1e8997753c64b052ba32031449d5d853f55a039148560ee02b820f"
+      }
+    }
+  },
+  "oc_l14": {
+    "repo": "timm/vit_large_patch14_clip_224.openai",
+    "revision": "18d0535469bb561bf468d76c1d73aa35156c922b",
+    "files": {
+      "open_clip_model.safetensors": {
+        "bytes": 1710517724,
+        "sha256": "9ce2e8a8ebfff3793d7d375ad6d3c35cb9aebf3de7ace0fc7308accab7cd207e"
+      }
+    }
+  }
+}

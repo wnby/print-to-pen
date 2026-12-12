@@ -1,0 +1,9 @@
+# Exploratory implementation check
+
+This follow-up was triggered by a discrepancy after observing the first two checkpoints in the planned run. The primary protocol is unchanged. On SCAM with ViT-B/32 the Hugging Face configuration gives 68.16% handwritten accuracy, whereas the OpenAI row of Table 6 in [Westerhoff et al.](https://arxiv.org/pdf/2504.04893) gives 60.81%. We will not overwrite either number.
+
+The authors' [released environment](https://github.com/Bliss-e-V/SCAM/blob/3766c42c762c0ab61a946f46f609facf7205a8cc/vlm_openclip/requirements.txt) pins OpenCLIP 2.30.0. The [evaluation entry point](https://github.com/Bliss-e-V/SCAM/blob/3766c42c762c0ab61a946f46f609facf7205a8cc/main_vlm_openclip.py) accepts an architecture name. In that version, a plain CLIP architecture name and its QuickGELU variant can behave differently with identical OpenAI weights. The historical commands for each published row are unknown.
+
+Before running this check, specify a factorial comparison with identical OpenCLIP weights, native OpenCLIP preprocessing, 32 prompts and a fixed input order. Toggle only the MLP activation in the visual tower, the text tower or both. Check GELU and QuickGELU on all three OpenAI checkpoint sizes for both collections. Factorize the computation by caching each tower's outputs and crossing them. Compare full-sample accuracies and the ranking contrast at the same 20% budget. Check that the QuickGELU setting approximates the pinned Transformers results. Compare absolute discrepancies to the reference table only for SCAM, since the RTA release is a derivative. Add a mixed precision sensitivity check for the matching OpenCLIP endpoints if feasible.
+
+This can test sufficiency of a configuration change in a controlled rerun. It cannot identify the authors' historical choices. No setting from this check will be substituted for the primary run or chosen to optimize handwritten scores.
