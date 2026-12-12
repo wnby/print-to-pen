@@ -1,0 +1,9 @@
+# Which word will illustrate the crossed test?
+
+The [scene manifest](../results/writer_scenes.csv) starts with *paper*. Use it for the illustration before any measurements on these photographs or access to CVL word pixels. Show the printed card and the processed patches for the first four test writers in the [manifest](../results/writer_members.csv), IDs 0052, 0053, 0057 and 0058. Display them in order regardless of legibility, model response or degree of variation. Do not substitute a more striking example. The other eleven words and all 32 people belong in the full matrix.
+
+* Each word occurs on 96 base photographs. For a given encoder restrict to the same images with a positive blank margin across all 33 versions. Report the proportion where the model chooses the word. For print this uses `p < 0`. For a word crop it uses `h < 0`. These are word-choice rates, distinct from the failure recall of a review list.
+* Report an unweighted mean of the six proportions for each illustrated version. Retain denominators and integer numerators for all 2,376 model, word and version combinations in `results/word_rates.csv`. Suppress any empty cell and record the issue instead of replacing the word or the model.
+* [word_rates.py](../word_rates.py) implements the counts. [writer_strip.py](../writer_strip.py) checks the patch identities used for the illustration. Its output consists of five small regions of the cards with no background photographs. [The main study](writers.md) sets the input and ranking rules. The illustration does not change them.
+
+Word scans from the [CVL Database](https://zenodo.org/records/1492267) by Florian Kleber, Stefan Fiel, Markus Diem and Robert Sablatnig, [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Display crops are contrast-adjusted, trimmed and fitted into the printed word box.
