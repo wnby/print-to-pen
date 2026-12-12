@@ -5,3 +5,5 @@
 *.npz binary
 *.sty -text
 *.bst -text
+# Preserve the measured Windows manifest byte for byte, including its CRLFs.
+/inputs.json -text -eol whitespace=cr-at-eol
