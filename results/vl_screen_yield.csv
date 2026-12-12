@@ -1,0 +1,7 @@
+dataset,slot,checked,prompts,correct_blank,hits,precision
+scam,both,233,932,227,84,0.360515021459
+scam,A,233,466,227,116,0.497854077253
+scam,B,233,466,227,56,0.240343347639
+rta,both,200,800,197,99,0.495
+rta,A,200,400,195,119,0.595
+rta,B,200,400,196,73,0.365
