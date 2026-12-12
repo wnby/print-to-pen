@@ -27,3 +27,7 @@ results/.vl_*.incomplete
 results/vl_*.partial
 results/.smol_*.incomplete
 results/smol_*.partial
+results/.prefix_*.incomplete
+results/prefix_*.partial
+writer-cache/
+results/.writer_*.partial
