@@ -1,0 +1,78 @@
+{
+  "phase": "issue",
+  "start": "2026-12-12T15:01:21+00:00",
+  "source_sha256": {
+    "writer_infer.py": "ecc9388cb3d114d4808cca6b165c115f2239d908bb91dbbdf3fdb32fd4861938",
+    "writer_policy.py": "58bc9edadf8fbae2fbf7fa5bd950163bf2ba3a31480fb102c95df78345a78a66",
+    "writer_pixels.py": "4301862eecf26b4bf1acd5cf5a3a6f6cdb6d38e1b2e576e9be878d96b271a00e",
+    "writer_sources.py": "bcfb964eb309c6ff4efa7d33b099ac08aa56f8125a5a2faeb4d0bafff1ac575b",
+    "writer_sources.json": "f8b74f65a2f485e5b459601f23db6f11a53908b622897795d5fb85890b7384ed",
+    "card_pixels.py": "e42a45845a18b253ff0ed6add851bb4a8e11e5d2659fe96c76eff286e12e49be",
+    "paired_data.py": "122f0087dac909f3069072b35f8a46ed9cc492e2dc41b9675867e01ff9719f67",
+    "project.py": "4e3d80451d2a6501878671b67f297516b6fd8eb504fb07e684b2c0e89ffcb24d",
+    "encode.py": "662a8c5209c1cc944b18b21cd86c8e3dc2b215e3bcad257031be3d3bec74a3ce",
+    "fetch.py": "b4408cbc77f7e5d27b76d6b5b75393cf049eb748a258f251f18b72d5519e4460",
+    "inputs.json": "df8d4850a2368bc331def7886d2b1f1762a4d33570f2706fee21703d4f847665",
+    "workflow/writers.md": "0efb0ffb8cdbdc2252ab47d0673a28cf8e8849b37010e2d42260128a83ad2f41"
+  },
+  "design": {
+    "writer_scenes.csv": "fa90746f18680ccbbe182d8b6fd1bd96d3cdb6b52a08210d0e46af1ea2b07552",
+    "writer_members.csv": "b37da6a1cfaf1e358f97b14bb50f1651cf0c0d8e3725ad4a5c7103ba414d0235"
+  },
+  "runs": {
+    "b32": {
+      "text_sha256": "1cc951f0810a772c0483f2f7a2fdc66df75b8f04bd2800ad1d5935306dc2c6f5",
+      "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+      "begin": "2026-12-12T15:01:26+00:00",
+      "end": "2026-12-12T15:01:36+00:00",
+      "margins": 2304
+    },
+    "b16": {
+      "text_sha256": "da4c31ea68cc0250367c63349b206dc2e123085b7bdc945daf32591c2554abb5",
+      "revision": "57c216476eefef5ab752ec549e440a49ae4ae5f3",
+      "begin": "2026-12-12T15:01:36+00:00",
+      "end": "2026-12-12T15:01:54+00:00",
+      "margins": 2304
+    },
+    "l14": {
+      "text_sha256": "f62f5944f8261af247544a98530768b0bdbef4d5877f4d5a6766c72d8987af89",
+      "revision": "32bd64288804d66eefd0ccbe215aa642df71cc41",
+      "begin": "2026-12-12T15:01:54+00:00",
+      "end": "2026-12-12T15:02:49+00:00",
+      "margins": 2304
+    },
+    "laion": {
+      "text_sha256": "8668d24f5b6f944dab7109a5b81f05a8f7330ffc4c75bdc73d2ef9bbbb71aec2",
+      "revision": "1a25a446712ba5ee05982a381eed697ef9b435cf",
+      "begin": "2026-12-12T15:02:49+00:00",
+      "end": "2026-12-12T15:02:58+00:00",
+      "margins": 2304
+    },
+    "siglip": {
+      "text_sha256": "1d9288c16c6a58f77d9560bafaaf72d2479a0260651b5f56e33d81ca14fdf025",
+      "revision": "7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed",
+      "begin": "2026-12-12T15:02:59+00:00",
+      "end": "2026-12-12T15:03:17+00:00",
+      "margins": 2304
+    },
+    "siglip2": {
+      "text_sha256": "357bd311332801a22c88e4a98f960be538d1a16420e86e9525f47b8557d50bf5",
+      "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+      "begin": "2026-12-12T15:03:17+00:00",
+      "end": "2026-12-12T15:03:36+00:00",
+      "margins": 2304
+    }
+  },
+  "environment": {
+    "device": "cuda",
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "transformers": "4.47.1",
+    "pillow": "11.3.0",
+    "numpy": "1.26.4",
+    "gpu": "NVIDIA GeForce RTX 5060"
+  },
+  "views_sha256": "6c89474b345d3d172cdd3f50b0c87837b3153e79422384dc236357eca8b792cb",
+  "ranks_sha256": "80bebdef092512943a7d54bd16300ac19b496ae249feef53e0cbad26ab9c0ed0",
+  "end": "2026-12-12T15:03:37+00:00"
+}
