@@ -104,7 +104,12 @@ if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser()
     parser.add_argument("--cache", type=Path, default=Path("cache"))
+    parser.add_argument("--show-templates",action="store_true",
+                        help="Print the verified list of label templates, in order, and exit.")
     args = parser.parse_args()
+    if args.show_templates:
+        print(json.dumps(templates(args.cache),ensure_ascii=False,indent=2))
+        raise SystemExit(0)
     report = {ds: summary(load(args.cache, ds)) for ds in DATASETS}
     report["template_count"] = len(templates(args.cache))
     print(json.dumps(report, indent=2))
