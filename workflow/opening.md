@@ -1,0 +1,10 @@
+# Can a reader recover the opening example on a CPU?
+
+This is a replication of a known result. It uses the released SCAM files, OpenAI CLIP ViT-B/32 and the 32 published prompts. The CPU program will start from archive bytes. It will not import the original measurement or analysis modules, read the stored scores, or reuse processed tensors or embeddings. Both programs use the same public weights and underlying Transformers library. The objective is to catch mistakes in grouping, projection, interpolation, prompt averaging and ranking. A second machine, an independently trained model and an independent architecture implementation are outside this check.
+
+* Read [the pinned inputs](../inputs.json) for `scam` and `b32` and [the prompts](templates.json). Match the blank, fully printed and handwritten views for every scene using the archive metadata. Check that the object and competing word match across the three images.
+* On the CPU in single precision, average the text features of the 32 prompts for each label, then normalize. Normalize each image feature and subtract its similarity to the written word from its similarity to the object.
+* Recompute all 3,486 endpoints. For the four scenes illustrated in Figures 1 and 6, also evaluate the 31 interior levels of the interpolated, preprocessed tensor. Export all 3,610 scores before consulting the corresponding GPU records.
+* Compare every margin and sign, the ordering of the four cases, all 31 interior scores per illustrated scene, the failure and overlap counts, the integer quota, recovered counts, and who gets a slot under the blank and print rankings. Report any disagreements. Count pairwise order changes across the common eligible set, including changes to ties. The computational comparison allows `2e-5` absolute score deviation and reports the actual deviation. This tolerance never changes a label, breaks a tie or alters a rank.
+
+The short option computes only the four illustrated cases, including their 31 intermediate levels. It cannot establish population ranks or recovery counts. Neither version changes the scores used by the paper.
