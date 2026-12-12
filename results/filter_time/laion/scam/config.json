@@ -1,0 +1,32 @@
+{
+  "checkpoint": "laion",
+  "revision": "1a25a446712ba5ee05982a381eed697ef9b435cf",
+  "batch": 32,
+  "warmup_pairs": 1,
+  "pairs": 12,
+  "precision": "FP32",
+  "tf32": false,
+  "timer": "perf_counter_ns",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "gpu": "NVIDIA GeForce RTX 5060",
+  "python": "3.9.13",
+  "system": "Windows",
+  "torch": "2.8.0+cu128",
+  "transformers": "4.47.1",
+  "numpy": "1.26.4",
+  "open_clip": "2.30.0",
+  "timm": "1.0.11",
+  "program": {
+    "time_filter": "4ae8c7a48fd2562c8e246e918585233224c167f86b5112570bb3c7dcaf21eea5",
+    "measure_time": "d75f3e4e3295f6b485955c280d0ef212f88d0c8238d087f3d2d06284411b9a80",
+    "measure_panel_time": "41b0e08a00b2ddeed17ac5eb77240783d3262677e755aafd8923d1d2793de379",
+    "opacity": "f24313962c738c7f69642dbce615d248f47a6dbc38ec9cd4f841d65c02ec3709",
+    "exact": "8a415cca73a748377af8d6c5608126bc16b101dadb969523296df652aa083c5f",
+    "split_search": "97d127b87c9fff7a23b84d9fc5ac7724c861c5b1fd73d90fd8e633e45523dce0",
+    "confirmation": "0decde58218325df3bfbb88d530d4ca649d78e05ad730130fbf35b3c79f22cdc",
+    "dense": "4736c92191229cebf569ee9f34c32599f816cf995eeee9eec8a9bdb80db4b5cd",
+    "paired_data": "122f0087dac909f3069072b35f8a46ed9cc492e2dc41b9675867e01ff9719f67"
+  },
+  "dataset": "scam"
+}
