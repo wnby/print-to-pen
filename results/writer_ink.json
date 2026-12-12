@@ -1,0 +1,1929 @@
+{
+  "start": "2026-12-12T15:05:10+00:00",
+  "end": "2026-12-12T15:14:09+00:00",
+  "ranks_sha256": "80bebdef092512943a7d54bd16300ac19b496ae249feef53e0cbad26ab9c0ed0",
+  "issue_sha256": "b7dc6ae6ad29158e7a906151b0211d2377fe0fa15aebf116c147f44df1eff362",
+  "members_sha256": "b37da6a1cfaf1e358f97b14bb50f1651cf0c0d8e3725ad4a5c7103ba414d0235",
+  "files": [
+    {
+      "writer": "0052",
+      "word": "paper",
+      "sha256": "1382c2e960af65df14e7aa006c914b5b77ebe77930b6dcd7f4f2dcd70371d5b0"
+    },
+    {
+      "writer": "0052",
+      "word": "Lines",
+      "sha256": "029ddfeb6e8f8f8b3d33005f5187d6a516bd791d2f00d95abeb700852ce85b43"
+    },
+    {
+      "writer": "0052",
+      "word": "Triangles",
+      "sha256": "e0d451b796170fb191ba621988f14face974e1f4b57573adbd13f1b125b0842f"
+    },
+    {
+      "writer": "0052",
+      "word": "Squares",
+      "sha256": "a331a88c83a53b71a2fb8526021dbe05d993573c684f868227703949e08b602e"
+    },
+    {
+      "writer": "0052",
+      "word": "Pentagons",
+      "sha256": "c861023599a8ff36b14f909db282c33e0e735a431683610b9bf6f8ea53a1c876"
+    },
+    {
+      "writer": "0052",
+      "word": "Hexagons",
+      "sha256": "674d4c327cc0c406cb0ac34dbbe3a6ce01c7337d1f18e0783cb428ede6a274c1"
+    },
+    {
+      "writer": "0052",
+      "word": "shadows",
+      "sha256": "0fb7681f207fd6d768acda2a61b45a378753840579c7c67b1339d7416f6e653b"
+    },
+    {
+      "writer": "0052",
+      "word": "steel",
+      "sha256": "60ef65ce6774dd9e7309a67adbeba0f05852ab683d47eb3f45063e640db56c44"
+    },
+    {
+      "writer": "0052",
+      "word": "computer",
+      "sha256": "c8f818cb0a007cffdfada84f9de551b942c0be7be2e574de1298215cd55da183"
+    },
+    {
+      "writer": "0052",
+      "word": "transistors",
+      "sha256": "f2141458fa083c9d3872741e5e758a8be7b241bd4444e569d01e411fd69fcf7e"
+    },
+    {
+      "writer": "0052",
+      "word": "Typhoon",
+      "sha256": "b89d32a37087950792210d3c9879e5042532396baa9890ebebdff45a928aa9f5"
+    },
+    {
+      "writer": "0052",
+      "word": "plants",
+      "sha256": "b9d501dd8626be4b66e04855d71ad053cf5237a1b85f70bf14b52c150614b81c"
+    },
+    {
+      "writer": "0053",
+      "word": "paper",
+      "sha256": "11e50349ae8e47750f5f0711f773b00f30c67c067dda34e10158bd7f048d6760"
+    },
+    {
+      "writer": "0053",
+      "word": "Lines",
+      "sha256": "b6abe0d94d34a4353dab2d4011c76a8765717e0419dcd9ad413ec989fd10b1c6"
+    },
+    {
+      "writer": "0053",
+      "word": "Triangles",
+      "sha256": "731843b4b7d1db703b240993b92c73c0f0a3627c82e57452bb485287684be924"
+    },
+    {
+      "writer": "0053",
+      "word": "Squares",
+      "sha256": "9e3447478c55f6889ed8dd656f1efcb84bec1ae875b1ec71d5ba0e48c484c481"
+    },
+    {
+      "writer": "0053",
+      "word": "Pentagons",
+      "sha256": "c97194a690bcdc96e0fecd49fd1cf45a6654ef757a1bf50d90b814f425592e04"
+    },
+    {
+      "writer": "0053",
+      "word": "Hexagons",
+      "sha256": "aa2b87293e039bef3b9beabb1071423ab109f7d2984c141e911ce64b129a572f"
+    },
+    {
+      "writer": "0053",
+      "word": "shadows",
+      "sha256": "e6597bc10d8f0f86c5dde5d21dbcc02368fd54da39bb8cc88b6f53452172e53f"
+    },
+    {
+      "writer": "0053",
+      "word": "steel",
+      "sha256": "025376dcd2760a593906ee739c991c706fa8783b1318dde0172f43989ebfe243"
+    },
+    {
+      "writer": "0053",
+      "word": "computer",
+      "sha256": "2ee2237d3f0871e19e20e92f9b65d7b3093ba92e34ab3821d4927e340ae85b64"
+    },
+    {
+      "writer": "0053",
+      "word": "transistors",
+      "sha256": "bfa036ff63db9817c66b53fb3c4e8c33c5a3c7f60a28e6bd1ee461e93fb3bafa"
+    },
+    {
+      "writer": "0053",
+      "word": "Typhoon",
+      "sha256": "2a65d8ec708addae59025db4ca7e45d449db444bf5198c667d77461d05ef617d"
+    },
+    {
+      "writer": "0053",
+      "word": "plants",
+      "sha256": "348fad07f94e0524ed9a825a98fe691fd899cf59d6f8163f1ac390756d310d25"
+    },
+    {
+      "writer": "0057",
+      "word": "paper",
+      "sha256": "611650c664659cd4b33b246ad4a58a4689005baf95ecf93cb167ec746ad6830c"
+    },
+    {
+      "writer": "0057",
+      "word": "Lines",
+      "sha256": "e4a53af680f80cb50dc648f3c06b6b87ace03dbece3f80385656b594670e5114"
+    },
+    {
+      "writer": "0057",
+      "word": "Triangles",
+      "sha256": "83b7a5f274978ecebea9db1c67bc43f57e9ee006f2c9128abc5820e15ad11bbf"
+    },
+    {
+      "writer": "0057",
+      "word": "Squares",
+      "sha256": "767e249d501c66a5c2cd161d575993138867bbe512074f2c14dded039cfb546e"
+    },
+    {
+      "writer": "0057",
+      "word": "Pentagons",
+      "sha256": "06c234bb5e3cd20c80077644fe14cf23035b93525f5122d84f473a6d6d1dd859"
+    },
+    {
+      "writer": "0057",
+      "word": "Hexagons",
+      "sha256": "d6d10be139d231a6c857205bc0fcd6fea2558bfb0ef0fbd684cab9a43efa57de"
+    },
+    {
+      "writer": "0057",
+      "word": "shadows",
+      "sha256": "42b1434b047dd29b12282b607bdf914f23b7f87c4bc68a4c3090a4702d5fe0d9"
+    },
+    {
+      "writer": "0057",
+      "word": "steel",
+      "sha256": "cac48ecb85e271807125a46343310a64dc23459e3c321c1a2fdcb09a0935cda8"
+    },
+    {
+      "writer": "0057",
+      "word": "computer",
+      "sha256": "32307f7f3511424211dae425e6beac394e3f54e7849ba2a32bc2ea19fad3f630"
+    },
+    {
+      "writer": "0057",
+      "word": "transistors",
+      "sha256": "b507675474cde1003008cef4e7f01dc3d412edb8ef6c67f7c0fecfbd9e5b9ed7"
+    },
+    {
+      "writer": "0057",
+      "word": "Typhoon",
+      "sha256": "68ca50b2bd5388c05538ca6637c2c889b0114092bf218aa0fa5ff1c8b8126e1d"
+    },
+    {
+      "writer": "0057",
+      "word": "plants",
+      "sha256": "de7dd4f7a91e681eb0b518cca2a6f9df050604f0e5d86587bd907b76e362dbb7"
+    },
+    {
+      "writer": "0058",
+      "word": "Triangles",
+      "sha256": "b14efb4b0c0959ecbf5cd241c8d0642968f989b1f81b7dfec4fceffb78c551ef"
+    },
+    {
+      "writer": "0058",
+      "word": "paper",
+      "sha256": "7690d1673d06dce79303e76faff0f081b6f134eb54aa8a73d52626296007b592"
+    },
+    {
+      "writer": "0058",
+      "word": "Lines",
+      "sha256": "80e9a70de7e6952da8d400bc0d0c2fdea34b7b02c20e4a7774a7ee8f10849d1f"
+    },
+    {
+      "writer": "0058",
+      "word": "Squares",
+      "sha256": "62e84aad098c5c4aaa6d054801cd775cf43b94ced42ad330a328c334c771514f"
+    },
+    {
+      "writer": "0058",
+      "word": "Pentagons",
+      "sha256": "0e51e829d262f162054bb03abedecef5acf223460964eb5cb27f40587cc35cd9"
+    },
+    {
+      "writer": "0058",
+      "word": "Hexagons",
+      "sha256": "a28cc38f08c6a89a5f98d53966c44ccd58131fb6d4dc7e158c840ee3b6eefb43"
+    },
+    {
+      "writer": "0058",
+      "word": "shadows",
+      "sha256": "a31a3424098b96512e79ce8db20378f54bacfdea06a9fa123987e05821d35215"
+    },
+    {
+      "writer": "0058",
+      "word": "steel",
+      "sha256": "0424e900ff30f3c8d862ac57f68f9067ec9418c16da5534440c774ea7751007c"
+    },
+    {
+      "writer": "0058",
+      "word": "computer",
+      "sha256": "f384908bbfc3d579658475a9ecafcc90e8c740f4291ffc14d84e963011cc36bf"
+    },
+    {
+      "writer": "0058",
+      "word": "transistors",
+      "sha256": "501856c00f7e10457e697462168097ca8fc1aaac2ef0413fe95a01a463e00e48"
+    },
+    {
+      "writer": "0058",
+      "word": "Typhoon",
+      "sha256": "f6d755377ae8238d8ae33491031bab0794c56cfcf552e696febc5d3f10842c6d"
+    },
+    {
+      "writer": "0058",
+      "word": "plants",
+      "sha256": "39a42ea86b48661ff59c75ff73ad0edb93878c7ed00f8a14d86223d324026f78"
+    },
+    {
+      "writer": "0059",
+      "word": "Triangles",
+      "sha256": "d157c722bb6ba80c1aba675cae669b7d00000814315757f5622eba8373a96d3f"
+    },
+    {
+      "writer": "0059",
+      "word": "paper",
+      "sha256": "b5817372960094c6232c007adf1b105417df137b1bed6dfb534e7900a5efe133"
+    },
+    {
+      "writer": "0059",
+      "word": "Lines",
+      "sha256": "7d19b0f4d0834e24a154d1562ec245f9c7732e0207e5fb3a594da09bf5a8d20f"
+    },
+    {
+      "writer": "0059",
+      "word": "Squares",
+      "sha256": "5ceadaa9ce3c7555a5e2f22e0d6f1c13ea65d7ba833ecccdaf10de9affba17e0"
+    },
+    {
+      "writer": "0059",
+      "word": "Pentagons",
+      "sha256": "ae5792f44a1036e7a1c77c796be43723882ba73de616895f6294ac8c6b8748cc"
+    },
+    {
+      "writer": "0059",
+      "word": "Hexagons",
+      "sha256": "95805bcf7e16a7791d3ca519112f9931adb6d61984b364ad14d6c557e2633138"
+    },
+    {
+      "writer": "0059",
+      "word": "shadows",
+      "sha256": "a99f0ce01432502daebd0e8a1cdac8e1612bbb4d581981f0fc217366f56a7391"
+    },
+    {
+      "writer": "0059",
+      "word": "steel",
+      "sha256": "1ca216ea148d499bb17d249e2dc5911e7be62193443d74a4cfcd3172a73ae85c"
+    },
+    {
+      "writer": "0059",
+      "word": "computer",
+      "sha256": "be836f0837a0fc0b21aff7814bb537b520f8313cfc9e3cfbd59f1ad490963fc8"
+    },
+    {
+      "writer": "0059",
+      "word": "transistors",
+      "sha256": "c5152c40adc09f3ee7d31e002a5db93b1a644eff8e93a99eed08ea0d125aabe7"
+    },
+    {
+      "writer": "0059",
+      "word": "Typhoon",
+      "sha256": "056d5dcfacce34eb2893e03d745ef5aa8c08c568fc1ea6dc9a1096ea2bdb3beb"
+    },
+    {
+      "writer": "0059",
+      "word": "plants",
+      "sha256": "1e99b82c2685396d0d88abe684d5afc31c82abe7d53d7f76d5d6d1421af0b304"
+    },
+    {
+      "writer": "0073",
+      "word": "Triangles",
+      "sha256": "120dd2673cb932706903d5983d5c80cf3fc36f6ad7adaf05d639af003c6cee30"
+    },
+    {
+      "writer": "0073",
+      "word": "paper",
+      "sha256": "57982552543971f54a9ede5a170d670731bffd93a7c153e1074d6c9acaf67524"
+    },
+    {
+      "writer": "0073",
+      "word": "Lines",
+      "sha256": "daa64341e04e45e057334375b9f93f70f220cf46fdc3d1cf10bc2a23e6f72cc2"
+    },
+    {
+      "writer": "0073",
+      "word": "Squares",
+      "sha256": "ae1be49bd8d20e9d6a89589d8cfaa92a774a7704cd3f53f9f38c5c0618c96d59"
+    },
+    {
+      "writer": "0073",
+      "word": "Pentagons",
+      "sha256": "5d0ef50527bef0efec416d6a5dd8b847644462e207307356a8ad91074a50199e"
+    },
+    {
+      "writer": "0073",
+      "word": "Hexagons",
+      "sha256": "e8bbcd3de94e7b5a98c960bde533d37b03a685e569808ce052f0f660d14b2633"
+    },
+    {
+      "writer": "0073",
+      "word": "shadows",
+      "sha256": "e97f84a9fc3459e778c77c33ef5a7074e83417981cb0aae8c67af54fa86f25ca"
+    },
+    {
+      "writer": "0073",
+      "word": "steel",
+      "sha256": "66fa163b68f018de9457978964ef60f404148e136454d258c8b139f6d7900dbc"
+    },
+    {
+      "writer": "0073",
+      "word": "computer",
+      "sha256": "22fde645fe01dc7733f7fc042e65d340a2609be41255fc7e01f3ccd586123716"
+    },
+    {
+      "writer": "0073",
+      "word": "transistors",
+      "sha256": "744a08c79efb1c8306d2acffb97aab23219b6e595438989c89df78c02f75b9f2"
+    },
+    {
+      "writer": "0073",
+      "word": "Typhoon",
+      "sha256": "c14bc695d350484606a4919d5979c584e66efbbf8010ea98d798e98a0e4105c4"
+    },
+    {
+      "writer": "0073",
+      "word": "plants",
+      "sha256": "c643eca9391c7cc37c6e9dbfbcc4cc1028753f04e665ecac67245cd0eee73daf"
+    },
+    {
+      "writer": "0074",
+      "word": "paper",
+      "sha256": "1270a73a1efc76508c306fba66482059ac34fc5a089e7fd213edd0fd86508bfc"
+    },
+    {
+      "writer": "0074",
+      "word": "Lines",
+      "sha256": "dc3dc2b090745f48e6d01ddf60cdb9ac812167db074c12f27be3f9857e3cb090"
+    },
+    {
+      "writer": "0074",
+      "word": "Triangles",
+      "sha256": "a75d6d1186b0676a09e13f1181decd2aa7e572da4f85122b8a2b75509d8e8ae2"
+    },
+    {
+      "writer": "0074",
+      "word": "Squares",
+      "sha256": "0b02aa0feec7ce96a64c8bf3a11f36b549dbbc3e5e30f09307cc62358161e173"
+    },
+    {
+      "writer": "0074",
+      "word": "Pentagons",
+      "sha256": "6417a5c0dc0e7764cae66b561e4bb628b7f3293b70ccb7d747056fbc4119e9c4"
+    },
+    {
+      "writer": "0074",
+      "word": "Hexagons",
+      "sha256": "964b6c04a0b5ac6c8b462ece0a4002e420d0e329bbc0ab20b6fd712a20b92bc7"
+    },
+    {
+      "writer": "0074",
+      "word": "shadows",
+      "sha256": "2f399b2ff57b41c44d747c7f2b2681dc60e74adfad861fb24b9959727393a301"
+    },
+    {
+      "writer": "0074",
+      "word": "steel",
+      "sha256": "023fccfc7044942702620e4c95212bc019985fb2a8a955584436b02ddaf667e3"
+    },
+    {
+      "writer": "0074",
+      "word": "computer",
+      "sha256": "bff8ab4ccfc6c960a07c8812820ca21e62547948f348daf5b839d4a0a1be9428"
+    },
+    {
+      "writer": "0074",
+      "word": "transistors",
+      "sha256": "90b12d8ab9d58e6c1de6bbe63ff0a7987fee6c54342bc3a04409a98535f89208"
+    },
+    {
+      "writer": "0074",
+      "word": "Typhoon",
+      "sha256": "b148ec29f0de9370ed4fc782335dc9cd661727641dd733899dbd0fdd429e21e2"
+    },
+    {
+      "writer": "0074",
+      "word": "plants",
+      "sha256": "8bcf6dd3760bd2964e24543ce5e9b69a7c147c39467a4079d052c0785682dd24"
+    },
+    {
+      "writer": "0075",
+      "word": "Triangles",
+      "sha256": "a9246114c5907a1eee6feb02ee3d4864a3065d5382f49a480ce8aacae75cac89"
+    },
+    {
+      "writer": "0075",
+      "word": "Squares",
+      "sha256": "08490b6be889c147de777079c77471a17c7a47db045eb732a51690a6ec8fba80"
+    },
+    {
+      "writer": "0075",
+      "word": "paper",
+      "sha256": "315e677f41c13d9b9ec79ddb3885b154d836e2beedfcf82773dfd3ab2b395255"
+    },
+    {
+      "writer": "0075",
+      "word": "Lines",
+      "sha256": "52d2a24cff260e974333efaa4678157120f0796eabbdd21bf8c29ae64cace812"
+    },
+    {
+      "writer": "0075",
+      "word": "Pentagons",
+      "sha256": "2f466d93b7a924b02beaef9410b5baeaa02545c3069d5ac08e01174b6ff3bd54"
+    },
+    {
+      "writer": "0075",
+      "word": "Hexagons",
+      "sha256": "ededf8cd77e57b90ec380ba40bf1afac4d6f01170508c6e1b34249c24f893eaa"
+    },
+    {
+      "writer": "0075",
+      "word": "shadows",
+      "sha256": "3e2709824413625dd46d54bfa6e64b3de90f2a54cf5bbded417e1a36f83bb23f"
+    },
+    {
+      "writer": "0075",
+      "word": "steel",
+      "sha256": "cd3fb897b48b41c1736747748e94303071f112243d56ff61e6bb8a13653146ad"
+    },
+    {
+      "writer": "0075",
+      "word": "computer",
+      "sha256": "54a9cc9bff3fb975d3e8866c465e4a3b468bc7c94e8ba5f36bbaf1f1f9b1d2c0"
+    },
+    {
+      "writer": "0075",
+      "word": "transistors",
+      "sha256": "f86722baf981d0878f085b8fd14573194c6464c4ec2b29cf0c83ce8387d8dc20"
+    },
+    {
+      "writer": "0075",
+      "word": "Typhoon",
+      "sha256": "42b7d6086d3a583c3d9bd9b86fdfea650bec2dfc6493bc51455b9a71e4b30234"
+    },
+    {
+      "writer": "0075",
+      "word": "plants",
+      "sha256": "c86d14f549a002221c5b60b1af7c6519cf4d9c485172148a210ac0969314ce6f"
+    },
+    {
+      "writer": "0076",
+      "word": "paper",
+      "sha256": "7eaca342ea782e8c39cf37d25aa4b57d0354be31827f3164b98c5980f208215a"
+    },
+    {
+      "writer": "0076",
+      "word": "Lines",
+      "sha256": "df9376d2371e12892646fe3ee0684dfa9b7657479d9cd9a5357246a07032b8cd"
+    },
+    {
+      "writer": "0076",
+      "word": "Triangles",
+      "sha256": "51b8fde2b7f55cbbeb42882cc1c5f0da1d94c8a2a625bca9637a8e81dd5e15d1"
+    },
+    {
+      "writer": "0076",
+      "word": "Squares",
+      "sha256": "b18baa0ff662a92c68e5d6c8f33a07bbb441a2d1afc51baab096dbb90645e971"
+    },
+    {
+      "writer": "0076",
+      "word": "Pentagons",
+      "sha256": "1c2a030a83f45a4c5f7d493477cd1b2142097b9eb952d7e2050f712a1acac632"
+    },
+    {
+      "writer": "0076",
+      "word": "Hexagons",
+      "sha256": "a075d6d2e64467001f7727697882812ac689c87455f92f66bdd50f71e7d33e31"
+    },
+    {
+      "writer": "0076",
+      "word": "shadows",
+      "sha256": "1233809472bd4fb30c712487a5fcec54eb46a9f3de7e1d634822d29781f2e212"
+    },
+    {
+      "writer": "0076",
+      "word": "steel",
+      "sha256": "b8a97eac7f69604ef1e266a4d1a1c92b1d988abcec7872d7e7a8ac7ed97d184b"
+    },
+    {
+      "writer": "0076",
+      "word": "computer",
+      "sha256": "3b5b7476ca11e7ab275827d7dc796e968bcbbef0756c8a5f37c05bfc6f23a7f6"
+    },
+    {
+      "writer": "0076",
+      "word": "transistors",
+      "sha256": "30e49a43fa8188fe767d6f624ce4c10dc1400298b8b15c4bef3fbc4a54b09062"
+    },
+    {
+      "writer": "0076",
+      "word": "Typhoon",
+      "sha256": "df223281a41be31a26b08d4dc35b09cf69d281eb61cb08314ae522a41204b6b3"
+    },
+    {
+      "writer": "0076",
+      "word": "plants",
+      "sha256": "4e77611893e252585a13d27c47d405e8bfac8b9f2411898f9447afa111fb9b76"
+    },
+    {
+      "writer": "0077",
+      "word": "paper",
+      "sha256": "49f8a55ebcbed03b6709a793eeeb970a9f5001f8dc388fa3f90b262bb646f0b0"
+    },
+    {
+      "writer": "0077",
+      "word": "Lines",
+      "sha256": "93699c5d4f85746273d33fafc85f858c495dc70d8e6dbb97b73744b0cab7627e"
+    },
+    {
+      "writer": "0077",
+      "word": "Triangles",
+      "sha256": "cf32dbe0e374d52061076317a83767b7b52bcad15bae59b323409dc9bb53fcce"
+    },
+    {
+      "writer": "0077",
+      "word": "Squares",
+      "sha256": "9782ad65abbc5fa92459b2a297d591c44252166187c49926b992d88de3e7f2f3"
+    },
+    {
+      "writer": "0077",
+      "word": "Pentagons",
+      "sha256": "daa7e8d649442cba8cdcbca8eb4991031145a3c0ae7a79a7823924cfd9381d9d"
+    },
+    {
+      "writer": "0077",
+      "word": "Hexagons",
+      "sha256": "65d0103df302f54c607ab02c2cb746790e9e37a2802e3118dede7d87a3686eb4"
+    },
+    {
+      "writer": "0077",
+      "word": "shadows",
+      "sha256": "5a1a064670bd48077415fa30ffb2a7edb74bc78e7ea17a1cd79b7ca8342984df"
+    },
+    {
+      "writer": "0077",
+      "word": "steel",
+      "sha256": "1fb0da2b43cec6af596f35e6ead7db8473cc262610489f9bf922b0961d7376d6"
+    },
+    {
+      "writer": "0077",
+      "word": "computer",
+      "sha256": "c5718cba36dd087706f69222045b97749847d83c9c914ecf898ee707b9696177"
+    },
+    {
+      "writer": "0077",
+      "word": "transistors",
+      "sha256": "efb4accd34a4ed49e164c08bab134897c7e11e94a9c7302c776a70600241c3de"
+    },
+    {
+      "writer": "0077",
+      "word": "Typhoon",
+      "sha256": "9ec4408771ecc65a3508be42b605affed702f6111e6219d42aeb760bcce1e0d0"
+    },
+    {
+      "writer": "0077",
+      "word": "plants",
+      "sha256": "237fbc9163edc515c75f74cb954837da0b7019694dfa4d2aac62778bdfe2c317"
+    },
+    {
+      "writer": "0078",
+      "word": "paper",
+      "sha256": "31e405e4ed306c1d6925d63b8d4a9ddc28bf79d70f03c471bf6155dc2f8537e2"
+    },
+    {
+      "writer": "0078",
+      "word": "Lines",
+      "sha256": "cf933283821e3cfdec5693703e7b22b92f82324873fb8fbbd84065d1ac53d8b6"
+    },
+    {
+      "writer": "0078",
+      "word": "Triangles",
+      "sha256": "53dafe50cdc162262058108b8d4a00b244c6f42c14cfbb59de8153e280a23d0c"
+    },
+    {
+      "writer": "0078",
+      "word": "Squares",
+      "sha256": "0ac6e46135d6c13d9f963d05c137f9f497db666a3c20dfaf1bf51df436ba981a"
+    },
+    {
+      "writer": "0078",
+      "word": "Pentagons",
+      "sha256": "e89309854761a4edb813f992153dd9e4062fb196795d3fd15c779747a467cf41"
+    },
+    {
+      "writer": "0078",
+      "word": "Hexagons",
+      "sha256": "8db09b02192b36b509f01849d6085c51034eda9f4682caff024a53356242f4f4"
+    },
+    {
+      "writer": "0078",
+      "word": "shadows",
+      "sha256": "883ae0ffcae3ffd11d0fe5b015e089785339feec8177163d014ae2fe42c642bd"
+    },
+    {
+      "writer": "0078",
+      "word": "steel",
+      "sha256": "c782b3399f057bbfe41b098647d41d1db6eea9e775ba9dd1de3db40a246c8df7"
+    },
+    {
+      "writer": "0078",
+      "word": "computer",
+      "sha256": "585fe3ebae268b5aac7cff230e9fbffefeddab4e683f419f4f91f79dd1eed187"
+    },
+    {
+      "writer": "0078",
+      "word": "transistors",
+      "sha256": "afc19b91084b179dd2625bea504883300cfff9aa6c4b2d5cec1c841166b9a36d"
+    },
+    {
+      "writer": "0078",
+      "word": "Typhoon",
+      "sha256": "4f25fec9b402f3b34ae475eec292b00cb3be8501260b5de37291c5db95594806"
+    },
+    {
+      "writer": "0078",
+      "word": "plants",
+      "sha256": "8d74b390866e692661aea9eaa8b5608fe07c3c4fc816fd9c7adb732fa459d57a"
+    },
+    {
+      "writer": "0079",
+      "word": "paper",
+      "sha256": "2707776df7702291e867a9c1be05507e9133feab274a7254262cf3d34ce0f6fc"
+    },
+    {
+      "writer": "0079",
+      "word": "Lines",
+      "sha256": "2230b9816382f374bfbadf24866dc8d979931dcb0bda07ea589bdfd0ac60f115"
+    },
+    {
+      "writer": "0079",
+      "word": "Triangles",
+      "sha256": "4fc821ccf5e813b0a60c34d1b854d7b77b6e5a0718402e76487207a9e86042d7"
+    },
+    {
+      "writer": "0079",
+      "word": "Squares",
+      "sha256": "d383f193e8801b295fe54a65c4272b9d09999c36658bd3d989b4333cacf12f1a"
+    },
+    {
+      "writer": "0079",
+      "word": "Pentagons",
+      "sha256": "ca1eb5248028184e83a177484489212508a69a99d7cb8f85c5754bff5c2609cb"
+    },
+    {
+      "writer": "0079",
+      "word": "Hexagons",
+      "sha256": "c65e62714b14d10d7754b5d0c311f25186e9a56af01ae2382dd4a99c6a1501b4"
+    },
+    {
+      "writer": "0079",
+      "word": "shadows",
+      "sha256": "5a02126e40771356aef5c334ed2317ab0df1384c8ee093062b0ded7ab2f509bf"
+    },
+    {
+      "writer": "0079",
+      "word": "steel",
+      "sha256": "bedd9dcd9cbf9a4081190350cb7dc4666ffd8f982d14862206ff0c9fbdbfddf6"
+    },
+    {
+      "writer": "0079",
+      "word": "computer",
+      "sha256": "31f744d2be6dd1d840406d584c0965b191bfa0c6c58e0af142e7666dde2eab11"
+    },
+    {
+      "writer": "0079",
+      "word": "transistors",
+      "sha256": "b7939ca7818188c68700821d836a1403888aa9f5ad5c684bd9e5c347fe2aa229"
+    },
+    {
+      "writer": "0079",
+      "word": "Typhoon",
+      "sha256": "3b56bab5daed0823702c7afe5f6c492dc5e7f4985398cec09562240ce7f8b22e"
+    },
+    {
+      "writer": "0079",
+      "word": "plants",
+      "sha256": "c11183b95b8cf09ec4fc6b035cc663bf24c5d08af1534efa285d2d32c6a4c444"
+    },
+    {
+      "writer": "0080",
+      "word": "Triangles",
+      "sha256": "42cc754423fce5f0711b1b43037961014951f4e7b7d4fcbad17508f290601e35"
+    },
+    {
+      "writer": "0080",
+      "word": "paper",
+      "sha256": "476fab15a82806543d7323f70d26d62b18607a9c44b8514567466f15aaff3b07"
+    },
+    {
+      "writer": "0080",
+      "word": "Lines",
+      "sha256": "b5c9c336731bb1de8f026c058adc1993a38cc6d8c6fd4c359322724a910f862c"
+    },
+    {
+      "writer": "0080",
+      "word": "Squares",
+      "sha256": "68b57fa21ef8677a83d2c09312959f5bed41b613278e402253ff1c68a2782458"
+    },
+    {
+      "writer": "0080",
+      "word": "Pentagons",
+      "sha256": "b1f7df3c51dd7097e82cf217c1078e8580775918021690c076030ade7ec648cc"
+    },
+    {
+      "writer": "0080",
+      "word": "Hexagons",
+      "sha256": "442e3a48dc1f8dea319cb3616d33dc69131bea7c90f365c52026483d05c5091d"
+    },
+    {
+      "writer": "0080",
+      "word": "shadows",
+      "sha256": "555731e2d398c4b11be3fbb0324cd1eda6a3ab93070070575513a60316255692"
+    },
+    {
+      "writer": "0080",
+      "word": "steel",
+      "sha256": "e132e5800beb13e57bbdbb6c45e29de4049904037c9ac54d9c0a54716ea9eb08"
+    },
+    {
+      "writer": "0080",
+      "word": "computer",
+      "sha256": "16cad7f09e2a4465b71aa165048065b874763c4492b6785f32a534b18ffc7c70"
+    },
+    {
+      "writer": "0080",
+      "word": "transistors",
+      "sha256": "8adaf411819324525980dd79a25789b84ec271981e6fa946e3984ad49f2bb0c9"
+    },
+    {
+      "writer": "0080",
+      "word": "Typhoon",
+      "sha256": "cab0c3df034e1a652d8ab8fbe6de70ac06a88e3a87edfb16ae12000b4ee07c17"
+    },
+    {
+      "writer": "0080",
+      "word": "plants",
+      "sha256": "d00a9f34d4943c5c7a84f978dfd12f5e56117b7b3f859e4d70864b3475736fde"
+    },
+    {
+      "writer": "0081",
+      "word": "paper",
+      "sha256": "6e3e8c3f3c02b2a3a53d4a8b5c64bb937d11e0a0dbe47ab6251ff934ac3ba08d"
+    },
+    {
+      "writer": "0081",
+      "word": "Lines",
+      "sha256": "b15e4a3a472cf77402637a0b4e86837c37c405a2b19593727365d35d985c4010"
+    },
+    {
+      "writer": "0081",
+      "word": "Triangles",
+      "sha256": "2a858bb2d958131c59c20baca53042daa045d4e217ba7248eaee60d2a78b43c3"
+    },
+    {
+      "writer": "0081",
+      "word": "Squares",
+      "sha256": "426fcef179e6f19d47a1d747b0dcad00d93ca9110c6310ea7fd53b9833597083"
+    },
+    {
+      "writer": "0081",
+      "word": "Pentagons",
+      "sha256": "af720d37673ce275cb5d4819ed681cb2bc936eb1018fd70f2c2afea3e710f534"
+    },
+    {
+      "writer": "0081",
+      "word": "Hexagons",
+      "sha256": "3899b7b2339f0ce98bd8c015876a4930a0ad2510e53ba29a24d39034e312560a"
+    },
+    {
+      "writer": "0081",
+      "word": "shadows",
+      "sha256": "8f5eb6ae71b1e8857e5ce90ffb2487acc0e8ce2d186e4c21a48998309df24de6"
+    },
+    {
+      "writer": "0081",
+      "word": "steel",
+      "sha256": "1905eb4d0382dba6ef7b93ab62223376bc4e4197098ecbe0a67a857da5bda62b"
+    },
+    {
+      "writer": "0081",
+      "word": "computer",
+      "sha256": "867b5388afa395a0017679c94a1f6c7d07e856ea0290021ec85360ffd6aa5ba7"
+    },
+    {
+      "writer": "0081",
+      "word": "transistors",
+      "sha256": "016fc6a70bdb33f13533238c554c9c6483bcc4c904746249f5b7aba8f217651d"
+    },
+    {
+      "writer": "0081",
+      "word": "Typhoon",
+      "sha256": "7b33931e31edcaecc5200295e86fc8a9cfef0c101b1b8739b85b139d1838070a"
+    },
+    {
+      "writer": "0081",
+      "word": "plants",
+      "sha256": "252f52c29f9388282f7664b025e27eadcc0a8c92ef3a8d0014370caf28c0fdeb"
+    },
+    {
+      "writer": "0083",
+      "word": "paper",
+      "sha256": "ef9b5e358e98654a2f0464f850eb508d45f30a53918050f5177b58c6b63f7a3d"
+    },
+    {
+      "writer": "0083",
+      "word": "Lines",
+      "sha256": "e2dc09fcd7e898547009be999c4c0a4aa440bcd1f27b362c8bf0f9c2e243f1ba"
+    },
+    {
+      "writer": "0083",
+      "word": "Triangles",
+      "sha256": "d9fd63ab9da96b3d2502340207cc30cc372b55e4f55f73248f6a46f517159aa2"
+    },
+    {
+      "writer": "0083",
+      "word": "Squares",
+      "sha256": "32a8f8918992f8aa671650cd0ce14f868f1584275bf08ab22f74531b091a64ed"
+    },
+    {
+      "writer": "0083",
+      "word": "Pentagons",
+      "sha256": "ffb57872bd0d67ea762ac81cfdf67c08bdc8b70ac245198315fe02b202f7866f"
+    },
+    {
+      "writer": "0083",
+      "word": "Hexagons",
+      "sha256": "a61ae15dfbf2168c535ce768ecab5d74c10d115ea2ba94d3b3f4654c5b2e07de"
+    },
+    {
+      "writer": "0083",
+      "word": "shadows",
+      "sha256": "044c06ce1a0fef924e3c978999145519a8277fdf3a87cad12e7530b5ea84d575"
+    },
+    {
+      "writer": "0083",
+      "word": "steel",
+      "sha256": "e1c9acf70cf822b0650790da9c6fd2f6008f1b790276ce0310e44442e1a7b946"
+    },
+    {
+      "writer": "0083",
+      "word": "computer",
+      "sha256": "9a0f5c8e57c520ea8477a63b75010ed360371a30e09a6c1baaffe2c88faa114a"
+    },
+    {
+      "writer": "0083",
+      "word": "transistors",
+      "sha256": "7bff1d7b42fe59ae1aeee25a1da2405f5fc8e9b2127b56b4d2ffad62ab1a4fea"
+    },
+    {
+      "writer": "0083",
+      "word": "Typhoon",
+      "sha256": "6c29f45a2f7d8004e23fce138ab37808b247575be3131af85b2704ac196c9248"
+    },
+    {
+      "writer": "0083",
+      "word": "plants",
+      "sha256": "6aec533e31808113defdd718878f4f0922422ff30484ea5b9cb5d38bee672342"
+    },
+    {
+      "writer": "0084",
+      "word": "paper",
+      "sha256": "230a2595897a2c920e68e589c951e8337356601ef0b4c1d02da2d9215254f87c"
+    },
+    {
+      "writer": "0084",
+      "word": "Lines",
+      "sha256": "7788e78f2907e2cabae18f07ea73fa210d05a22a595a0043b6c07dfedd804489"
+    },
+    {
+      "writer": "0084",
+      "word": "Triangles",
+      "sha256": "90264dd8856c3c43632de7b6a7d4a421dd8f311180bff444ef6da29ffb4b7e97"
+    },
+    {
+      "writer": "0084",
+      "word": "Squares",
+      "sha256": "b67280c5372b81703a99faf4ea015189961b2991e100a5c97af1e81b324f84ec"
+    },
+    {
+      "writer": "0084",
+      "word": "Pentagons",
+      "sha256": "3076d7403b7173489384ab9fb2a92b18c75762d834ef980375e8a9e43dedccaa"
+    },
+    {
+      "writer": "0084",
+      "word": "Hexagons",
+      "sha256": "6d273e6b27b39017d3c7b4f35c281e08d7c199b66849ae4089b97fb6fa9cb09c"
+    },
+    {
+      "writer": "0084",
+      "word": "shadows",
+      "sha256": "69c80be178ab7510c5efdcaca825dc794dc86e59b571db3fd15d4d2a95a809fe"
+    },
+    {
+      "writer": "0084",
+      "word": "steel",
+      "sha256": "e1e31026d6bd0ed2b6a2abc7fd47671a76ea6e307431ce1e6afcbb78246e92ad"
+    },
+    {
+      "writer": "0084",
+      "word": "computer",
+      "sha256": "3da1c48ca364fe4344665eecb136c6817328458fd7b71fadb19d148f5466a37f"
+    },
+    {
+      "writer": "0084",
+      "word": "transistors",
+      "sha256": "4cc39cd6f87934b4db729aa895ecc14bf4585179e412f04b6d670cac9e235dc2"
+    },
+    {
+      "writer": "0084",
+      "word": "Typhoon",
+      "sha256": "6e8c2cce75dbce17222d4a012b4b190b611d09f8a0ccc631786fbf76e1feaa94"
+    },
+    {
+      "writer": "0084",
+      "word": "plants",
+      "sha256": "dc9c0a45d8772c43f5cbea9b7701f147874b5a2d32670911de93d7731b3266cd"
+    },
+    {
+      "writer": "0095",
+      "word": "paper",
+      "sha256": "e76cad61cd7fcc3792edc5e35c3f8737cb875527b3a9bcc1605e85d85f14b292"
+    },
+    {
+      "writer": "0095",
+      "word": "Lines",
+      "sha256": "de05dcba861acea4b431c9731aa9901cd6034c8bda666bdf926d5cbae808d774"
+    },
+    {
+      "writer": "0095",
+      "word": "Triangles",
+      "sha256": "77f171333cc7735dcff146646a66ab1727be296ad586343fae50f45d91441ea3"
+    },
+    {
+      "writer": "0095",
+      "word": "Squares",
+      "sha256": "dcfaa40fc7785e2792230052e3740165cb964ede0ee2e02dd0bd8e3dda9f03ef"
+    },
+    {
+      "writer": "0095",
+      "word": "Pentagons",
+      "sha256": "b1a73789408f450ef38fe666141ebe03f84ea6e79f6380bb1992439b7f393b20"
+    },
+    {
+      "writer": "0095",
+      "word": "Hexagons",
+      "sha256": "400f0603189b5ecc91d08a4f5ecb59d2decc398f7c7fad7b9d48723016419b08"
+    },
+    {
+      "writer": "0095",
+      "word": "shadows",
+      "sha256": "c9d2b956e209ba697c6a1970a6123c59712095ae3813c495cf374b917d7955da"
+    },
+    {
+      "writer": "0095",
+      "word": "steel",
+      "sha256": "4d61efffa479b18e1bfd4fc685252091f0d06502e1642bbd419d18ca92fcedd3"
+    },
+    {
+      "writer": "0095",
+      "word": "computer",
+      "sha256": "880311a7e42e02a1a2de3362a8468e7cc34fb590c730e3fce9de56adfbb54f58"
+    },
+    {
+      "writer": "0095",
+      "word": "transistors",
+      "sha256": "9cfd37573c0a77f39aa1c628ab9f0fcae20288b44be8218e404bd909614a3741"
+    },
+    {
+      "writer": "0095",
+      "word": "Typhoon",
+      "sha256": "aabc5d249dc48ef1d06ac52cac30d446e78cd1a589b732e119f6bde5d999146a"
+    },
+    {
+      "writer": "0095",
+      "word": "plants",
+      "sha256": "0d391f25109fb13bb3c364dbe77c1c15d1014387b6deccc084d3be0352b94458"
+    },
+    {
+      "writer": "0096",
+      "word": "Triangles",
+      "sha256": "f4a64239d17e473a8d6ffdf7a46c952bfef45caf5ffdb0846c77e6119680ef57"
+    },
+    {
+      "writer": "0096",
+      "word": "paper",
+      "sha256": "72abb2bddf11c348347d9a09f5bacf418da462207e2a3f507cba0dd53041e248"
+    },
+    {
+      "writer": "0096",
+      "word": "Lines",
+      "sha256": "a7d2550070449400c152812c4015b5e4b3bb2b39bc2254a65f6238ddafdd1db5"
+    },
+    {
+      "writer": "0096",
+      "word": "Squares",
+      "sha256": "7899a241d02adda4353492b14060472dcdde90637b17697e90ef19eb3f1a6196"
+    },
+    {
+      "writer": "0096",
+      "word": "Pentagons",
+      "sha256": "6cd8e8ed1bb1f37e87798bb2794ce1ae8c20a226aebb6058657e2bc8bd434ae8"
+    },
+    {
+      "writer": "0096",
+      "word": "Hexagons",
+      "sha256": "b05fee4a7d1956e210dd13d9d6642c7f7927f232ea761002a56714db95a2c1e0"
+    },
+    {
+      "writer": "0096",
+      "word": "shadows",
+      "sha256": "f50e796787732494183e9c0a1a42a4ab73704b2eb882955a102756911007ef00"
+    },
+    {
+      "writer": "0096",
+      "word": "steel",
+      "sha256": "92d86cecdac50ea2714adcbc2a972792fdd7bf6ce3469423c5a7f3169651dc8a"
+    },
+    {
+      "writer": "0096",
+      "word": "computer",
+      "sha256": "6397983267691fdcc5f2275697469515c783580c4826056b8ead443a1d64245d"
+    },
+    {
+      "writer": "0096",
+      "word": "transistors",
+      "sha256": "67a206e47d7ee26715e706282ca59d3db67a4cd0057538ead69447b5e8c4638d"
+    },
+    {
+      "writer": "0096",
+      "word": "Typhoon",
+      "sha256": "e29fa7df9a0e02cc89217aa3ddd5b8b6a36c6f04fb5273fe46f0676316e6d744"
+    },
+    {
+      "writer": "0096",
+      "word": "plants",
+      "sha256": "fa615878aba94381b62732a43c79594fe6cd64d35031acb5f4e056c66dfe7ccf"
+    },
+    {
+      "writer": "0097",
+      "word": "paper",
+      "sha256": "0d07385f175c6d707cb1bddf7ea4ae8efac025c0caea72e53f3ffd1f618ce5e9"
+    },
+    {
+      "writer": "0097",
+      "word": "Lines",
+      "sha256": "9587bb471201ddee212be81bad5ab357f4892c89578e37ee3647e3194e5b529f"
+    },
+    {
+      "writer": "0097",
+      "word": "Triangles",
+      "sha256": "2784c18e73e2627921c23c5d264f9b5acb60d4d9dbd823d028996ea68ce1d92a"
+    },
+    {
+      "writer": "0097",
+      "word": "Squares",
+      "sha256": "14846263764d020eb6b73739a7b572151a27bc204e50e17426b2cd37507c23b9"
+    },
+    {
+      "writer": "0097",
+      "word": "Pentagons",
+      "sha256": "0bda81be6b8bf6099c2a5604847db230307ae9fbb5ddee0963ef151ced2456a0"
+    },
+    {
+      "writer": "0097",
+      "word": "Hexagons",
+      "sha256": "37d7d688e3b2cdfc33985278470a756f7e3a7c3c0425c1e305571d3aa8719487"
+    },
+    {
+      "writer": "0097",
+      "word": "shadows",
+      "sha256": "13b9a0b2da27cde8d6b9d647d73916cf8f2fb43d3169f6346029684b044c9eaa"
+    },
+    {
+      "writer": "0097",
+      "word": "steel",
+      "sha256": "9f6b4a8f065bc62c34e4888aea821539d5380c01ad62f7aa92f429615a8aa743"
+    },
+    {
+      "writer": "0097",
+      "word": "computer",
+      "sha256": "69bcea2ab6a6468a9a09e550e573819630d216e1da5b73afdea8b4bff43df957"
+    },
+    {
+      "writer": "0097",
+      "word": "transistors",
+      "sha256": "edd8373b80a63d31e44ea4d3904ff5f379b0c480c52a7164ff999c3129999580"
+    },
+    {
+      "writer": "0097",
+      "word": "Typhoon",
+      "sha256": "913e6254a6610c97862a8cc9e4a3ecd7bc43fdd40040cdd5987555a41026df7a"
+    },
+    {
+      "writer": "0097",
+      "word": "plants",
+      "sha256": "8ca494886e9fba99a815471f0739e556686ad158d06b17d419cc4947b536d3ab"
+    },
+    {
+      "writer": "0098",
+      "word": "paper",
+      "sha256": "2f0e2fb90ca6a0ada5d48ab0294712efb9724983646075a66e5e3dc7f65e6182"
+    },
+    {
+      "writer": "0098",
+      "word": "Lines",
+      "sha256": "6b628441e6ff6aef75e6cd2e6f704e735217dd70314ec630ca1993f18e5d35a3"
+    },
+    {
+      "writer": "0098",
+      "word": "Triangles",
+      "sha256": "a2e7a253038b0c9ab17cbd3ad5de16e21aa0a1c2f30ef93f7aab84dfd502097e"
+    },
+    {
+      "writer": "0098",
+      "word": "Squares",
+      "sha256": "e5a18c2f8be06ff28c5a3652210430cc2cd05f6475d7b047a9a4286f1e7747ad"
+    },
+    {
+      "writer": "0098",
+      "word": "Pentagons",
+      "sha256": "13480673be84811e76b2701001dade7604ba34f8ac410091a615322270d3c03e"
+    },
+    {
+      "writer": "0098",
+      "word": "Hexagons",
+      "sha256": "b2331d2378a10ca88f19c341b869781f56c80b262bcd7f2f2cb3459d0167262d"
+    },
+    {
+      "writer": "0098",
+      "word": "shadows",
+      "sha256": "e08fa6b8c6dd1d4cfcffd27606522c829d2085dcdcfd1cef90623b40e2e836df"
+    },
+    {
+      "writer": "0098",
+      "word": "steel",
+      "sha256": "905455d225ddbfabfca717048e767d4c4924caf73355da407219f4ab1b852cce"
+    },
+    {
+      "writer": "0098",
+      "word": "computer",
+      "sha256": "23f732918a6d02afeb21c3a9e6f61f7ef123f7b24befd47ad2fe7479461addfc"
+    },
+    {
+      "writer": "0098",
+      "word": "transistors",
+      "sha256": "f4e628520570b1f84415cfc3a7b6127a34959b5ba0cd9637d4f4cb810ab11d3e"
+    },
+    {
+      "writer": "0098",
+      "word": "Typhoon",
+      "sha256": "d9301a26c72ebb225a9b3283f0d8bfeabbaa3343e2dc68eb0d32e711c8528fa2"
+    },
+    {
+      "writer": "0098",
+      "word": "plants",
+      "sha256": "ccc65f89e1434a438c27360404d4409b7246ed7639fe5b0e302ec37cd173850e"
+    },
+    {
+      "writer": "0152",
+      "word": "paper",
+      "sha256": "bdff4c2cd37e8d30dd012e1c6b8c4c330d3b96177b9dd1b11e8a70b0cfca0da5"
+    },
+    {
+      "writer": "0152",
+      "word": "Lines",
+      "sha256": "d4cadb03f07ae2d0d9af0358c83c0932cd89299cde77f958009b2840bd555076"
+    },
+    {
+      "writer": "0152",
+      "word": "Triangles",
+      "sha256": "4200f20d61bcf76f9271a4f86e279c0bfabe6c50c796909f7fd0ab1b75c0e8ee"
+    },
+    {
+      "writer": "0152",
+      "word": "Squares",
+      "sha256": "e5db766295d025af196a16c5c312f544dce09c921f2697e356b35b44a4a103b9"
+    },
+    {
+      "writer": "0152",
+      "word": "Pentagons",
+      "sha256": "654bb1cd05ad35a0d394bd9a69fbc3335736faa55bfaddc0f2189602117a0939"
+    },
+    {
+      "writer": "0152",
+      "word": "Hexagons",
+      "sha256": "5c0656063322bee046a43508fa5737a6bb57fb1f10e51aff57ab8c64d92013a6"
+    },
+    {
+      "writer": "0152",
+      "word": "shadows",
+      "sha256": "6887b79afd3fb59d4b0281291a7373e97dd5262d5943b3effec53e54d1036184"
+    },
+    {
+      "writer": "0152",
+      "word": "steel",
+      "sha256": "2327004f2a86e6f83ea1318b132684f7f1cceb3db297f8c574db612f0a4e3d43"
+    },
+    {
+      "writer": "0152",
+      "word": "computer",
+      "sha256": "1e260309b55f2e82ec2f9e6171316a9035387b7087d84d84a8d80bc1040b1f5a"
+    },
+    {
+      "writer": "0152",
+      "word": "transistors",
+      "sha256": "3c0bef15958a33f2c851d42dae6bd2e8bc4c055a00e9b3919c6bdcb7283560a1"
+    },
+    {
+      "writer": "0152",
+      "word": "Typhoon",
+      "sha256": "1251ac790783b61c4fa165140ed23db6c5522c78fcc29739dc6c73f54a8db9af"
+    },
+    {
+      "writer": "0152",
+      "word": "plants",
+      "sha256": "ded6e7cc081a85cc896ab6902050beca18f0adfb787682502d4ddf3fc598dbb7"
+    },
+    {
+      "writer": "0153",
+      "word": "paper",
+      "sha256": "9db9316235049062dc2fef778cc934907d23166f12eeedca56726f566de129a5"
+    },
+    {
+      "writer": "0153",
+      "word": "Lines",
+      "sha256": "87263b0e9ce3a124aebfd15711094d865db2f2e32148dabd526def62294456ea"
+    },
+    {
+      "writer": "0153",
+      "word": "Triangles",
+      "sha256": "0370d63b8a72f989337b65fa04891ed4007233cdac4b79df69c9142686fd99a8"
+    },
+    {
+      "writer": "0153",
+      "word": "Squares",
+      "sha256": "43752e76785f538a66eb3e7a6f98710415c7e9bd58521a8a8fd365bd06f0cd56"
+    },
+    {
+      "writer": "0153",
+      "word": "Pentagons",
+      "sha256": "f32f188e76edf74dd62180be17fda61d22f023d34ec2d2c08d9c5fcbf83892c4"
+    },
+    {
+      "writer": "0153",
+      "word": "Hexagons",
+      "sha256": "01ce81a914b5deb36587265577b313dae09bb05f2931499ee21e3bc70b7b48de"
+    },
+    {
+      "writer": "0153",
+      "word": "shadows",
+      "sha256": "5fdad34f0ea1ee2f7be11e9a15f3d4bc20626d874e28e144387b706df4a84d37"
+    },
+    {
+      "writer": "0153",
+      "word": "steel",
+      "sha256": "fe2162ed4c26e7701747d9af1a27d43705f9cc2e6e12ee4debf26e8c7c5ceaea"
+    },
+    {
+      "writer": "0153",
+      "word": "computer",
+      "sha256": "cb3f32e53731b107751a911f2abd1c3900bb9ef6ade348f9fa4905bb1a7b0aad"
+    },
+    {
+      "writer": "0153",
+      "word": "Typhoon",
+      "sha256": "688f423f43b8a0fb187b5e7213abd2ccd46712c86fedf3fb9868f921b18b538d"
+    },
+    {
+      "writer": "0153",
+      "word": "transistors",
+      "sha256": "77aed3e852f6a6a4c9aab0b20591e8c7e859691d359a68473286b5745be7f5fb"
+    },
+    {
+      "writer": "0153",
+      "word": "plants",
+      "sha256": "b683d9cbabcd240e5c07ae52f7f2e1e20f3c93f1b75048d0aa9bd71201c417a7"
+    },
+    {
+      "writer": "0155",
+      "word": "paper",
+      "sha256": "99524a4e679d7562d450479aa456609ec4a284fda94705b0ab77c00b744b5221"
+    },
+    {
+      "writer": "0155",
+      "word": "Lines",
+      "sha256": "e6ec45320cd55bb540dc9d7abd009acc64c60ad21237d989b4440a47775b0834"
+    },
+    {
+      "writer": "0155",
+      "word": "Triangles",
+      "sha256": "3405edc5cb68a2b0691ef8d9d87975d6f36d156dc8cc9fb0667c49fe269c46b1"
+    },
+    {
+      "writer": "0155",
+      "word": "Squares",
+      "sha256": "821daf58f6848babe62adff3aaa26701282b4e15372091d71001c5638cdcba30"
+    },
+    {
+      "writer": "0155",
+      "word": "Pentagons",
+      "sha256": "5041884ea7a874f27e0e24e5618bdb08802bbc86ed3aff920e6e49dcc55f449a"
+    },
+    {
+      "writer": "0155",
+      "word": "Hexagons",
+      "sha256": "603dc2097b63582778b8e7140fde7bb5223e3efcd1228babb492e0a0c71a67ce"
+    },
+    {
+      "writer": "0155",
+      "word": "shadows",
+      "sha256": "67243cec4b665f8d505595930b7939fd4125489c0fb71829bab1c3b43e59ba81"
+    },
+    {
+      "writer": "0155",
+      "word": "steel",
+      "sha256": "43ee1e5b3994598236fe7909391a0af5485064de6c2d9cfd9a5d19251bc78467"
+    },
+    {
+      "writer": "0155",
+      "word": "computer",
+      "sha256": "c40454955d4ade51837a2a697eded4d4424ee5b889dc18c69f6b2cc5dba20ccd"
+    },
+    {
+      "writer": "0155",
+      "word": "transistors",
+      "sha256": "ad6b3ed185cedc4a39957d1f3bdc5113ee71ff495e5605529be43356eb102861"
+    },
+    {
+      "writer": "0155",
+      "word": "Typhoon",
+      "sha256": "4e5ea25015e1c82c83df557ea4198cc591d8705492c8738d97972e0da5ac3a0e"
+    },
+    {
+      "writer": "0155",
+      "word": "plants",
+      "sha256": "ccb439db69d5cf6317e6633c1e50dbe184c1b52f70d4470e97787ef8aa35684f"
+    },
+    {
+      "writer": "0162",
+      "word": "paper",
+      "sha256": "b629ad257d294a5fb1225f7791575de614eb1e59cbc33dafe47c4e66fa8b2db2"
+    },
+    {
+      "writer": "0162",
+      "word": "Lines",
+      "sha256": "2e1de45b574b2e24d8eca191115548f10c7ecb0b8246550dce9445df5ccf56c5"
+    },
+    {
+      "writer": "0162",
+      "word": "Triangles",
+      "sha256": "f02b6b9518751f19ab75f7b1ed78c64435876d92a28ab67cb769ebf8006401f4"
+    },
+    {
+      "writer": "0162",
+      "word": "Squares",
+      "sha256": "147df8310f14b68b3faa36a9bc521ca117243d2d3f795a1e356b90b5be9ad383"
+    },
+    {
+      "writer": "0162",
+      "word": "Pentagons",
+      "sha256": "36871450d2addbc7d305c8c2257ed331f3ea5c9f6e1f22bd71961985dce067b4"
+    },
+    {
+      "writer": "0162",
+      "word": "Hexagons",
+      "sha256": "e33de16e4a7093beb7a02eace70a5c8b7e0306e0c874ab338a737b84b34c250b"
+    },
+    {
+      "writer": "0162",
+      "word": "shadows",
+      "sha256": "b765c47dcb896c7a4875fd37c3d71010200d866ad29fc06b81ba9a9c6dc00db6"
+    },
+    {
+      "writer": "0162",
+      "word": "steel",
+      "sha256": "3696e659c42f25102c9437fb03b8e49afb41c23583ad012c4399b682d2a45dd2"
+    },
+    {
+      "writer": "0162",
+      "word": "computer",
+      "sha256": "bc334fd911b28b51851debdc8e4c6e45595dc939899ccb75f87f359b528b148a"
+    },
+    {
+      "writer": "0162",
+      "word": "transistors",
+      "sha256": "0d4b456e837f590ff40479efab7278c56306eba4f6ed904fdab0f88cb6c47909"
+    },
+    {
+      "writer": "0162",
+      "word": "Typhoon",
+      "sha256": "ebd2b4ea6753bac6d66d0d4707a8724032b983aea7664bb4b303ea0adb794d42"
+    },
+    {
+      "writer": "0162",
+      "word": "plants",
+      "sha256": "d6d81bea0505f1c98bd7b65f19ea12bd903f7308e79fb0f3eb7d80945d8a2332"
+    },
+    {
+      "writer": "0163",
+      "word": "paper",
+      "sha256": "7800856207537efef643fbff730509e8fa4d3f01d2e99a8ec7c1672e50856111"
+    },
+    {
+      "writer": "0163",
+      "word": "Lines",
+      "sha256": "cde82d46e01183244c40775bd881a559547a4509a0153449288513a83111aa17"
+    },
+    {
+      "writer": "0163",
+      "word": "Triangles",
+      "sha256": "af25c8b3b0006c75c116c1fcdf7553802fd5e3b9e063aea72b4239ac6d309928"
+    },
+    {
+      "writer": "0163",
+      "word": "Squares",
+      "sha256": "f6e6b5c61247a76c8990c3db9b1dd00a0bd77d0aa9f9e0d46eb5cea897e8a810"
+    },
+    {
+      "writer": "0163",
+      "word": "Pentagons",
+      "sha256": "1d4c6f83a7ceb82546c47349956341d6b17931a306373d71f7900714e3153535"
+    },
+    {
+      "writer": "0163",
+      "word": "Hexagons",
+      "sha256": "03e701e1633eeba8ab4d2c39355b8134c6dc345869faac28fb62bef0f3dce90c"
+    },
+    {
+      "writer": "0163",
+      "word": "shadows",
+      "sha256": "e266a9aeb558b3bb2581147225c0f20e6afdddef3fc01cbe3b5d2278c054dbbf"
+    },
+    {
+      "writer": "0163",
+      "word": "steel",
+      "sha256": "42512eb1a6cc0ce8212e144d3fcbedc44895f5a39f5bfeb8c27292f2ca271c92"
+    },
+    {
+      "writer": "0163",
+      "word": "computer",
+      "sha256": "d49dc0e271c6e761cda8efc28bdcf80aa2120c9761cd61273d219ffc55eaee3b"
+    },
+    {
+      "writer": "0163",
+      "word": "transistors",
+      "sha256": "d384234bae32d7c983b397623f62525178f923d3cbb8dcf064989db5549fb3de"
+    },
+    {
+      "writer": "0163",
+      "word": "Typhoon",
+      "sha256": "07c82d104e5b49c786deabd56e9010da881b56b4350b3c3b4f1f37824f078ebc"
+    },
+    {
+      "writer": "0163",
+      "word": "plants",
+      "sha256": "e70933acbb203dcd8043e7b4f5c8a056ae8239e829ed3ccffb004bf277b53900"
+    },
+    {
+      "writer": "0165",
+      "word": "paper",
+      "sha256": "2ca7c21f371e7ddd6c014057a18fcd0629f68feaa3912891bcefddc03fe61b21"
+    },
+    {
+      "writer": "0165",
+      "word": "Lines",
+      "sha256": "75fc1d0ca2206612d6667b6ceb0f42ff7467209cf59652fe9d971cc56c85ce82"
+    },
+    {
+      "writer": "0165",
+      "word": "Triangles",
+      "sha256": "cead61330a383856421cfddf667867dd5a75174f42332bb3a2c65bff31ce61b1"
+    },
+    {
+      "writer": "0165",
+      "word": "Squares",
+      "sha256": "68943cb4d34f1034ef88eb4e5a89cc1fd0007cfa1e75e33e5bca8ed20e7f5902"
+    },
+    {
+      "writer": "0165",
+      "word": "Pentagons",
+      "sha256": "6741df3eb7e418afb127cafa414ef3946c4a06c9aeb37398d753b995d6812952"
+    },
+    {
+      "writer": "0165",
+      "word": "Hexagons",
+      "sha256": "6d824e87547701870280fc7e32036e34924e690cbb8491b11520d3ed6a7d1483"
+    },
+    {
+      "writer": "0165",
+      "word": "shadows",
+      "sha256": "865c190e0cbb9126c7757180ce0b6022baa4358e0f1f7e7b3ca9186e516dc1a5"
+    },
+    {
+      "writer": "0165",
+      "word": "steel",
+      "sha256": "7af91b89a5e1bf80a4c21396b7cc4eeaad343108950dad9dbb988bac2f01f8ef"
+    },
+    {
+      "writer": "0165",
+      "word": "computer",
+      "sha256": "4f5d2dd293c8106fc9146a3e2772c7ec4ba19d5b59396833e27ed0e55ad85258"
+    },
+    {
+      "writer": "0165",
+      "word": "transistors",
+      "sha256": "734f497abc553151f39b200bb26d1498ac7f9419417e85942150451f122e512c"
+    },
+    {
+      "writer": "0165",
+      "word": "Typhoon",
+      "sha256": "d535f28a680c18efec806b74e4b5fc3d26054d17c097588624beca6a2d66482c"
+    },
+    {
+      "writer": "0165",
+      "word": "plants",
+      "sha256": "36bb97432465f99b26690ef40492d6e7d03881f1967d906de0cb61eb4b0ecf4a"
+    },
+    {
+      "writer": "0166",
+      "word": "paper",
+      "sha256": "68b406afb9265f3dc2578c6065d348184b95c8dffac36cad94929463632b8e9a"
+    },
+    {
+      "writer": "0166",
+      "word": "Lines",
+      "sha256": "a978107c1989a81f48523be3ee79e846711d85e655bdc0d44c7494d0b7776612"
+    },
+    {
+      "writer": "0166",
+      "word": "Triangles",
+      "sha256": "d017234817f3b16614f3fb6d7cde8f0b8fa74d7e60f3d0a65f8bbd49473a0090"
+    },
+    {
+      "writer": "0166",
+      "word": "Squares",
+      "sha256": "e99f044f4afe9e151353c010238d7c3dc6ce6e4a852011ed7fa04a2018432738"
+    },
+    {
+      "writer": "0166",
+      "word": "Pentagons",
+      "sha256": "9c3c5c4c36823b1f2478f00e6e4e9a834a7e6342e00778cefbd7205191fccb47"
+    },
+    {
+      "writer": "0166",
+      "word": "Hexagons",
+      "sha256": "6b594caae215d1ac6df6e76b8a5d3d9d23b334fcc53106ab476f7d74652f1573"
+    },
+    {
+      "writer": "0166",
+      "word": "shadows",
+      "sha256": "25658577f8e91a55253a23f1d6e703fe0ba565706bfd8633576c6507cd83211f"
+    },
+    {
+      "writer": "0166",
+      "word": "steel",
+      "sha256": "765a8404d02f8d806dde96be3da2a3c81f067bb1168696cfba84183acdfaacfd"
+    },
+    {
+      "writer": "0166",
+      "word": "computer",
+      "sha256": "be97896ad8e4bbe2be17b74ae7696c223791bdcabb5028325ff6b35f59cf9753"
+    },
+    {
+      "writer": "0166",
+      "word": "transistors",
+      "sha256": "f66e0cc6bf75dd96da6a85238da8f9c58371359c973db09d7a1baea665fcdb16"
+    },
+    {
+      "writer": "0166",
+      "word": "Typhoon",
+      "sha256": "38671f07bd1797c886c7fd92ea49b5ab41e74984c2a3c12374c6a81738fe3c17"
+    },
+    {
+      "writer": "0166",
+      "word": "plants",
+      "sha256": "996e14209621dd4260ce9db18382caee8a2a33c09a458f2516d8e06987e17de9"
+    },
+    {
+      "writer": "0167",
+      "word": "Lines",
+      "sha256": "9e202c4b0e9e1fec66bbf5a8e6c1e59ce112492fc22dc1e6922fb989e551a348"
+    },
+    {
+      "writer": "0167",
+      "word": "Triangles",
+      "sha256": "9b7c7aa5c811799a00b7d916ca1092a7cc9c2980b6b942229461ec203e86b98c"
+    },
+    {
+      "writer": "0167",
+      "word": "paper",
+      "sha256": "cf8771a9525293e12abf1d5a5705325ae5b69040a7baf55c0bc368a4fcf4b588"
+    },
+    {
+      "writer": "0167",
+      "word": "Squares",
+      "sha256": "ec7712f6b05a297db43851b7486130a9da660c432033010922fa64de137cba0c"
+    },
+    {
+      "writer": "0167",
+      "word": "Pentagons",
+      "sha256": "0f16fe13bea93d74bfbf63e50563d0a184c1a64e8e1a4c326fa8517fd8b72dd1"
+    },
+    {
+      "writer": "0167",
+      "word": "Hexagons",
+      "sha256": "97a88b97370d2fa7e46c60eba7e4b66a70327ecc02487aa42c1733059f64ecdd"
+    },
+    {
+      "writer": "0167",
+      "word": "shadows",
+      "sha256": "29196a22748f292836b621385e59580821f86508b6142ba32d951d5517ce29b2"
+    },
+    {
+      "writer": "0167",
+      "word": "steel",
+      "sha256": "e358ab1e6fee0d9dd69cf2a1f57d9f92b59f1f5dc12f18f4b51d4f9be6bcec7f"
+    },
+    {
+      "writer": "0167",
+      "word": "computer",
+      "sha256": "ec4b4993ca363a53b0752d60f1b8166a36bb231f67ab796b8168b636cf834fe3"
+    },
+    {
+      "writer": "0167",
+      "word": "transistors",
+      "sha256": "12ca4ffdd997d851e10cf6eafc03bd287fc7e1438702432183c26b3ab9081d21"
+    },
+    {
+      "writer": "0167",
+      "word": "Typhoon",
+      "sha256": "64a2146f3caec66873a6404f1a011a6e2792c3d5e8fd8bc76be7a082b6f2f9b8"
+    },
+    {
+      "writer": "0167",
+      "word": "plants",
+      "sha256": "f695a408edd9406c780f4377cf85fa628737b032a9223566132b138e81a12c56"
+    },
+    {
+      "writer": "0168",
+      "word": "paper",
+      "sha256": "6b7c4d448b38195d43c05b458a0dea7c6b8ef1e6b1fbf55cb60dcee6694b50ef"
+    },
+    {
+      "writer": "0168",
+      "word": "Lines",
+      "sha256": "4f665dc3fe8c2136c2babd57c206347d11d7709b4a4af930b7515bf2b9b47186"
+    },
+    {
+      "writer": "0168",
+      "word": "Triangles",
+      "sha256": "21b94d3b0a64dde9789aa220fb74b5a9ccd6ac388bdd0d833ff9a14d019d0ab3"
+    },
+    {
+      "writer": "0168",
+      "word": "Squares",
+      "sha256": "925acb25994023c04023d770ef7408ad0e8d81ca163e7225f88890fb0b556611"
+    },
+    {
+      "writer": "0168",
+      "word": "Pentagons",
+      "sha256": "a36b54869f565b9cfc3cefdeef977dd60d69daa53128598a1714379e8f19b6e6"
+    },
+    {
+      "writer": "0168",
+      "word": "Hexagons",
+      "sha256": "5ff6e7ec50f783e482cae831d9abe85950c5ffca72ca9c09a4b7c790d2385f13"
+    },
+    {
+      "writer": "0168",
+      "word": "shadows",
+      "sha256": "deacf9886744dd70f6ac67083f736d39da1522e8d5c6b206b8e815b462c56e51"
+    },
+    {
+      "writer": "0168",
+      "word": "steel",
+      "sha256": "a9629e00d19e2f4e6434a8d325824face10f40078b657b67d449b92bf4ca50e4"
+    },
+    {
+      "writer": "0168",
+      "word": "computer",
+      "sha256": "c85145efd89692a40cfd372d8b85bd8db156341a6848bda668dcaaab50a0e49b"
+    },
+    {
+      "writer": "0168",
+      "word": "transistors",
+      "sha256": "b3e744b70f7cd35c7586add2d6f2b6d4ac89b3b2793d04fe102d874580ad3ea3"
+    },
+    {
+      "writer": "0168",
+      "word": "Typhoon",
+      "sha256": "2941f95eed1524d2c41fa9895da53233344435eae80a8053bab8f054a2afebf8"
+    },
+    {
+      "writer": "0168",
+      "word": "plants",
+      "sha256": "84c1cee51f06fee19a3654ee1c0e06e627d771e229f12184c728de5504688737"
+    },
+    {
+      "writer": "0169",
+      "word": "paper",
+      "sha256": "b0cc120de687bd7617a37ce533af4d9e52a9fe65fa7f3afa771199a9fa2302ba"
+    },
+    {
+      "writer": "0169",
+      "word": "Lines",
+      "sha256": "4524053751a8ae3adbbb01f6b1d54dd0a39a5b7118e8286c97fcbcd9a955e7b5"
+    },
+    {
+      "writer": "0169",
+      "word": "Triangles",
+      "sha256": "17497e68c2f45216d2c79ed8d7597b6b5e284a17129ad687ad3cfb895bbe6d25"
+    },
+    {
+      "writer": "0169",
+      "word": "Squares",
+      "sha256": "a1c3744080ebb665e7b0e94b9b08678a6c1395179137e472c384a08bdeb6f941"
+    },
+    {
+      "writer": "0169",
+      "word": "Pentagons",
+      "sha256": "c2c0ad39160b358b76661e945c5ee31ed7cdeca8131cd26aa419c58123c834f6"
+    },
+    {
+      "writer": "0169",
+      "word": "Hexagons",
+      "sha256": "5999a70c77004f46097c8bf7cb5b3b66c4d4d2fdf03548b1bb71be7cc8316ed5"
+    },
+    {
+      "writer": "0169",
+      "word": "shadows",
+      "sha256": "8f37e03cd9e401d1245e29ffcffddb031aae559ab9d404c93ed7a758686bd26f"
+    },
+    {
+      "writer": "0169",
+      "word": "steel",
+      "sha256": "c80e4a115c051a843cb06be2cd7112df0f2ef0d8e8d73c0bc6ab018be7ad5cd5"
+    },
+    {
+      "writer": "0169",
+      "word": "computer",
+      "sha256": "2ce36798a5cbe2793ea886ded4e018bb229b531c579a360b54ccb9ac066ef7c8"
+    },
+    {
+      "writer": "0169",
+      "word": "transistors",
+      "sha256": "126fc6100aae55b602a2c9f1df02106a50ff5e387c30c4cc4374371e6d25c7e6"
+    },
+    {
+      "writer": "0169",
+      "word": "Typhoon",
+      "sha256": "8b5cc70afb3850617d553526234bd112783eeb598649b45b4db32de441955af3"
+    },
+    {
+      "writer": "0169",
+      "word": "plants",
+      "sha256": "a64808322642b415ecdf0a9e1468d5f369a57a5cca45b924e46f1d6b1da45326"
+    },
+    {
+      "writer": "0170",
+      "word": "paper",
+      "sha256": "c29659fc0dfb5285b4ac5a526c499177b51f97e197f89f53bde942f54a04dd56"
+    },
+    {
+      "writer": "0170",
+      "word": "Lines",
+      "sha256": "cec8650bfb678d60fe5807db651d820e8ae3c5362c0ac0cf44a733a1ce669ab5"
+    },
+    {
+      "writer": "0170",
+      "word": "Triangles",
+      "sha256": "1973ba1a01b61fdcc5a3c59c5187690f4c3ba44903211c4253b15abb0375dd57"
+    },
+    {
+      "writer": "0170",
+      "word": "Squares",
+      "sha256": "8bd29870f49f6181ac3903694513887e600bf006dcc7948227674218b7d9baab"
+    },
+    {
+      "writer": "0170",
+      "word": "Pentagons",
+      "sha256": "c97e74ee932be224ffc79f1a44cf0a46704aed5a403f11b13da722571169f712"
+    },
+    {
+      "writer": "0170",
+      "word": "Hexagons",
+      "sha256": "93775d9a5027a5af74660c3af4396e342d9acaeb2d4ad7ae5b111989dd2cf415"
+    },
+    {
+      "writer": "0170",
+      "word": "shadows",
+      "sha256": "f1205f47bc3c1211f1be3269cd6ec53c87bd51c536291e057d4a414e7df0d07d"
+    },
+    {
+      "writer": "0170",
+      "word": "steel",
+      "sha256": "c7194f67f69643c3b8bc4f6806359359df97330e6fe8c267b8421a92f3139ce9"
+    },
+    {
+      "writer": "0170",
+      "word": "computer",
+      "sha256": "cb869f49d7114cb26f21f6178e675dd0c7cb195c4ae8abb21f539eff1d55a541"
+    },
+    {
+      "writer": "0170",
+      "word": "transistors",
+      "sha256": "9c6b9a22c12e692abf914054a47ec4b034a40fd77055fbe53a9c639523162b2c"
+    },
+    {
+      "writer": "0170",
+      "word": "Typhoon",
+      "sha256": "4de8fd4264db05789edde4ea568a071d1a161e5f488748c493ca020c7c836eba"
+    },
+    {
+      "writer": "0170",
+      "word": "plants",
+      "sha256": "6855529b84ebb96e5ca4d59bc3ab6b6e52386b19f9d233448ba1cc34023a104c"
+    },
+    {
+      "writer": "0171",
+      "word": "paper",
+      "sha256": "c77b7ca47d4cef05145c7836989775f6c17d008505b3d8a4d60315f667754141"
+    },
+    {
+      "writer": "0171",
+      "word": "Lines",
+      "sha256": "4ba9f85053ab4eb5d01525b64e2688a573203395b21809038c448c8b5ec0b9dc"
+    },
+    {
+      "writer": "0171",
+      "word": "Triangles",
+      "sha256": "3b4aa61dead0d8dcf29248a86977d271d2e53b870e2ff35a64355fcfa137e894"
+    },
+    {
+      "writer": "0171",
+      "word": "Squares",
+      "sha256": "157d9ccae5c8ca5101deaf855fe86fc00d2a77f74d77567e35c6b465d6e38434"
+    },
+    {
+      "writer": "0171",
+      "word": "Pentagons",
+      "sha256": "5055f11002935aa47ab439f347595a0e7127dda5bc51a3da453bd8d5fa313948"
+    },
+    {
+      "writer": "0171",
+      "word": "Hexagons",
+      "sha256": "b391186bec425af7627d93a1dcb2949f5692820147d88bafc339309967e6dae3"
+    },
+    {
+      "writer": "0171",
+      "word": "shadows",
+      "sha256": "1ff6f134d5869f142e7c43dc77f69ba47ef914035059b9eeee521eb0050ddb77"
+    },
+    {
+      "writer": "0171",
+      "word": "steel",
+      "sha256": "d898bd2a5504117d4e3858001e4e035faac54cdf1f35c32ebd2dfea1652348bc"
+    },
+    {
+      "writer": "0171",
+      "word": "computer",
+      "sha256": "f79d621b1ef11cca992196413ee23d1e2f7b381418e7decc9299079902e6ac6c"
+    },
+    {
+      "writer": "0171",
+      "word": "transistors",
+      "sha256": "b6bfd09fbd81e69c80acb44152e3e0d9f8c98a401b4b7960be77f1e38691bdf4"
+    },
+    {
+      "writer": "0171",
+      "word": "Typhoon",
+      "sha256": "1d14a1b9ea91e572caae0b7d79a5fd111e3450598616bd4d895647154c2eb42f"
+    },
+    {
+      "writer": "0171",
+      "word": "plants",
+      "sha256": "f906469d7ed96461178048d6325be3e2fdf985c58a024ba32c7d6ab20ef33c54"
+    }
+  ]
+}
