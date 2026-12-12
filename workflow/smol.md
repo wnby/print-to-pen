@@ -1,0 +1,19 @@
+# Replicating the published shortlist on a second decoder
+
+## Scope and sequence
+
+The [five historical rankings](../results/vl_forecast.csv) have been public since [59b6b6c](https://github.com/wnby/print-to-pen/commit/59b6b6c). Their SHA-256 digest is `1abdb28f666d1f1c4920303df94b01b3a1be0da039b0f7682e7b218447a7f81f`. The [Qwen shortlist outcomes](https://github.com/wnby/print-to-pen/commit/ad79a2d) are known. The remaining Qwen inference was still running when we chose the second model. The first 433 pairs show considerable dependence on answer position. Replicate the entire test on a different model to see how much depends on this particular decoder. We have checked the tokenizer and image processor on an artificial solid-color square without running the model. No outcome from the new model was used.
+
+Use [HuggingFaceTB/SmolVLM-Instruct](https://huggingface.co/HuggingFaceTB/SmolVLM-Instruct/tree/bb436dc36521da6d8cf80a8fdeb12e6b2e323f81) at that revision. It offers a different architecture, tokenizer and tiled vision interface in a similar memory range. The [SmolVLM paper](https://arxiv.org/abs/2504.05299) describes this family. The checkpoint uses a SigLIP-derived tower, so a different decoder need not give independent visual features from the historical encoders. These tests reuse every photograph. Keep the two decoders separate. Neither joins the cosine-margin panel.
+
+## Fixed data and evaluation
+
+Use [the existing protocol](handoff.md) including the same case IDs, membership, tie ordering, per-collection quota, two orders, two measurements of interest, comparisons and paired uncertainty calculations. Reuse the five lists unchanged. We again commit the 1,732 results on selected pairs before testing the 1,729 other pairs or any printed image with this checkpoint. All remaining outcomes are used to measure recall and evaluate the other lists. The separate within-model estimate ranks only correct blanks and recomputes its own quota. The primary historical comparison is print versus blank rank. The historical hand rank and hand failure count are controls that need earlier handwritten outcomes. As before, report unfavorable results and all ties. Do not combine results across decoders to obtain a favorable average.
+
+## Processor and scoring choices
+
+Use Transformers 4.47.1 with its built-in Idefics3 implementation, BF16 CUDA, evaluation mode, no generation, the released chat template and the same literal question. Fix the longest edge at 768 pixels (the checkpoint default is 1,536). This gives four 384-pixel tiles and one overview on these square inputs, 405 image tokens in total, closer to Qwen's 324 than the default. The input contains the same image twice in one batch, once for each answer order. Check image dimensions, masks, visual token counts and answer positions. Record hashes for the original image file, the chat prompt before expansion, and the full unpadded token sequence after expansion.
+
+Here the assistant prefix ends in `Assistant:`. The continuations in `Assistant: A` and `Assistant: B` are single tokens 330 and 389, including the space. Use those two tokens for the primary margin. Also save the two no-space logits (49 and 50) on the very same forward passes. As a tokenization check report the shortlist failure counts, full failure counts and recall for the mean of both orders under each spelling, the number of cases whose failure indicator changes, and how often the unrestricted top token belongs to either pair. The alternative never replaces the primary result. An unrestricted first token outside the choices can be the beginning of a longer answer. No continuation is generated or judged.
+
+The [input list](../smol_inputs.json) pins model files. Any technical deviation will be logged. A failure to load or measure the fixed checkpoint would leave this replication incomplete.

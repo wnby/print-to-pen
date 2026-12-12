@@ -1,0 +1,56 @@
+{
+  "smolvlm": {
+    "repo": "HuggingFaceTB/SmolVLM-Instruct",
+    "revision": "bb436dc36521da6d8cf80a8fdeb12e6b2e323f81",
+    "files": {
+      "added_tokens.json": {
+        "bytes": 92,
+        "git": "3931e0759cc880bf72050e12d25a3e67179cec93"
+      },
+      "chat_template.json": {
+        "bytes": 516,
+        "git": "510ce0da08797a605b226604f558662fbba02b7c"
+      },
+      "config.json": {
+        "bytes": 7446,
+        "git": "895dae86deefabacae15e58e72ed29c9410d8167"
+      },
+      "generation_config.json": {
+        "bytes": 136,
+        "git": "c8c90c3d21849e1ec9431cf5ba37af2eadd73480"
+      },
+      "merges.txt": {
+        "bytes": 466391,
+        "git": "69503b13f727ba3812b6803e97442a6de05ef5eb"
+      },
+      "model.safetensors": {
+        "bytes": 4492630912,
+        "sha256": "8a4f76cb64f6f2e4e74716d8fc1cfc6a70bbb3eeea69d424c3ec9902655065eb"
+      },
+      "preprocessor_config.json": {
+        "bytes": 486,
+        "git": "386f4280443ee8df012d6dd2362b6932d0202370"
+      },
+      "processor_config.json": {
+        "bytes": 68,
+        "git": "f166fc7e3b5824ed0c6bcdfb04b0e8d159dc7113"
+      },
+      "special_tokens_map.json": {
+        "bytes": 1069,
+        "git": "647565708c361dc42350b5c7b79c46a4ff153b18"
+      },
+      "tokenizer.json": {
+        "bytes": 3523234,
+        "git": "761f4389b21a4218d0a7a3a0ff7a26a88faaeffd"
+      },
+      "tokenizer_config.json": {
+        "bytes": 4565,
+        "git": "314968bb950f252f94e49a895c04b63e37ba191c"
+      },
+      "vocab.json": {
+        "bytes": 800662,
+        "git": "0ad5ecc2035b7031b88afb544ee95e2d49baa484"
+      }
+    }
+  }
+}
