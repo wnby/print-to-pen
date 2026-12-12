@@ -1,0 +1,9 @@
+model,dataset,scope,n,mean_failures,both,only_a,only_b,neither
+vl,scam,selected,233,84,54,62,2,115
+vl,scam,all,1162,225,119,249,3,791
+vl,rta,selected,200,99,71,48,2,79
+vl,rta,all,1000,248,140,245,4,611
+smol,scam,selected,233,162,116,57,10,50
+smol,scam,all,1162,452,285,221,81,575
+smol,rta,selected,200,115,76,41,22,61
+smol,rta,all,1000,349,233,158,71,538
