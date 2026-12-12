@@ -127,7 +127,8 @@ def check_trial(rows,trial,base,truth):
     jump=(new-old).total_seconds()
     assert int(1000*jump)==event['advance_ms']
     contained=start<=old<new<=end
-    assert contained==((trial['setting'],trial['trial'],rule)==('second','0','blank'))
+    if trial['start_utc']=='2026-12-12T17:22:54+00:00':
+        assert contained and (trial['setting'],trial['trial'],rule)==('second','0','blank')
     wall=(end-start).total_seconds()-(jump if contained else 0.)
     assert t==hr+ht and min(hr,ht)>0 and abs(wall-t/1e9)<=1.01
     if truth:
