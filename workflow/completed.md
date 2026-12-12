@@ -13,6 +13,7 @@
 | Direct B/32 checks | DONE | OpenAI CLIP B/32 on both collections | [First check](../results/live.json), [sampled split](../results/live_split.json) |
 | Larger vocabulary | DONE | Six checkpoints, all scenes and correct-blank subsets | [Plan](vocabulary.md), [scores](../results/vocabulary_scores.csv) |
 | Layout controls | DONE | Alternate cards, original and moved patches, matched references | [Cards](card.md), [patches](relocation.md), [card contrasts](../results/card_intervals.csv), [patch contrasts](../results/patch_intervals.csv) |
+| Cell permutations | DONE | Six models, 2,162 scenes, four conditions and 51,888 scores | [Plan](letters.md), [all scores by method](../results/letter_scores.csv), [intervals](../results/letter_intervals.csv), [palindromes](../results/letter_palindromes.csv) |
 | MetaCLIP B/32 timing | DONE | 24 measured pairs plus two warm-up pairs | [Plan](timing.md), [recorded boundaries](timing_deviation.md), [measured pairs](../results/timing_pairs.csv) |
 | Panel timing | DONE | 216 measured pairs and 18 warm-up pairs across the original nine checkpoints | [Design](panel_timing.md), [pool statistics](../results/timing_pools.csv), [trials](../results/timing_trials.csv) |
 | Fresh-rank timing | DONE | Separate MetaCLIP B/32 repeat, 24 measured pairs and two warm-up pairs | [Correction](timing_deviation.md), [run records](../results/timing/recomputed/timing_runs.csv), [comparison](../timing_panel.py) |

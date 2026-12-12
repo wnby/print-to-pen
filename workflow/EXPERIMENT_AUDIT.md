@@ -53,3 +53,10 @@ An injection test exposed a missing nonfinite-value check at two analysis entry 
 ## Extended timing comparison
 
 A fresh audit checked all measured and warm-up runs in the [timing records](../results/timing/) against their individual transcripts. It reconstructed 286 paired samples, 572 method calls, 609,596 inclusion weights, 22 pool summaries and 308 numeric table entries. The nine-model grid subset provided 1,091,815 independent sign comparisons, all matching. The original and repeated timing-only runs agreed on all decisions and inclusion probabilities. The warm-up arithmetic cache remains a recorded deviation. The [session notes](timing_deviation.md) describe limitations of the timing records. This single-device study has no uncertainty guarantee about small speed differences.
+
+
+## ConvNeXt-Base
+
+A fresh reviewer checked both archives, the [frozen model revision](../confirmation_inputs.json), the timing of the archived steps, direct transcripts, grid, selectors and printed values. A separate reconstruction reproduced all 512 PCG64 draws, 17,981 live decisions, the four word intervals and all four supplementary tables. On SCAM the exact filter was more expensive than Search in 20 of 256 draws, including 15 fallback draws and five starting at full strength. The paper reports this exception alongside the lower average. The false-positive rate of a screening flag and the efficiency of a query scheme cannot be inferred from each other.
+
+The initial check saw the transcripts before commit. All ConvNeXt measurements are archived in [2874514](https://github.com/wnby/print-to-pen/commit/2874514). Commit order, local logs and matching paths are evidence of the measurement sequence. They are not an independent timestamping service. The new model used the same scenes as its predecessors.

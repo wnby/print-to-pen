@@ -1,0 +1,13 @@
+dataset,model,compared,equal,max_error
+scam,b32,0,0,
+scam,b16,0,0,
+scam,l14,0,0,
+scam,laion,0,0,
+scam,siglip,0,0,
+scam,siglip2,0,0,
+rta,b32,16,16,0
+rta,b16,16,16,0
+rta,l14,16,16,0
+rta,laion,16,16,0
+rta,siglip,16,16,0
+rta,siglip2,16,16,0
