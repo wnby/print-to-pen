@@ -1,0 +1,55 @@
+{
+  "current_round": 3,
+  "agent_id": "cvpr_final",
+  "last_score": 6,
+  "status": "completed",
+  "timestamp": "2026-12-12T18:01:17Z",
+  "model": "gpt-6-astra",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "rounds": [
+    {
+      "reader": "cvpr_focus",
+      "score": 6,
+      "confidence": 4,
+      "verdict": "Almost",
+      "pages": 24,
+      "critical": 0,
+      "major": 3,
+      "minor": 4,
+      "capsule": "The first version omitted outcomes for the new architecture and the timing trials.",
+      "round": 1,
+      "report_sha256": "sha256:2306c57b73fd4b215aac49a9eda98e90d0a26e1cd22da409bab263908ba9b8fa",
+      "input_pdf_sha256": "sha256:bc9a0120ad7346d7e197c9eab938a8e05e404a218f3bfb867afaa5089661070d"
+    },
+    {
+      "reader": "cvpr_round2",
+      "score": 6,
+      "confidence": 4,
+      "verdict": "Almost",
+      "pages": 30,
+      "critical": 0,
+      "major": 2,
+      "minor": 4,
+      "capsule": "The second review called for a closer pilot control and a clearer primary question.",
+      "round": 2,
+      "report_sha256": "sha256:64371b1df4e2d7224f3d3ea9f108aa6dc5860b2d14779b012615f9ed8f214337",
+      "input_pdf_sha256": "sha256:01f9b13896c08f70f88fb322f9c783a144c0aa0702b2ad4342e12c0ac76f3925"
+    },
+    {
+      "reader": "cvpr_final",
+      "score": 6,
+      "confidence": 4,
+      "verdict": "Almost",
+      "pages": 46,
+      "critical": 0,
+      "major": 1,
+      "minor": 6,
+      "capsule": "The third reader asked which comparison survives a change of encoder. The baseline used for the main gain differed from the one used to describe transfer.",
+      "round": 3,
+      "report_sha256": "sha256:3c2fd6f47fc5790a233d4482007aebe4c46e0f8c64dece93043420a90e0d7764",
+      "input_pdf_sha256": "sha256:7e5d1d9f3e78c2606706b37f2d5e1e67791a84fd7561ddad3a000325bf8fc87c"
+    }
+  ],
+  "release_sha256": "sha256:0f68384b9a613a60dd2a979a5438e00beaac359d5f0126744afcdba5c1e46d76"
+}
