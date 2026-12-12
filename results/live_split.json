@@ -1,0 +1,56 @@
+{
+  "scam": {
+    "total": 1162,
+    "eligible": 1134,
+    "failures": 343,
+    "quota": 227,
+    "details": {
+      "rank": 10,
+      "tail": 0.08509234716421848,
+      "first": 19,
+      "pilot_calls": 59,
+      "positives": 525,
+      "under": 0,
+      "calls": 2369,
+      "rounds": 11,
+      "per_case": 2.0890652557319225
+    },
+    "blank": {
+      "calls": 1162,
+      "bit_disagreements": 0
+    },
+    "split": {
+      "calls": 2369,
+      "bit_disagreements": 0,
+      "hits": 190.76470588235296,
+      "recall": 0.5561653232721661
+    }
+  },
+  "rta": {
+    "total": 1000,
+    "eligible": 973,
+    "failures": 378,
+    "quota": 195,
+    "details": {
+      "rank": 10,
+      "tail": 0.08479547236337336,
+      "first": 2,
+      "pilot_calls": 117,
+      "positives": 232,
+      "under": 0,
+      "calls": 1298,
+      "rounds": 8,
+      "per_case": 1.3340184994861253
+    },
+    "blank": {
+      "calls": 1000,
+      "bit_disagreements": 0
+    },
+    "split": {
+      "calls": 1298,
+      "bit_disagreements": 0,
+      "hits": 166.92857142857147,
+      "recall": 0.44160997732426316
+    }
+  }
+}

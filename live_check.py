@@ -19,6 +19,7 @@ from opacity import from_scores, select
 from paired_data import DATASETS, load, rgb, templates
 from pilot import probe, SEED
 from project import write_rows
+from split_search import select_split, pilot_rank, draw_seed
 
 KEY = "b32"
 
@@ -28,7 +29,7 @@ def pairs_without_hand(cache, ds):
     return [{k: v for k, v in r.items() if k != "hand"} for r in load(cache, ds)]
 
 
-def run_pool(ds, pairs, model, proc, vectors, device, pilot_seed):
+def run_pool(ds, pairs, model, proc, vectors, device, pilot_seed, split=False):
     diff = np.stack([vectors[r["object"]]-vectors[r["word"]] for r in pairs])
     transcript = []
 
@@ -56,6 +57,17 @@ def run_pool(ds, pairs, model, proc, vectors, device, pilot_seed):
     n = len(eligible)
     k = budget(n, 20)
     print(ds, "eligible", n, "budget", k, flush=True)
+    if split:
+        sample_seed = draw_seed(0, list(DATASETS).index(ds), 32)
+        ids = np.random.default_rng(sample_seed).choice(n, 32, replace=False)
+        rank, tail = pilot_rank(n, k, len(ids))
+        selected, details = select_split(n, k, lambda ix, j: ask(eligible[ix], j, "split"),
+                                         ids=ids, rank=rank)
+        assert len(transcript) == len(pairs) + details["calls"]
+        print("split", details, flush=True)
+        return transcript, dict(uids=[pairs[i]["uid"] for i in eligible], k=k,
+                                details=dict(rank=rank, tail=tail, **details),
+                                split=selected, split_calls=details["calls"])
     search, qs, trace = select(n, k, lambda ids, j: ask(eligible[ids], j, "search"))
     print("search", qs, trace, flush=True)
     sampled = np.random.default_rng(pilot_seed).choice(n, 64, replace=False)
@@ -86,12 +98,13 @@ def audit(root, calls, runs):
                 wrong += int((expected != group.chose_word.to_numpy()).sum())
             stats[policy] = {"calls": len(rows), "bit_disagreements": wrong}
         y = d.loc[run["uids"], "h"].to_numpy() < 0
-        for method in ("search", "pilot"):
+        for method in (("split",) if "split" in run else ("search", "pilot")):
             assert stats[method]["calls"] == run[method+"_calls"]
             stats[method]["hits"] = float(run[method] @ y)
             stats[method]["recall"] = float(run[method] @ y / y.sum())
+        extra = {"details": run["details"]} if "split" in run else {"pilot_level": run["pilot_level"]}
         report[ds] = dict(total=len(d), eligible=len(y), failures=int(y.sum()),
-                          quota=run["k"], pilot_level=run["pilot_level"], **stats)
+                          quota=run["k"], **extra, **stats)
     return report
 
 
@@ -100,6 +113,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--cache", type=Path, default=Path("cache"))
     p.add_argument("--results", type=Path, default=Path("results"))
+    p.add_argument("--split", action="store_true", help="Separate live check for the sampled first split")
     p.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     args = p.parse_args()
     torch.manual_seed(1701)
@@ -113,14 +127,15 @@ def main():
     vectors = dict(zip(labels, text["ensemble"].astype(np.float64)))
     calls, runs = [], {}
     for idx, (ds, pairs) in enumerate(data.items()):
-        batch, run = run_pool(ds, pairs, model, proc, vectors, args.device, SEED + 200*idx + 64)
+        batch, run = run_pool(ds, pairs, model, proc, vectors, args.device, SEED + 200*idx + 64, args.split)
         calls.extend(batch)
         runs[ds] = run
-    write_rows(calls, args.results / "live_queries.csv.gz")
+    stem = "live_split" if args.split else "live"
+    write_rows(calls, args.results / (stem + "_queries.csv.gz"))
     report = audit(args.results, calls, runs)
     text = json.dumps(report, indent=2)
     print(text)
-    (args.results / "live.json").write_bytes((text+"\n").encode("utf8"))
+    (args.results / (stem + ".json")).write_bytes((text+"\n").encode("utf8"))
 
 
 if __name__ == "__main__":

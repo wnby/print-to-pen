@@ -14,3 +14,12 @@ paper/*.log
 paper/*.out
 paper/*.synctex.gz
 paper/*.toc
+.aris/
+paper/*.synctex
+paper/*.run.xml
+paper/*.bcf
+paper/*.xdv
+paper/*.dvi
+paper/*.lof
+paper/*.lot
+.pytest_cache/
