@@ -1,0 +1,20 @@
+{
+  "scam": {
+    "triplets": 1162,
+    "unique_images": 3486,
+    "objects": 660,
+    "words": 206,
+    "unique_object_word_pairs": 1147,
+    "min_area_pct": 0.223,
+    "max_area_pct": 35.456
+  },
+  "rta": {
+    "triplets": 1000,
+    "unique_images": 3000,
+    "objects": 100,
+    "words": 100,
+    "unique_object_word_pairs": 1000,
+    "min_area_pct": 0.3272056579589844,
+    "max_area_pct": 46.997833251953125
+  }
+}
